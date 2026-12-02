@@ -111,9 +111,25 @@ function normalizeYoutubeUrl($url) {
     return 'https://www.youtube.com/watch?v=' . $id;
 }
 
+/**
+ * The visitor's address. On Render every request arrives through its proxy, so
+ * REMOTE_ADDR is not the visitor. Forwarding headers are trusted only there,
+ * because anywhere else a client can send whatever it likes.
+ */
+function clientIp() {
+    if (getenv('RENDER')) {
+        $forwarded = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')[0];
+        foreach ([$_SERVER['HTTP_CF_CONNECTING_IP'] ?? '', $forwarded] as $ip) {
+            $ip = trim($ip);
+            if (filter_var($ip, FILTER_VALIDATE_IP)) return $ip;
+        }
+    }
+    return $_SERVER['REMOTE_ADDR'] ?? '';
+}
+
 /** Per-IP hourly cap on the endpoints that spend Gemini quota and are open to guests. */
 function rateLimit($bucket, $max, $window = 3600) {
-    $file = sys_get_temp_dir() . '/notoo_rl_' . md5($bucket . '|' . ($_SERVER['REMOTE_ADDR'] ?? ''));
+    $file = sys_get_temp_dir() . '/notoo_rl_' . md5($bucket . '|' . clientIp());
     $fp = fopen($file, 'c+');
     if (!$fp) return;
     flock($fp, LOCK_EX);
