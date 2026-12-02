@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Layers, RotateCcw, ThumbsUp, ThumbsDown, AlertCircle, Loader2 } from 'lucide-react';
 import { fetchDueFlashcards, reviewFlashcard } from '../api';
+import { tint } from '../lib/colors';
 
 const SESSION_KEY = 'notoo-session-id';
 
@@ -65,7 +66,7 @@ export default function Flashcards() {
     >
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-4xl font-bold tracking-tight"
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight"
           style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
           Flashcards
         </h1>
@@ -96,7 +97,7 @@ export default function Flashcards() {
         <div className="text-center py-20 rounded-[var(--notoo-radius-xl)] border"
           style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
           <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-            style={{ backgroundColor: 'var(--notoo-success)' + '20', color: 'var(--notoo-success)' }}>
+            style={{ backgroundColor: tint('var(--notoo-success)', 13), color: 'var(--notoo-success)' }}>
             <ThumbsUp size={24} />
           </div>
           <h2 className="text-xl font-semibold mb-2"
@@ -163,7 +164,7 @@ export default function Flashcards() {
                   transition={{ duration: 0.25 }}
                   className="rounded-[var(--notoo-radius-xl)] border p-10 min-h-52 flex flex-col items-center justify-center text-center"
                   style={{
-                    backgroundColor: 'var(--notoo-primary)' + '12',
+                    backgroundColor: tint('var(--notoo-primary)', 7),
                     borderColor: 'var(--notoo-primary-light)',
                     borderWidth: 1,
                   }}
@@ -204,7 +205,7 @@ export default function Flashcards() {
                       style={{
                         borderColor: color,
                         color: color,
-                        backgroundColor: color + '10',
+                        backgroundColor: tint(color, 6),
                       }}
                     >
                       {label}

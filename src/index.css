@@ -3,6 +3,9 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Tailwind dark: utilities follow the site's theme switch (data-theme), not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* ─── Raw Design Tokens (light mode defaults) ─────────────────────────────── */
 :root {
   --notoo-primary:        #1278B0;
@@ -20,6 +23,8 @@
   --notoo-warning:        #E0A458;
   --notoo-danger:         #D9534F;
   --notoo-accent-text:    #1E2530;
+
+  --notoo-sidebar: linear-gradient(180deg, #0A2E45 0%, #0B5A87 100%);
 
   --notoo-radius-sm: 0.375rem;
   --notoo-radius-md: 0.5rem;
@@ -44,6 +49,7 @@
   --notoo-warning:        #E8B872;
   --notoo-danger:         #E3716C;
   --notoo-accent-text:    #14181F;
+  --notoo-sidebar: linear-gradient(180deg, #0E141C 0%, #1A2330 100%);
 }
 
 /* ─── Tailwind v4 Theme Mapping ───────────────────────────────────────────── */
@@ -138,6 +144,81 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--notoo-border);
   border-radius: var(--notoo-radius-lg);
   padding: 1.5rem;
+}
+
+/* ─── Shared form controls ─────────────────────────────────────────────────
+   One look for every form on the site. In the components layer so layout
+   utilities on the element (pl-10, md:w-64, resize-none) still apply. */
+@layer components {
+  .notoo-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--notoo-text-primary);
+    background-color: var(--notoo-surface-alt);
+    border: 1px solid var(--notoo-border);
+    border-radius: var(--notoo-radius-md);
+    outline: none;
+  }
+  .notoo-input::placeholder { color: var(--notoo-text-secondary); opacity: 0.75; }
+  .notoo-input:focus {
+    border-color: var(--notoo-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--notoo-primary) 18%, transparent);
+  }
+  .notoo-input:disabled { opacity: 0.6; cursor: not-allowed; }
+  select.notoo-input { cursor: pointer; }
+
+  .notoo-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--notoo-text-secondary);
+  }
+
+  .notoo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    border-radius: var(--notoo-radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .notoo-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .notoo-btn-primary { background-color: var(--notoo-primary); color: #ffffff; }
+  .notoo-btn-primary:hover:not(:disabled) { background-color: var(--notoo-primary-dark); }
+  .notoo-btn-secondary {
+    background-color: var(--notoo-surface-alt);
+    border-color: var(--notoo-border);
+    color: var(--notoo-text-primary);
+  }
+  .notoo-btn-secondary:hover:not(:disabled) { border-color: var(--notoo-primary); }
+  .notoo-btn-danger { background-color: var(--notoo-danger); color: #ffffff; }
+  .notoo-btn-danger:hover:not(:disabled) { filter: brightness(0.92); }
+
+  .notoo-alert-error, .notoo-alert-success {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    border-radius: var(--notoo-radius-md);
+  }
+  .notoo-alert-error {
+    color: var(--notoo-danger);
+    background-color: color-mix(in srgb, var(--notoo-danger) 10%, transparent);
+  }
+  .notoo-alert-success {
+    color: var(--notoo-success);
+    background-color: color-mix(in srgb, var(--notoo-success) 10%, transparent);
+  }
 }
 
 /* ─── Text Selection ──────────────────────────────────────────────────────── */

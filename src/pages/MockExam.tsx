@@ -5,6 +5,7 @@ import { fetchSubjects, generateMockExam, submitMockExam, solveMockExam } from '
 import MarkdownRenderer from '../components/MarkdownRenderer';
 import Mermaid from '../components/Mermaid';
 import html2pdf from 'html2pdf.js';
+import { tint } from '../lib/colors';
 
 const SESSION_KEY = 'notoo-session-id';
 function getSessionId() {
@@ -153,7 +154,7 @@ export default function MockExam() {
     >
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-4xl font-bold tracking-tight"
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight"
           style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
           Mock Exam
         </h1>
@@ -168,8 +169,7 @@ export default function MockExam() {
         {step === 'select' && (
           <motion.div key="select" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             {error && (
-              <div className="flex items-start gap-3 p-3 rounded-[var(--notoo-radius-md)] border mb-5 text-sm"
-                style={{ backgroundColor: 'var(--notoo-danger)' + '12', borderColor: 'var(--notoo-danger)', color: 'var(--notoo-danger)' }}>
+              <div className="notoo-alert-error items-start mb-5">
                 <AlertCircle size={15} className="mt-0.5" /> {error}
               </div>
             )}
@@ -265,7 +265,7 @@ export default function MockExam() {
                           }}
                           className="px-4 py-3 rounded-[var(--notoo-radius-md)] border text-sm text-left transition-all duration-150 flex items-center gap-3"
                           style={{
-                            backgroundColor: isActive ? 'var(--notoo-primary)' + '11' : 'var(--notoo-surface-alt)',
+                            backgroundColor: isActive ? tint('var(--notoo-primary)', 7) : 'var(--notoo-surface-alt)',
                             borderColor: isActive ? 'var(--notoo-primary)' : 'var(--notoo-border)',
                             color: isActive ? 'var(--notoo-primary)' : 'var(--notoo-text-secondary)',
                           }}
@@ -286,7 +286,7 @@ export default function MockExam() {
                   <button
                     onClick={handleGenerate}
                     disabled={selectedTopics.length === 0}
-                    className="btn-primary w-full py-3.5 rounded-[var(--notoo-radius-md)] font-semibold text-sm disabled:opacity-40 flex justify-center items-center gap-2"
+                    className="notoo-btn notoo-btn-primary w-full"
                   >
                     <ClipboardCheck size={16} /> Generate Exam
                   </button>
@@ -368,12 +368,7 @@ export default function MockExam() {
                         placeholder="Your answer…"
                         value={answers[q.id] ?? ''}
                         onChange={e => setAnswers(prev => ({ ...prev, [q.id]: e.target.value }))}
-                        className="w-full mt-3 px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none resize-none"
-                        style={{
-                          backgroundColor: 'var(--notoo-surface-alt)',
-                          borderColor: 'var(--notoo-border)',
-                          color: 'var(--notoo-text-primary)',
-                        }}
+                        className="notoo-input mt-3 resize-none"
                         onFocus={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-primary)'}
                         onBlur={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-border)'}
                       />
@@ -386,7 +381,7 @@ export default function MockExam() {
             <button
               onClick={handleSubmit}
               disabled={submitting}
-              className="btn-primary w-full py-3.5 rounded-[var(--notoo-radius-md)] font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
+              className="notoo-btn notoo-btn-primary w-full"
             >
               {submitting ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle size={16} />}
               Submit Exam
@@ -411,7 +406,7 @@ export default function MockExam() {
               <button
                 onClick={handleReveal}
                 disabled={submitting}
-                className="btn-primary w-full py-3.5 rounded-[var(--notoo-radius-md)] font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
+                className="notoo-btn notoo-btn-primary w-full"
               >
                 {submitting ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
                 Reveal AI Answers
@@ -425,7 +420,7 @@ export default function MockExam() {
           <motion.div key="result" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             
             <div className="flex justify-end mb-4">
-              <button onClick={handleDownloadPDF} className="btn-secondary px-4 py-2 text-sm rounded-[var(--notoo-radius-md)]">
+              <button onClick={handleDownloadPDF} className="notoo-btn notoo-btn-secondary">
                 Download PDF
               </button>
             </div>
@@ -504,7 +499,7 @@ export default function MockExam() {
             </div>
 
             <button onClick={() => { setStep('select'); setExam(null); setResult(null); }}
-              className="btn-primary w-full mt-8 px-8 py-3 rounded-[var(--notoo-radius-md)] font-semibold text-sm">
+              className="notoo-btn notoo-btn-primary w-full mt-8">
               Try Another Exam
             </button>
           </motion.div>

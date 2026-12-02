@@ -67,13 +67,6 @@ export default function PastPaperManager() {
     }
   };
 
-  const inputClass = "w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none";
-  const inputStyle = {
-    backgroundColor: 'var(--notoo-surface-alt)',
-    borderColor: 'var(--notoo-border)',
-    color: 'var(--notoo-text-primary)',
-  };
-  const labelClass = "text-xs font-semibold uppercase tracking-widest mb-1.5 block";
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto">
@@ -90,7 +83,7 @@ export default function PastPaperManager() {
         {can('past_papers', 'write') && (
           <button
             onClick={() => setShowForm(v => !v)}
-            className="btn-primary flex items-center gap-2 text-sm"
+            className="notoo-btn notoo-btn-primary"
           >
             <Plus size={15} /> Add Paper
           </button>
@@ -108,21 +101,21 @@ export default function PastPaperManager() {
           </h3>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Subject</label>
-            <select required value={form.subject_id} onChange={e => setForm({ ...form, subject_id: e.target.value })} className={inputClass} style={inputStyle}>
+            <label className="notoo-label">Subject</label>
+            <select required value={form.subject_id} onChange={e => setForm({ ...form, subject_id: e.target.value })} className="notoo-input">
               <option value="">Select…</option>
               {subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
           </div>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Year</label>
-            <input type="number" required value={form.year} onChange={e => setForm({ ...form, year: +e.target.value })} className={inputClass} style={inputStyle} />
+            <label className="notoo-label">Year</label>
+            <input type="number" required value={form.year} onChange={e => setForm({ ...form, year: +e.target.value })} className="notoo-input" />
           </div>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Session</label>
-            <select value={form.session} onChange={e => setForm({ ...form, session: e.target.value })} className={inputClass} style={inputStyle}>
+            <label className="notoo-label">Session</label>
+            <select value={form.session} onChange={e => setForm({ ...form, session: e.target.value })} className="notoo-input">
               <option>May/June</option>
               <option>Oct/Nov</option>
               <option>Feb/Mar</option>
@@ -130,33 +123,33 @@ export default function PastPaperManager() {
           </div>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Paper No.</label>
-            <input type="number" value={form.paper_number} onChange={e => setForm({ ...form, paper_number: +e.target.value })} className={inputClass} style={inputStyle} min={1} max={9} />
+            <label className="notoo-label">Paper No.</label>
+            <input type="number" value={form.paper_number} onChange={e => setForm({ ...form, paper_number: +e.target.value })} className="notoo-input" min={1} max={9} />
           </div>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Question Paper URL (Drive)</label>
+            <label className="notoo-label">Question Paper URL (Drive)</label>
             <input
               type="text" required value={form.question_paper_url}
               onChange={e => handleUrlChange('question_paper_url', e.target.value)}
               placeholder="https://drive.google.com/…"
-              className={inputClass} style={inputStyle}
+              className="notoo-input"
             />
           </div>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Mark Scheme URL (Drive)</label>
+            <label className="notoo-label">Mark Scheme URL (Drive)</label>
             <input
               type="text" value={form.mark_scheme_url}
               onChange={e => handleUrlChange('mark_scheme_url', e.target.value)}
               placeholder="https://drive.google.com/…"
-              className={inputClass} style={inputStyle}
+              className="notoo-input"
             />
           </div>
 
           <div className="sm:col-span-2 flex gap-3 justify-end">
-            <button type="button" onClick={() => setShowForm(false)} className="btn-secondary text-sm">Cancel</button>
-            <button type="submit" disabled={saving} className="btn-primary flex items-center gap-2 text-sm">
+            <button type="button" onClick={() => setShowForm(false)} className="notoo-btn notoo-btn-secondary">Cancel</button>
+            <button type="submit" disabled={saving} className="notoo-btn notoo-btn-primary">
               <Upload size={14} /> {saving ? 'Saving…' : 'Add Paper'}
             </button>
           </div>

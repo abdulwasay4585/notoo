@@ -86,15 +86,14 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
               </div>
 
               {error && (
-                <div className="mb-6 p-3 rounded-lg text-sm border flex items-center justify-center"
-                  style={{ backgroundColor: 'var(--notoo-danger)', color: '#fff', borderColor: 'rgba(0,0,0,0.1)' }}>
+                <div className="notoo-alert-error mb-6">
                   {error}
                 </div>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-sm font-medium" style={{ color: 'var(--notoo-text-primary)' }}>Email</label>
+                  <label className="notoo-label">Email</label>
                   <div className="relative">
                     <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
                     <input
@@ -102,15 +101,14 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
                       required
                       value={email}
                       onChange={e => setEmail(e.target.value)}
-                      className="w-full pl-9 pr-4 py-2.5 rounded-lg border text-sm outline-none transition-colors"
-                      style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+                      className="notoo-input pl-9 pr-4"
                       placeholder="you@school.edu"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-sm font-medium" style={{ color: 'var(--notoo-text-primary)' }}>Password</label>
+                  <label className="notoo-label">Password</label>
                   <div className="relative">
                     <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 opacity-50" />
                     <input
@@ -118,8 +116,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
                       required
                       value={password}
                       onChange={e => setPassword(e.target.value)}
-                      className="w-full pl-9 pr-4 py-2.5 rounded-lg border text-sm outline-none transition-colors"
-                      style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+                      className="notoo-input pl-9 pr-4"
                       placeholder="••••••••"
                     />
                   </div>
@@ -128,8 +125,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 rounded-lg font-semibold text-sm transition-all duration-200 mt-2 flex items-center justify-center gap-2"
-                  style={{ backgroundColor: 'var(--notoo-primary)', color: '#ffffff' }}
+                  className="notoo-btn notoo-btn-primary w-full mt-2"
                 >
                   {loading ? <Loader2 size={16} className="animate-spin" /> : (isLogin ? 'Sign In' : 'Sign Up')}
                 </button>

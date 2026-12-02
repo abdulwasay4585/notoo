@@ -146,6 +146,46 @@ function rateLimit($bucket, $max, $window = 3600) {
     if (!$allowed) sendError('Too many requests. Please try again later.', 429);
 }
 
+const GUEST_CHAT_LIMIT = 3;
+const GUEST_CHAT_WINDOW = 86400; // one day
+
+/** The signed-in visitor (JWT, or the older tutor session token), or null for a guest. */
+function currentUser() {
+    return AuthMiddleware::resolve() ?: (getAuthUser() ?: null);
+}
+
+/**
+ * Guests may send GUEST_CHAT_LIMIT chat messages a day from one address.
+ * $change: 1 takes a message (returns false when none are left), -1 gives one back, 0 only looks.
+ * Returns how many messages are left.
+ */
+function guestChatQuota($change = 0) {
+    $fp = fopen(sys_get_temp_dir() . '/notoo_guestchat_' . md5(clientIp()), 'c+');
+    if (!$fp) return GUEST_CHAT_LIMIT;
+    flock($fp, LOCK_EX);
+    $now = time();
+    $hits = array_values(array_filter(json_decode(stream_get_contents($fp), true) ?: [], function ($t) use ($now) {
+        return $t > $now - GUEST_CHAT_WINDOW;
+    }));
+    $refused = false;
+    if ($change > 0) {
+        if (count($hits) >= GUEST_CHAT_LIMIT) $refused = true;
+        else $hits[] = $now;
+    } elseif ($change < 0 && $hits) {
+        array_pop($hits);
+    }
+    ftruncate($fp, 0);
+    rewind($fp);
+    fwrite($fp, json_encode($hits));
+    fclose($fp);
+    return $refused ? false : max(0, GUEST_CHAT_LIMIT - count($hits));
+}
+
+function sendGuestLimit() {
+    sendJson(['error' => 'You have used your ' . GUEST_CHAT_LIMIT . ' free messages. Sign in to keep chatting.',
+              'code' => 'guest_limit', 'guest_messages_left' => 0], 403);
+}
+
 /** Stops with 400 when any of the named fields is missing or blank. */
 function requireFields($data, $fields) {
     foreach ($fields as $field) {
@@ -577,16 +617,18 @@ try {
     // ─── Section 1: RAG Chat ─────────────────────────────────────────────────
 
     if ($path === 'chat/sessions' && $method === 'POST') {
-        $user = getAuthUser();
+        $user = currentUser();
         $userId = $user ? $user['id'] : null;
         $sessionId = bin2hex(random_bytes(16));
         $stmt = $pdo->prepare("INSERT INTO chat_sessions (user_id, user_session_id) VALUES (?, ?) RETURNING id");
         $stmt->execute([$userId, $sessionId]);
-        sendJson(['id' => $stmt->fetchColumn(), 'session_id' => $sessionId]);
+        sendJson(['id' => $stmt->fetchColumn(), 'session_id' => $sessionId,
+                  'guest_messages_left' => $user ? null : guestChatQuota(0)]);
     }
 
     if ($path === 'chat/upload' && $method === 'POST') {
         rateLimit('upload', 20);
+        if (!currentUser() && guestChatQuota(0) === 0) sendGuestLimit();
         if (!isset($_FILES['file']) || $_FILES['file']['error'] !== UPLOAD_ERR_OK) {
             sendError('No file uploaded or upload error');
         }
@@ -651,6 +693,13 @@ try {
 
         $apiKey = getGeminiApiKey();
         if (!$apiKey) sendError('Gemini API key not configured', 500);
+
+        // Guests get a few messages; the slot is given back if the AI fails to answer.
+        $guestLeft = null;
+        if (!currentUser()) {
+            $guestLeft = guestChatQuota(1);
+            if ($guestLeft === false) sendGuestLimit();
+        }
 
         // A follow-up such as "explain that again" only makes sense next to the previous question.
         $prev = $pdo->prepare("SELECT content FROM chat_messages WHERE session_id = ? AND role = 'user' ORDER BY id DESC LIMIT 1");
@@ -726,6 +775,7 @@ try {
         $assistantText = implode('', array_column($answerParts, 'text'));
         if ($assistantText === '') {
             error_log('Gemini chat error: ' . substr((string)$chatResponse, 0, 500));
+            if ($guestLeft !== null) guestChatQuota(-1);
             sendError('The AI service could not answer. Please try again.', 502);
         }
 
@@ -741,6 +791,7 @@ try {
         sendJson([
             'id' => $aMsg['id'], 'role' => 'assistant', 'content' => $assistantText,
             'cited_resource_ids' => $citedIds, 'created_at' => $aMsg['created_at'],
+            'guest_messages_left' => $guestLeft,
         ]);
     }
 

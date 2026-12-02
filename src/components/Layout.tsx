@@ -212,9 +212,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {user && user.role === 'tutor' && (
                 <Link to="/tutor"
                   className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150"
-                  style={{ color: '#6366f1' }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#8b5cf6'}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#6366f1'}
+                  style={{ color: 'var(--notoo-primary)' }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary-light)'}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary)'}
                 >
                   <GraduationCap size={15} /> Tutor Panel
                 </Link>
@@ -222,9 +222,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {user && user.role === 'student' && (
                 <Link to="/my-tutor"
                   className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150"
-                  style={{ color: '#6366f1' }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#8b5cf6'}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#6366f1'}
+                  style={{ color: 'var(--notoo-primary)' }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary-light)'}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary)'}
                 >
                   <GraduationCap size={15} /> My Tutor
                 </Link>
@@ -251,11 +251,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               ) : (
                 <Link
                   to="/signin"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-semibold transition-all duration-150 hover:scale-105 active:scale-95"
-                  style={{
-                    backgroundColor: 'var(--notoo-primary)',
-                    color: '#ffffff',
-                  }}
+                  className="notoo-btn notoo-btn-primary hidden sm:inline-flex"
                   onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--notoo-primary-dark)'}
                   onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--notoo-primary)'}
                 >
@@ -336,8 +332,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                           await logout();
                           window.location.href = '/';
                         }}
-                        className="w-full mt-4 flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold transition-all border"
-                        style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}
+                        className="notoo-btn notoo-btn-secondary w-full mt-4"
                       >
                         <LogOut size={18} /> Sign Out
                       </button>

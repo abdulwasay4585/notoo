@@ -95,7 +95,7 @@ export default function MyTutorCourses() {
           <div className="flex items-center gap-3 mb-2">
             <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>{selectedCourse.title}</h1>
             <span className="flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full"
-              style={{ backgroundColor: isPaid ? '#10b98115' : '#ef444415', color: isPaid ? '#10b981' : '#ef4444' }}>
+              style={{ backgroundColor: isPaid ? 'color-mix(in srgb, var(--notoo-success) 8%, transparent)' : 'color-mix(in srgb, var(--notoo-danger) 8%, transparent)', color: isPaid ? 'var(--notoo-success)' : 'var(--notoo-danger)' }}>
               {isPaid ? <><CheckCircle size={11} /> Paid</> : <><Lock size={11} /> Unpaid</>}
             </span>
           </div>
@@ -120,11 +120,11 @@ export default function MyTutorCourses() {
           ))}
         </div>
 
-        {dLoading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div> : (
+        {dLoading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /></div> : (
           <div className="py-4">
             {!isPaid ? (
               <div className="text-center py-16 px-4 border rounded-2xl" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
-                <Lock size={48} className="mx-auto mb-4" style={{ color: '#ef4444' }} />
+                <Lock size={48} className="mx-auto mb-4" style={{ color: 'var(--notoo-danger)' }} />
                 <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--notoo-text-primary)' }}>Content Locked</h3>
                 <p className="text-sm max-w-sm mx-auto" style={{ color: 'var(--notoo-text-secondary)' }}>
                   You need to pay the course fee to access the {detailTab}. Please submit your payment reference and wait for the tutor to confirm it.
@@ -258,13 +258,13 @@ export default function MyTutorCourses() {
         </div>
       </div>
 
-      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div> : (
+      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /></div> : (
         activeTab === 'enrolled' ? (
           enrolledCourses.length === 0 ? (
             <div className="text-center py-20" style={{ color: 'var(--notoo-text-secondary)' }}>
               <BookOpen size={40} className="mx-auto mb-3 opacity-30" />
               <p className="text-sm mb-4">You are not enrolled in any courses yet.</p>
-              <button onClick={() => setActiveTab('available')} className="px-4 py-2 rounded-xl text-white font-bold text-sm" style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' }}>
+              <button onClick={() => setActiveTab('available')} className="notoo-btn notoo-btn-primary">
                 Find a Course
               </button>
             </div>
@@ -275,15 +275,15 @@ export default function MyTutorCourses() {
                   onClick={() => selectCourse(c)}
                   className="p-6 rounded-3xl border cursor-pointer group transition-all"
                   style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
-                  onMouseEnter={e => e.currentTarget.style.borderColor = '#6366f1'}
+                  onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--notoo-primary)'}
                   onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--notoo-border)'}
                 >
                   <div className="flex justify-between items-start mb-4">
                     <div className="w-12 h-12 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110"
-                      style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' }}>
+                      style={{ background: 'var(--notoo-primary)' }}>
                       <BookOpen size={24} color="white" />
                     </div>
-                    {c.fee_paid ? <CheckCircle size={18} color="#10b981" /> : <Lock size={18} color="#ef4444" />}
+                    {c.fee_paid ? <CheckCircle size={18} style={{ color: 'var(--notoo-success)' }} /> : <Lock size={18} style={{ color: 'var(--notoo-danger)' }} />}
                   </div>
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <h3 className="text-xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>{c.title}</h3>
@@ -314,7 +314,7 @@ export default function MyTutorCourses() {
                   style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
                 >
                   <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-4 shrink-0"
-                    style={{ background: 'linear-gradient(135deg, #10b981, #059669)' }}>
+                    style={{ background: 'var(--notoo-success)' }}>
                     <BookOpen size={24} color="white" />
                   </div>
                   <div className="flex items-center justify-between gap-2 mb-1">
@@ -330,7 +330,7 @@ export default function MyTutorCourses() {
                     <div className="flex gap-3 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>
                       <span className="flex items-center gap-1"><Video size={14}/> {c.video_count}</span>
                     </div>
-                    <button onClick={() => handleEnroll(c.id)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white transition-all hover:scale-105 active:scale-95" style={{ background: '#10b981' }}>
+                    <button onClick={() => handleEnroll(c.id)} className="notoo-btn notoo-btn-primary px-3 py-1.5 text-xs">
                       <PlusCircle size={14} /> Enroll
                     </button>
                   </div>

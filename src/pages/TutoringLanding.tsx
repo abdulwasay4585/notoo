@@ -20,7 +20,7 @@ export default function TutoringLanding() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             
             <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
-              Connect. Learn. <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(135deg, #6366f1, #8b5cf6)' }}>Succeed.</span>
+              Connect. Learn. <span style={{ color: 'var(--notoo-primary)' }}>Succeed.</span>
             </h1>
             <p className="text-lg md:text-xl leading-relaxed mb-10" style={{ color: 'var(--notoo-text-secondary)' }}>
               Whether you want to share your expertise and earn as a tutor, or master new subjects with personalized guidance as a student, NOTOO connects you seamlessly.
@@ -29,7 +29,7 @@ export default function TutoringLanding() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link to="/tutor-register"
                 className="w-full sm:w-auto px-8 py-4 rounded-xl text-white font-semibold flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all"
-                style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' }}>
+                style={{ background: 'var(--notoo-primary)' }}>
                 <GraduationCap size={20} />
                 Become a Tutor
               </Link>
@@ -54,7 +54,7 @@ export default function TutoringLanding() {
             <div className="absolute top-0 right-0 p-8 opacity-5">
               <GraduationCap size={120} />
             </div>
-            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' }}>
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ background: 'var(--notoo-primary)' }}>
               <GraduationCap size={28} color="white" />
             </div>
             <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>For Tutors</h3>
@@ -72,7 +72,7 @@ export default function TutoringLanding() {
                 <span>Manage student enrollments and verify payments seamlessly.</span>
               </li>
             </ul>
-            <Link to="/tutor-register" className="inline-flex items-center gap-2 font-semibold transition-colors" style={{ color: '#6366f1' }}>
+            <Link to="/tutor-register" className="inline-flex items-center gap-2 font-semibold transition-colors" style={{ color: 'var(--notoo-primary)' }}>
               Start Teaching <ArrowRight size={18} />
             </Link>
           </motion.div>
@@ -84,7 +84,7 @@ export default function TutoringLanding() {
             <div className="absolute top-0 right-0 p-8 opacity-5">
               <BookOpen size={120} />
             </div>
-            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ background: 'linear-gradient(135deg, #10b981, #059669)' }}>
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ background: 'var(--notoo-success)' }}>
               <Users size={28} color="white" />
             </div>
             <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>For Students</h3>
@@ -102,7 +102,7 @@ export default function TutoringLanding() {
                 <span>Stay on track with live class reminders and announcements.</span>
               </li>
             </ul>
-            <Link to={getStudentPath()} className="inline-flex items-center gap-2 font-semibold transition-colors" style={{ color: '#10b981' }}>
+            <Link to={getStudentPath()} className="inline-flex items-center gap-2 font-semibold transition-colors" style={{ color: 'var(--notoo-success)' }}>
               Start Learning <ArrowRight size={18} />
             </Link>
           </motion.div>
@@ -114,8 +114,8 @@ export default function TutoringLanding() {
 
 function CheckIcon() {
   return (
-    <div className="w-5 h-5 rounded-full flex items-center justify-center bg-gray-100 dark:bg-gray-800 shrink-0">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--notoo-text-primary)' }}>
+    <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-primary) 14%, transparent)' }}>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--notoo-primary)' }}>
         <polyline points="20 6 9 17 4 12"></polyline>
       </svg>
     </div>

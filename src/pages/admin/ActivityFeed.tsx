@@ -181,8 +181,7 @@ export default function ActivityFeed() {
         <select
           value={filterUser}
           onChange={e => { setFilterUser(e.target.value); setPage(1); }}
-          className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-          style={selectStyle}
+          className="notoo-input"
         >
           <option value="">All interns</option>
           {interns.map(i => <option key={i.id} value={i.id}>{i.username}</option>)}
@@ -191,8 +190,7 @@ export default function ActivityFeed() {
         <select
           value={filterAction}
           onChange={e => { setFilterAction(e.target.value); setPage(1); }}
-          className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-          style={selectStyle}
+          className="notoo-input"
         >
           <option value="">All actions</option>
           <option value="created">Created</option>
@@ -203,8 +201,7 @@ export default function ActivityFeed() {
         <select
           value={filterEntity}
           onChange={e => { setFilterEntity(e.target.value); setPage(1); }}
-          className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-          style={selectStyle}
+          className="notoo-input"
         >
           <option value="">All types</option>
           <option value="resource">Resource</option>
@@ -217,15 +214,13 @@ export default function ActivityFeed() {
           <input
             type="date" value={filterDateFrom}
             onChange={e => { setFilterDateFrom(e.target.value); setPage(1); }}
-            className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-            style={selectStyle}
+            className="notoo-input"
           />
           <span className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>–</span>
           <input
             type="date" value={filterDateTo}
             onChange={e => { setFilterDateTo(e.target.value); setPage(1); }}
-            className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-            style={selectStyle}
+            className="notoo-input"
           />
         </div>
 

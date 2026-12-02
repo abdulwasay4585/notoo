@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { Users, BookOpen, Video, Radio, CheckCircle, XCircle, GraduationCap, TrendingUp } from 'lucide-react';
 import { fetchTutorDashboard } from '../../api';
 import { useAuth } from '../../context/AuthContext';
+import { tint } from '../../lib/colors';
 
 export default function TutorDashboard() {
   const { user } = useAuth();
@@ -15,12 +16,12 @@ export default function TutorDashboard() {
   }, []);
 
   const cards = stats ? [
-    { label: 'Total Students', value: stats.students, icon: Users, color: '#6366f1', bg: '#6366f110' },
-    { label: 'Courses', value: stats.courses, icon: BookOpen, color: '#10b981', bg: '#10b98110' },
-    { label: 'Videos', value: stats.videos, icon: Video, color: '#f59e0b', bg: '#f59e0b10' },
-    { label: 'Upcoming Classes', value: stats.upcoming_classes, icon: Radio, color: '#8b5cf6', bg: '#8b5cf610' },
-    { label: 'Paid Fees', value: stats.paid, icon: CheckCircle, color: '#10b981', bg: '#10b98110' },
-    { label: 'Unpaid Fees', value: stats.unpaid, icon: XCircle, color: '#ef4444', bg: '#ef444410' },
+    { label: 'Total Students', value: stats.students, icon: Users, color: 'var(--notoo-primary)', bg: 'color-mix(in srgb, var(--notoo-primary) 6%, transparent)' },
+    { label: 'Courses', value: stats.courses, icon: BookOpen, color: 'var(--notoo-success)', bg: 'color-mix(in srgb, var(--notoo-success) 6%, transparent)' },
+    { label: 'Videos', value: stats.videos, icon: Video, color: 'var(--notoo-warning)', bg: 'color-mix(in srgb, var(--notoo-warning) 6%, transparent)' },
+    { label: 'Upcoming Classes', value: stats.upcoming_classes, icon: Radio, color: 'var(--notoo-primary-light)', bg: 'color-mix(in srgb, var(--notoo-primary-light) 6%, transparent)' },
+    { label: 'Paid Fees', value: stats.paid, icon: CheckCircle, color: 'var(--notoo-success)', bg: 'color-mix(in srgb, var(--notoo-success) 6%, transparent)' },
+    { label: 'Unpaid Fees', value: stats.unpaid, icon: XCircle, color: 'var(--notoo-danger)', bg: 'color-mix(in srgb, var(--notoo-danger) 6%, transparent)' },
   ] : [];
 
   return (
@@ -28,10 +29,10 @@ export default function TutorDashboard() {
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-1">
-          <GraduationCap size={18} style={{ color: '#6366f1' }} />
-          <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#6366f1' }}>Tutor Panel</span>
+          <GraduationCap size={18} style={{ color: 'var(--notoo-primary)' }} />
+          <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--notoo-primary)' }}>Tutor Panel</span>
         </div>
-        <h1 className="text-3xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
+        <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
           Welcome back, {user?.first_name || user?.username || user?.email?.split('@')[0]} 👋
         </h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>Here's what's happening with your students today.</p>
@@ -71,21 +72,21 @@ export default function TutorDashboard() {
       {/* Quick Actions */}
       <div className="mt-8 p-6 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
         <div className="flex items-center gap-2 mb-4">
-          <TrendingUp size={16} style={{ color: '#6366f1' }} />
+          <TrendingUp size={16} style={{ color: 'var(--notoo-primary)' }} />
           <h2 className="font-semibold text-sm" style={{ color: 'var(--notoo-text-primary)' }}>Quick Links</h2>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { label: 'Add Student', path: '/tutor/students', icon: Users, color: '#6366f1' },
-            { label: 'New Course', path: '/tutor/courses', icon: BookOpen, color: '#10b981' },
-            { label: 'Schedule Class', path: '/tutor/classes', icon: Radio, color: '#8b5cf6' },
-            { label: 'Announcement', path: '/tutor/announcements', icon: GraduationCap, color: '#f59e0b' },
+            { label: 'Add Student', path: '/tutor/students', icon: Users, color: 'var(--notoo-primary)' },
+            { label: 'New Course', path: '/tutor/courses', icon: BookOpen, color: 'var(--notoo-success)' },
+            { label: 'Schedule Class', path: '/tutor/classes', icon: Radio, color: 'var(--notoo-primary-light)' },
+            { label: 'Announcement', path: '/tutor/announcements', icon: GraduationCap, color: 'var(--notoo-warning)' },
           ].map(link => (
             <a key={link.path} href={link.path}
               className="flex flex-col items-center gap-2 p-4 rounded-xl border text-center transition-all duration-150 hover:scale-105"
               style={{ borderColor: 'var(--notoo-border)', backgroundColor: 'var(--notoo-surface-alt)' }}
             >
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: link.color + '15' }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: tint(link.color, 8) }}>
                 <link.icon size={18} style={{ color: link.color }} />
               </div>
               <span className="text-xs font-medium" style={{ color: 'var(--notoo-text-primary)' }}>{link.label}</span>

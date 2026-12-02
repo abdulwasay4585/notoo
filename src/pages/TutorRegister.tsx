@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { GraduationCap, Mail, Lock, User, BookOpen, Loader2, AlertCircle, Eye, EyeOff, X } from 'lucide-react';
+import { GraduationCap, Mail, Lock, User, BookOpen, Loader2, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { registerTutor } from '../api';
 import { useAuth } from '../context/AuthContext';
 
@@ -29,30 +29,36 @@ export default function TutorRegister() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 relative" style={{ backgroundColor: 'var(--notoo-background)' }}>
-      {/* Back Button */}
-      <Link to="/" className="absolute top-6 left-6 p-2 rounded-full transition-colors" 
-        style={{ backgroundColor: 'var(--notoo-surface-alt)', color: 'var(--notoo-text-secondary)' }}
-        onMouseEnter={e => (e.currentTarget.style.color = 'var(--notoo-text-primary)')}
-        onMouseLeave={e => (e.currentTarget.style.color = 'var(--notoo-text-secondary)')}>
-        <X size={20} />
-      </Link>
+    <div
+      className="min-h-screen flex items-center justify-center px-4 py-24"
+      style={{
+        background: 'radial-gradient(circle at top right, color-mix(in srgb, var(--notoo-primary) 8%, transparent), transparent 400px), var(--notoo-background)',
+      }}
+    >
+      <div className="absolute top-8 left-8">
+        <Link to="/" className="flex items-center gap-2 text-2xl font-bold tracking-tighter" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-primary)' }}>
+          <img src="/logo.png" alt="NOTOO Logo" className="w-8 h-8 object-contain" />
+          NOTOO
+        </Link>
+      </div>
 
-      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
-        {/* Logo */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="w-full max-w-md p-8 rounded-3xl border shadow-xl relative overflow-hidden"
+        style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
+      >
+        <div className="absolute top-0 left-0 w-full h-1" style={{ background: 'var(--notoo-primary)' }} />
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4" style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
-            <GraduationCap size={28} color="white" />
-          </div>
-          <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
+          <h1 className="text-3xl font-bold mb-2" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
             Become a Tutor
           </h1>
-          <p className="text-sm mt-1" style={{ color: 'var(--notoo-text-secondary)' }}>Create your tutor account on NOTOO</p>
+          <p className="text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>Create your tutor account on NOTOO</p>
         </div>
 
-        <div className="p-8 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
+        <div>
           {error && (
-            <div className="flex items-center gap-2 p-3 rounded-xl mb-5 text-sm" style={{ backgroundColor: '#ef444415', color: '#ef4444' }}>
+            <div className="notoo-alert-error mb-5">
               <AlertCircle size={14} /> {error}
             </div>
           )}
@@ -65,7 +71,7 @@ export default function TutorRegister() {
               { key: 'subjects', label: 'Subjects You Teach', icon: BookOpen, type: 'text', placeholder: 'e.g. Physics, Math, Chemistry' },
             ].map(f => (
               <div key={f.key}>
-                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>{f.label}</label>
+                <label className="notoo-label">{f.label}</label>
                 <div className="relative">
                   <f.icon size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--notoo-text-secondary)' }} />
                   <input aria-label={f.label} 
@@ -73,8 +79,7 @@ export default function TutorRegister() {
                     value={(form as any)[f.key]} 
                     onChange={e => setForm(d => ({ ...d, [f.key]: e.target.value }))}
                     placeholder={f.placeholder}
-                    className={`w-full pl-10 ${f.key === 'password' ? 'pr-10' : 'pr-4'} py-2.5 rounded-xl border text-sm outline-none`}
-                    style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} 
+                    className={`notoo-input pl-10 ${f.key === 'password' ? 'pr-10' : ''}`}
                   />
                   {f.key === 'password' && (
                     <button 
@@ -90,25 +95,23 @@ export default function TutorRegister() {
               </div>
             ))}
             <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Short Bio (optional)</label>
+              <label className="notoo-label">Short Bio (optional)</label>
               <textarea aria-label="Short Bio (optional)" rows={2} value={form.bio} onChange={e => setForm(d => ({ ...d, bio: e.target.value }))}
                 placeholder="Tell students about yourself..."
-                className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none resize-none"
-                style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                className="notoo-input resize-none" />
             </div>
 
             <button type="submit" disabled={loading}
-              className="w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 mt-2"
-              style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+              className="notoo-btn notoo-btn-primary w-full mt-2">
               {loading ? <Loader2 size={16} className="animate-spin" /> : <GraduationCap size={16} />}
               Create Tutor Account
             </button>
           </form>
 
-          <div className="mt-4 text-center">
-            <span className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>Already have an account? </span>
-            <Link to="/signin" className="text-xs font-semibold" style={{ color: '#6366f1' }}>Sign in</Link>
-          </div>
+          <p className="mt-6 text-center text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
+            Already have an account?{' '}
+            <Link to="/signin" className="font-semibold" style={{ color: 'var(--notoo-primary)' }}>Sign in</Link>
+          </p>
         </div>
       </motion.div>
     </div>

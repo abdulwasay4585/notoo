@@ -46,13 +46,12 @@ export default function TutorAnnouncements() {
           <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>Push notifications and updates to your enrolled students.</p>
         </div>
         <button onClick={() => { setError(''); setForm({ title: '', body: '', course_id: '' }); setModalOpen(true); }}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white"
-          style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)' }}>
+          className="notoo-btn notoo-btn-primary">
           <Plus size={15} /> New Post
         </button>
       </div>
 
-      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#f59e0b' }} /></div>
+      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-warning)' }} /></div>
         : announcements.length === 0 ? (
           <div className="text-center py-20 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
             <Bell size={40} className="mx-auto mb-3 opacity-30" />
@@ -65,21 +64,21 @@ export default function TutorAnnouncements() {
                 className="p-5 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3 flex-1 min-w-0">
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)' }}>
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'var(--notoo-warning)' }}>
                       <Bell size={15} color="white" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
                         <h3 className="font-semibold text-sm" style={{ color: 'var(--notoo-text-primary)' }}>{a.title}</h3>
                         {a.course_title && (
-                          <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#6366f115', color: '#6366f1' }}>{a.course_title}</span>
+                          <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-primary) 8%, transparent)', color: 'var(--notoo-primary)' }}>{a.course_title}</span>
                         )}
                       </div>
                       {a.body && <p className="text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>{a.body}</p>}
                       <p className="text-xs mt-2" style={{ color: 'var(--notoo-text-secondary)' }}>{timeAgo(a.created_at)}</p>
                     </div>
                   </div>
-                  <button onClick={() => handleDelete(a.id)} className="p-1.5 rounded-lg shrink-0 hover:bg-[#ef444415]" style={{ color: '#ef4444' }}>
+                  <button onClick={() => handleDelete(a.id)} className="p-1.5 rounded-lg shrink-0 hover:bg-[color-mix(in_srgb,_var(--notoo-danger)_8%,_transparent)]" style={{ color: 'var(--notoo-danger)' }}>
                     <Trash2 size={14} />
                   </button>
                 </div>
@@ -96,27 +95,24 @@ export default function TutorAnnouncements() {
               <h2 className="text-lg font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>Post Announcement</h2>
               <button onClick={() => setModalOpen(false)} style={{ color: 'var(--notoo-text-secondary)' }}><X size={18} /></button>
             </div>
-            {error && <div className="flex items-center gap-2 p-3 rounded-xl mb-4 text-sm" style={{ backgroundColor: '#ef444415', color: '#ef4444' }}><AlertCircle size={14} /> {error}</div>}
+            {error && <div className="notoo-alert-error mb-4"><AlertCircle size={14} /> {error}</div>}
             <div className="space-y-3 mb-5">
               <div>
-                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Title</label>
+                <label className="notoo-label">Title</label>
                 <input value={form.title} onChange={e => setForm(d => ({ ...d, title: e.target.value }))} placeholder="e.g. New video uploaded!"
-                  className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none"
-                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                  className="notoo-input" />
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Message (optional)</label>
+                <label className="notoo-label">Message (optional)</label>
                 <textarea rows={3} value={form.body} onChange={e => setForm(d => ({ ...d, body: e.target.value }))}
                   placeholder="Add more details..."
-                  className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none resize-none"
-                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                  className="notoo-input resize-none" />
               </div>
               {courses.length > 0 && (
                 <div>
-                  <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Target Course (optional)</label>
+                  <label className="notoo-label">Target Course (optional)</label>
                   <select value={form.course_id} onChange={e => setForm(d => ({ ...d, course_id: e.target.value }))}
-                    className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none"
-                    style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}>
+                    className="notoo-input">
                     <option value="">All students</option>
                     {courses.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
                   </select>
@@ -124,11 +120,9 @@ export default function TutorAnnouncements() {
               )}
             </div>
             <div className="flex gap-3">
-              <button onClick={() => setModalOpen(false)} className="flex-1 py-2.5 rounded-xl border text-sm font-semibold"
-                style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}>Cancel</button>
+              <button onClick={() => setModalOpen(false)} className="notoo-btn notoo-btn-secondary flex-1">Cancel</button>
               <button onClick={handleSave} disabled={saving}
-                className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2"
-                style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)' }}>
+                className="notoo-btn notoo-btn-primary flex-1">
                 {saving ? <Loader2 size={14} className="animate-spin" /> : <Bell size={14} />} Post
               </button>
             </div>

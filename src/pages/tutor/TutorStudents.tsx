@@ -66,8 +66,7 @@ export default function TutorStudents() {
           <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>Monitor your enrolled students and fee status.</p>
         </div>
         <button onClick={() => setEnrollModalOpen(true)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white"
-          style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+          className="notoo-btn notoo-btn-primary">
           <UserPlus size={15} /> Enroll Student
         </button>
       </div>
@@ -77,12 +76,11 @@ export default function TutorStudents() {
         <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--notoo-text-secondary)' }} />
         <input aria-label="Search students" value={search} onChange={e => setSearch(e.target.value)}
           placeholder="Search students..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm outline-none"
-          style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+          className="notoo-input pl-10 pr-4" />
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div>
+        <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /></div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-20 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
           <Users size={40} className="mx-auto mb-3 opacity-30" /> No students yet. Enroll your first student!
@@ -94,7 +92,7 @@ export default function TutorStudents() {
               className="rounded-2xl border overflow-hidden" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
               <div className="flex items-center gap-4 p-4 cursor-pointer" onClick={() => loadEnrollments(s.id)}>
                 <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 text-white"
-                  style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+                  style={{ background: 'var(--notoo-primary)' }}>
                   {(s.username || s.email)[0].toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -105,8 +103,8 @@ export default function TutorStudents() {
                   <Clock size={11} /> {timeAgo(s.last_seen)}
                 </div>
                 <div className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full"
-                  style={{ backgroundColor: Number(s.paid_courses) === Number(s.total_courses) && Number(s.total_courses) > 0 ? '#10b98115' : '#ef444415',
-                    color: Number(s.paid_courses) === Number(s.total_courses) && Number(s.total_courses) > 0 ? '#10b981' : '#ef4444' }}>
+                  style={{ backgroundColor: Number(s.paid_courses) === Number(s.total_courses) && Number(s.total_courses) > 0 ? 'color-mix(in srgb, var(--notoo-success) 8%, transparent)' : 'color-mix(in srgb, var(--notoo-danger) 8%, transparent)',
+                    color: Number(s.paid_courses) === Number(s.total_courses) && Number(s.total_courses) > 0 ? 'var(--notoo-success)' : 'var(--notoo-danger)' }}>
                   {Number(s.paid_courses) === Number(s.total_courses) && Number(s.total_courses) > 0 ? <CheckCircle size={11} /> : <XCircle size={11} />}
                   {s.paid_courses}/{s.total_courses} paid
                 </div>
@@ -129,8 +127,8 @@ export default function TutorStudents() {
                           <button onClick={() => toggleFee(e.id, e.fee_paid, s.id)}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
                             style={{
-                              backgroundColor: e.fee_paid ? '#10b98115' : '#ef444415',
-                              color: e.fee_paid ? '#10b981' : '#ef4444',
+                              backgroundColor: e.fee_paid ? 'color-mix(in srgb, var(--notoo-success) 8%, transparent)' : 'color-mix(in srgb, var(--notoo-danger) 8%, transparent)',
+                              color: e.fee_paid ? 'var(--notoo-success)' : 'var(--notoo-danger)',
                             }}>
                             {e.fee_paid ? <><CheckCircle size={11} /> Paid</> : <><XCircle size={11} /> Unpaid</>}
                           </button>
@@ -152,34 +150,30 @@ export default function TutorStudents() {
             className="w-full max-w-md p-6 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
             <h2 className="text-lg font-bold mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>Enroll Student</h2>
             {error && (
-              <div className="flex items-center gap-2 p-3 rounded-xl mb-4 text-sm" style={{ backgroundColor: '#ef444415', color: '#ef4444' }}>
+              <div className="notoo-alert-error mb-4">
                 <AlertCircle size={14} /> {error}
               </div>
             )}
             <div className="space-y-3 mb-4">
               <div>
-                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Student User ID</label>
+                <label className="notoo-label">Student User ID</label>
                 <input aria-label="Student User ID" type="number" value={enrollData.student_id} onChange={e => setEnrollData(d => ({ ...d, student_id: e.target.value }))}
                   placeholder="Enter student user ID"
-                  className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none"
-                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                  className="notoo-input" />
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Course</label>
+                <label className="notoo-label">Course</label>
                 <select aria-label="Course" value={enrollData.course_id} onChange={e => setEnrollData(d => ({ ...d, course_id: e.target.value }))}
-                  className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none"
-                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}>
+                  className="notoo-input">
                   <option value="">Select a course</option>
                   {courses.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
                 </select>
               </div>
             </div>
             <div className="flex gap-3">
-              <button onClick={() => setEnrollModalOpen(false)} className="flex-1 py-2.5 rounded-xl border text-sm font-semibold"
-                style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}>Cancel</button>
+              <button onClick={() => setEnrollModalOpen(false)} className="notoo-btn notoo-btn-secondary flex-1">Cancel</button>
               <button onClick={handleEnroll} disabled={enrolling}
-                className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2"
-                style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+                className="notoo-btn notoo-btn-primary flex-1">
                 {enrolling ? <Loader2 size={14} className="animate-spin" /> : <UserPlus size={14} />} Enroll
               </button>
             </div>

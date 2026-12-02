@@ -10,12 +10,13 @@ import {
   addResource, updateResource, deleteResource, tagResource,
   fetchPastPapers, addPastPaper,
 } from '../api';
+import { tint } from '../lib/colors';
 
 // ─── Shared Input Field ────────────────────────────────────────────────────
 function Field({ label, value, onChange, required = false, type = "text" }: any) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--notoo-text-secondary)' }}>
+      <label className="notoo-label">
         {label}
       </label>
       <input
@@ -23,12 +24,7 @@ function Field({ label, value, onChange, required = false, type = "text" }: any)
         required={required}
         value={value}
         onChange={e => onChange(e.target.value)}
-        className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-        style={{
-          backgroundColor: 'var(--notoo-surface-alt)',
-          borderColor: 'var(--notoo-border)',
-          color: 'var(--notoo-text-primary)'
-        }}
+        className="notoo-input"
       />
     </div>
   );
@@ -227,7 +223,7 @@ export default function AdminDashboard() {
           </div>
           <button
             onClick={openAdd}
-            className="btn-primary flex items-center gap-2 px-4 py-2.5 rounded-[var(--notoo-radius-md)] text-sm"
+            className="notoo-btn notoo-btn-primary"
           >
             <Plus size={16} /> Add Resource
           </button>
@@ -285,7 +281,7 @@ export default function AdminDashboard() {
                     <span
                       className="ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded-full uppercase"
                       style={{
-                        backgroundColor: (statusColor as any)[res.submission_status] + '20',
+                        backgroundColor: tint((statusColor as any)[res.submission_status], 13),
                         color: (statusColor as any)[res.submission_status],
                       }}
                     >
@@ -386,7 +382,7 @@ export default function AdminDashboard() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-widest mb-1.5"
+                  <label className="notoo-label"
                     style={{ color: 'var(--notoo-text-secondary)' }}>
                     Type
                   </label>
@@ -394,12 +390,7 @@ export default function AdminDashboard() {
                     required
                     value={formData.type}
                     onChange={e => setFormData({ ...formData, type: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-                    style={{
-                      backgroundColor: 'var(--notoo-surface-alt)',
-                      borderColor: 'var(--notoo-border)',
-                      color: 'var(--notoo-text-primary)',
-                    }}
+                    className="notoo-input"
                   >
                     <option value="notes">Notes</option>
                     <option value="book">Book</option>
@@ -408,7 +399,7 @@ export default function AdminDashboard() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-widest mb-1.5"
+                  <label className="notoo-label"
                     style={{ color: 'var(--notoo-text-secondary)' }}>
                     Category
                   </label>
@@ -416,12 +407,7 @@ export default function AdminDashboard() {
                     required
                     value={formData.category_id}
                     onChange={e => setFormData({ ...formData, category_id: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-                    style={{
-                      backgroundColor: 'var(--notoo-surface-alt)',
-                      borderColor: 'var(--notoo-border)',
-                      color: 'var(--notoo-text-primary)',
-                    }}
+                    className="notoo-input"
                   >
                     <option value="">Select…</option>
                     {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -430,7 +416,7 @@ export default function AdminDashboard() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-widest mb-1.5"
+                <label className="notoo-label"
                   style={{ color: 'var(--notoo-text-secondary)' }}>
                   Subject
                 </label>
@@ -438,12 +424,7 @@ export default function AdminDashboard() {
                   required
                   value={formData.subject_id}
                   onChange={e => setFormData({ ...formData, subject_id: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-                  style={{
-                    backgroundColor: 'var(--notoo-surface-alt)',
-                    borderColor: 'var(--notoo-border)',
-                    color: 'var(--notoo-text-primary)',
-                  }}
+                  className="notoo-input"
                 >
                   <option value="">Select…</option>
                   {subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -452,7 +433,7 @@ export default function AdminDashboard() {
 
               <button
                 type="submit"
-                className="btn-primary w-full py-3 rounded-[var(--notoo-radius-md)] font-semibold text-sm flex items-center justify-center gap-2 mt-2"
+                className="notoo-btn notoo-btn-primary w-full mt-2"
               >
                 <Upload size={15} />
                 {editingId ? 'Save Changes' : 'Add Resource'}
@@ -504,35 +485,35 @@ function PastPapersAdmin({ subjects }: { subjects: any[] }) {
       <form onSubmit={handleAdd} className="rounded-[var(--notoo-radius-lg)] border p-6 mb-8 grid grid-cols-2 gap-4" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
         <h3 className="col-span-2 text-sm font-semibold mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>Add New Paper</h3>
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--notoo-text-secondary)' }}>Subject</label>
-          <select required value={form.subject_id} onChange={e => setForm({ ...form, subject_id: e.target.value })} className="px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none" style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}>
+          <label className="notoo-label">Subject</label>
+          <select required value={form.subject_id} onChange={e => setForm({ ...form, subject_id: e.target.value })} className="notoo-input">
             <option value="">Select…</option>
             {subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </div>
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--notoo-text-secondary)' }}>Year</label>
-          <input type="number" required value={form.year} onChange={e => setForm({ ...form, year: +e.target.value })} className="px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none" style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+          <label className="notoo-label">Year</label>
+          <input type="number" required value={form.year} onChange={e => setForm({ ...form, year: +e.target.value })} className="notoo-input" />
         </div>
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--notoo-text-secondary)' }}>Session</label>
-          <select value={form.session} onChange={e => setForm({ ...form, session: e.target.value })} className="px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none" style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}>
+          <label className="notoo-label">Session</label>
+          <select value={form.session} onChange={e => setForm({ ...form, session: e.target.value })} className="notoo-input">
             <option>May/June</option><option>Oct/Nov</option><option>Feb/Mar</option>
           </select>
         </div>
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--notoo-text-secondary)' }}>Paper No.</label>
-          <input type="number" value={form.paper_number} onChange={e => setForm({ ...form, paper_number: +e.target.value })} className="px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none" style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} min={1} max={9} />
+          <label className="notoo-label">Paper No.</label>
+          <input type="number" value={form.paper_number} onChange={e => setForm({ ...form, paper_number: +e.target.value })} className="notoo-input" min={1} max={9} />
         </div>
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--notoo-text-secondary)' }}>Question Paper URL</label>
-          <input type="url" required value={form.question_paper_url} onChange={e => setForm({ ...form, question_paper_url: e.target.value })} placeholder="https://..." className="px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none" style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+          <label className="notoo-label">Question Paper URL</label>
+          <input type="url" required value={form.question_paper_url} onChange={e => setForm({ ...form, question_paper_url: e.target.value })} placeholder="https://..." className="notoo-input" />
         </div>
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--notoo-text-secondary)' }}>Mark Scheme URL</label>
-          <input type="url" value={form.mark_scheme_url} onChange={e => setForm({ ...form, mark_scheme_url: e.target.value })} placeholder="https://..." className="px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none" style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+          <label className="notoo-label">Mark Scheme URL</label>
+          <input type="url" value={form.mark_scheme_url} onChange={e => setForm({ ...form, mark_scheme_url: e.target.value })} placeholder="https://..." className="notoo-input" />
         </div>
-        <button type="submit" disabled={saving} className="col-span-2 btn-primary py-2.5 rounded-[var(--notoo-radius-md)] text-sm font-semibold flex items-center justify-center gap-2">
+        <button type="submit" disabled={saving} className="notoo-btn notoo-btn-primary col-span-2">
           <Upload size={14} /> {saving ? 'Saving…' : 'Add Paper'}
         </button>
       </form>

@@ -72,14 +72,13 @@ export default function TutorVideos() {
         </div>
         {selectedCourse && (
           <button onClick={() => { setError(''); setForm({ title: '', youtube_url: '', description: '' }); setModalOpen(true); }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white"
-            style={{ background: 'linear-gradient(135deg,#ef4444,#f97316)' }}>
+            className="notoo-btn notoo-btn-primary">
             <Plus size={15} /> Add Video
           </button>
         )}
       </div>
 
-      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div> : (
+      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /></div> : (
         <>
           {courses.length === 0 ? (
             <div className="text-center py-16 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
@@ -93,11 +92,11 @@ export default function TutorVideos() {
                   onClick={() => setSelectedCourse(c)}
                   className="p-6 rounded-3xl border cursor-pointer group transition-all"
                   style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
-                  onMouseEnter={e => e.currentTarget.style.borderColor = '#6366f1'}
+                  onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--notoo-primary)'}
                   onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--notoo-border)'}
                 >
                   <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-110"
-                    style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' }}>
+                    style={{ background: 'var(--notoo-primary)' }}>
                     <Youtube size={24} color="white" />
                   </div>
                   <h3 className="text-xl font-bold mb-2" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>{c.title}</h3>
@@ -116,7 +115,7 @@ export default function TutorVideos() {
               <h2 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
                 {selectedCourse.title} Videos
               </h2>
-              {vLoading ? <div className="flex justify-center py-10"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div> : videos.length === 0 ? (
+              {vLoading ? <div className="flex justify-center py-10"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /></div> : videos.length === 0 ? (
                 <div className="text-center py-16 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
                   <Youtube size={40} className="mx-auto mb-3 opacity-30" /> No videos for this course yet.
                 </div>
@@ -152,13 +151,13 @@ export default function TutorVideos() {
                           </div>
                           <div className="flex items-center justify-between mt-3">
                             {ytId ? (
-                              <a href={youtubeWatchUrl(ytId)} target="_blank" rel="noopener noreferrer" className="text-xs hover:underline flex items-center gap-1" style={{ color: '#ef4444' }}>
+                              <a href={youtubeWatchUrl(ytId)} target="_blank" rel="noopener noreferrer" className="text-xs hover:underline flex items-center gap-1" style={{ color: 'var(--notoo-danger)' }}>
                                 Watch on YouTube <ExternalLink size={12} />
                               </a>
                             ) : (
                               <span className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>Not a valid YouTube link</span>
                             )}
-                            <button onClick={() => handleDelete(v.id)} className="p-1.5 rounded-md hover:bg-white/10 transition-colors" style={{ color: '#ef4444' }} title="Delete">
+                            <button onClick={() => handleDelete(v.id)} className="p-1.5 rounded-md hover:bg-white/10 transition-colors" style={{ color: 'var(--notoo-danger)' }} title="Delete">
                               <Trash2 size={14} />
                             </button>
                           </div>
@@ -181,7 +180,7 @@ export default function TutorVideos() {
               <h2 className="text-lg font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>Add YouTube Video</h2>
               <button onClick={() => setModalOpen(false)} style={{ color: 'var(--notoo-text-secondary)' }}><X size={18} /></button>
             </div>
-            {error && <div className="flex items-center gap-2 p-3 rounded-xl mb-4 text-sm" style={{ backgroundColor: '#ef444415', color: '#ef4444' }}><AlertCircle size={14} /> {error}</div>}
+            {error && <div className="notoo-alert-error mb-4"><AlertCircle size={14} /> {error}</div>}
             {form.youtube_url && getYoutubeId(form.youtube_url) && (
               <div className="mb-4 rounded-xl overflow-hidden aspect-video">
                 <iframe width="100%" height="100%" src={`https://www.youtube.com/embed/${getYoutubeId(form.youtube_url)}`}
@@ -190,30 +189,25 @@ export default function TutorVideos() {
             )}
             <div className="space-y-3 mb-5">
               <div>
-                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Video Title</label>
+                <label className="notoo-label">Video Title</label>
                 <input value={form.title} onChange={e => setForm(d => ({ ...d, title: e.target.value }))} placeholder="e.g. Chapter 1: Forces"
-                  className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none"
-                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                  className="notoo-input" />
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>YouTube URL</label>
+                <label className="notoo-label">YouTube URL</label>
                 <input value={form.youtube_url} onChange={e => setForm(d => ({ ...d, youtube_url: e.target.value }))} placeholder="https://youtube.com/watch?v=..."
-                  className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none"
-                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                  className="notoo-input" />
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Description (optional)</label>
+                <label className="notoo-label">Description (optional)</label>
                 <textarea rows={2} value={form.description} onChange={e => setForm(d => ({ ...d, description: e.target.value }))}
-                  className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none resize-none"
-                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                  className="notoo-input resize-none" />
               </div>
             </div>
             <div className="flex gap-3">
-              <button onClick={() => setModalOpen(false)} className="flex-1 py-2.5 rounded-xl border text-sm font-semibold"
-                style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}>Cancel</button>
+              <button onClick={() => setModalOpen(false)} className="notoo-btn notoo-btn-secondary flex-1">Cancel</button>
               <button onClick={handleAdd} disabled={saving}
-                className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2"
-                style={{ background: 'linear-gradient(135deg,#ef4444,#f97316)' }}>
+                className="notoo-btn notoo-btn-primary flex-1">
                 {saving ? <Loader2 size={14} className="animate-spin" /> : <Youtube size={14} />} Add Video
               </button>
             </div>

@@ -330,7 +330,7 @@ export default function AdminDashboard() {
               <p className="text-sm mb-3" style={{ color: 'var(--notoo-text-secondary)' }}>No interns yet</p>
               <Link
                 to="/admin/interns"
-                className="btn-primary text-xs px-4 py-2 gap-1"
+                className="notoo-btn notoo-btn-primary"
               >
                 <Plus size={13} /> Add first intern
               </Link>

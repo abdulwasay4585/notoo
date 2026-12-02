@@ -5,9 +5,9 @@ import { CreditCard, CheckCircle, Clock, Loader2, Search, XCircle } from 'lucide
 import { fetchTutorPayments, updateEnrollmentFee } from '../../api';
 
 const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
-  confirmed: { bg: '#10b98115', color: '#10b981' },
-  submitted:  { bg: '#f59e0b15', color: '#f59e0b' },
-  pending:    { bg: '#6b728015', color: '#6b7280' },
+  confirmed: { bg: 'color-mix(in srgb, var(--notoo-success) 8%, transparent)', color: 'var(--notoo-success)' },
+  submitted:  { bg: 'color-mix(in srgb, var(--notoo-warning) 8%, transparent)', color: 'var(--notoo-warning)' },
+  pending:    { bg: 'color-mix(in srgb, var(--notoo-text-secondary) 8%, transparent)', color: 'var(--notoo-text-secondary)' },
 };
 
 export default function TutorPayments() {
@@ -38,8 +38,8 @@ export default function TutorPayments() {
       </div>
 
       {/* Payment Instructions Card */}
-      <div className="p-4 rounded-2xl border mb-6" style={{ backgroundColor: '#6366f108', borderColor: '#6366f130' }}>
-        <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: '#6366f1' }}>Payment Setup</p>
+      <div className="p-4 rounded-2xl border mb-6" style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-primary) 3%, transparent)', borderColor: 'color-mix(in srgb, var(--notoo-primary) 19%, transparent)' }}>
+        <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--notoo-primary)' }}>Payment Setup</p>
         <p className="text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
           Students will submit their JazzCash or EasyPaisa transaction ID after paying. Review them here and confirm payment once verified.
           Share your JazzCash or EasyPaisa number with enrolled students directly.
@@ -49,11 +49,10 @@ export default function TutorPayments() {
       <div className="relative mb-5">
         <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--notoo-text-secondary)' }} />
         <input aria-label="Search by name or transaction ID" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name or transaction ID..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm outline-none"
-          style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+          className="notoo-input pl-10 pr-4" />
       </div>
 
-      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div>
+      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /></div>
         : filtered.length === 0 ? (
           <div className="text-center py-20 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
             <CreditCard size={40} className="mx-auto mb-3 opacity-30" />
@@ -68,7 +67,7 @@ export default function TutorPayments() {
                   className="p-4 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
                   <div className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 text-white"
-                      style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+                      style={{ background: 'var(--notoo-primary)' }}>
                       {(p.username || p.email)[0].toUpperCase()}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -94,18 +93,18 @@ export default function TutorPayments() {
                       <div className="flex flex-col gap-2 shrink-0">
                         <button onClick={() => confirm(p.id)}
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold"
-                          style={{ backgroundColor: '#10b98115', color: '#10b981' }}>
+                          style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-success) 8%, transparent)', color: 'var(--notoo-success)' }}>
                           <CheckCircle size={12} /> Confirm
                         </button>
                         <button onClick={() => reject(p.id)}
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold"
-                          style={{ backgroundColor: '#ef444415', color: '#ef4444' }}>
+                          style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-danger) 8%, transparent)', color: 'var(--notoo-danger)' }}>
                           <XCircle size={12} /> Reject
                         </button>
                       </div>
                     )}
                     {p.payment_status === 'confirmed' && (
-                      <div className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl shrink-0" style={{ backgroundColor: '#10b98115', color: '#10b981' }}>
+                      <div className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl shrink-0" style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-success) 8%, transparent)', color: 'var(--notoo-success)' }}>
                         <CheckCircle size={12} /> Confirmed
                       </div>
                     )}

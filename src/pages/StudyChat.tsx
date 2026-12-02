@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import MarkdownRenderer from '../components/MarkdownRenderer';
 
-import { MessageCircle, Send, Sparkles, Loader2, BookOpen, AlertCircle, Paperclip, Plus } from 'lucide-react';
-import { createChatSession, sendChatMessage, fetchChatHistory, uploadChatFile } from '../api';
+import { MessageCircle, Send, Loader2, BookOpen, Paperclip, Plus, Lock } from 'lucide-react';
+import { createChatSession, sendChatMessage, uploadChatFile, GuestLimitError } from '../api';
 import { Link } from 'react-router-dom';
 
 interface Message {
@@ -32,6 +32,8 @@ export default function StudyChat() {
   const [backendAvailable, setBackendAvailable] = useState<boolean | null>(null);
   const [uploading, setUploading] = useState(false);
   const [attachedFile, setAttachedFile] = useState<{ uri: string, mime: string, name: string } | null>(null);
+  // Free messages left for a visitor who is not signed in; null when signed in.
+  const [guestLeft, setGuestLeft] = useState<number | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -41,7 +43,8 @@ export default function StudyChat() {
       try {
         const session = await createChatSession();
         setSessionId(session.id);
-      setSessionToken(session.session_id);
+        setSessionToken(session.session_id);
+        setGuestLeft(session.guest_messages_left ?? null);
         setBackendAvailable(true);
       } catch {
         setBackendAvailable(false);
@@ -61,6 +64,7 @@ export default function StudyChat() {
       const session = await createChatSession();
       setSessionId(session.id);
       setSessionToken(session.session_id);
+      setGuestLeft(session.guest_messages_left ?? null);
     } catch {
       setError('Failed to start new chat');
     }
@@ -75,7 +79,8 @@ export default function StudyChat() {
       const res = await uploadChatFile(file);
       setAttachedFile({ uri: res.file_uri, mime: res.mime_type, name: file.name });
     } catch (err) {
-      setError('Failed to upload file.');
+      if (err instanceof GuestLimitError) setGuestLeft(0);
+      else setError('Failed to upload file.');
     } finally {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -83,7 +88,7 @@ export default function StudyChat() {
   };
 
   const handleSend = async () => {
-    if ((!input.trim() && !attachedFile) || sending || !sessionId) return;
+    if ((!input.trim() && !attachedFile) || sending || !sessionId || guestLeft === 0) return;
     const userMsg = input.trim();
     const fileToSend = attachedFile;
 
@@ -113,8 +118,17 @@ export default function StudyChat() {
         created_at: new Date().toISOString(),
       };
       setMessages(prev => [...prev, assistantMsg]);
-    } catch {
-      setError('Failed to get a reply. The AI chat backend may not be running yet.');
+      if (reply.guest_messages_left !== undefined) setGuestLeft(reply.guest_messages_left);
+    } catch (err) {
+      if (err instanceof GuestLimitError) {
+        // Give the guest their text back so it is not lost when they sign in.
+        setMessages(prev => prev.filter(m => m.id !== tempUser.id));
+        setInput(userMsg);
+        setAttachedFile(fileToSend);
+        setGuestLeft(0);
+      } else {
+        setError('Failed to get a reply. Please try again.');
+      }
     } finally {
       setSending(false);
     }
@@ -133,7 +147,7 @@ export default function StudyChat() {
       <div className="mb-8 flex justify-between items-start">
         <div>
           <h1
-            className="text-3xl md:text-4xl font-bold"
+            className="text-4xl md:text-5xl font-bold tracking-tight"
             style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
           >
             Ask Your Library
@@ -296,7 +310,41 @@ export default function StudyChat() {
           </div>
         )}
 
-        {/* Input bar */}
+        {/* Guest notice */}
+        {guestLeft !== null && guestLeft > 0 && (
+          <div className="px-5 py-2.5 border-t text-xs flex flex-wrap items-center gap-x-1.5 gap-y-1" style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}>
+            <span>
+              You can send <strong style={{ color: 'var(--notoo-text-primary)' }}>{guestLeft}</strong> more free {guestLeft === 1 ? 'message' : 'messages'} without an account.
+            </span>
+            <Link to="/signin?next=/chat" className="font-semibold" style={{ color: 'var(--notoo-primary)' }}>Sign in</Link>
+            <span>or</span>
+            <Link to="/signup?next=/chat" className="font-semibold" style={{ color: 'var(--notoo-primary)' }}>create a free account</Link>
+            <span>to keep chatting.</span>
+          </div>
+        )}
+
+        {guestLeft === 0 ? (
+          <div className="border-t p-5 flex flex-col sm:flex-row sm:items-center gap-4" style={{ borderColor: 'var(--notoo-border)' }}>
+            <div className="flex items-start gap-3 flex-1 min-w-0">
+              <div className="w-9 h-9 shrink-0 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--notoo-surface-alt)', color: 'var(--notoo-primary)' }}>
+                <Lock size={16} />
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold" style={{ color: 'var(--notoo-text-primary)' }}>You've used your 3 free messages</p>
+                <p className="text-xs mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>Sign in or create a free account to keep chatting with NOTOO.</p>
+              </div>
+            </div>
+            <div className="flex gap-2 shrink-0">
+              <Link to="/signin?next=/chat" className="px-4 py-2 rounded-full text-sm font-semibold border" style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)', backgroundColor: 'var(--notoo-surface-alt)' }}>
+                Sign in
+              </Link>
+              <Link to="/signup?next=/chat" className="px-4 py-2 rounded-full text-sm font-semibold" style={{ backgroundColor: 'var(--notoo-primary)', color: '#ffffff' }}>
+                Sign up free
+              </Link>
+            </div>
+          </div>
+        ) : (
+        /* Input bar */
         <div className="border-t p-4" style={{ borderColor: 'var(--notoo-border)' }}>
           <div className="flex gap-3 items-center">
             <input type="file" ref={fileInputRef} onChange={handleFileUpload} style={{ display: 'none' }} accept="image/*,.pdf,.txt" />
@@ -324,12 +372,7 @@ export default function StudyChat() {
               placeholder={uploading ? "Uploading file..." : "Ask a question..."}
               disabled={uploading}
               aria-label="Ask a question"
-              className="flex-1 min-w-0 px-4 py-3 rounded-[var(--notoo-radius-lg)] text-sm border focus:outline-none transition-colors"
-              style={{
-                backgroundColor: 'var(--notoo-surface-alt)',
-                borderColor: 'var(--notoo-border)',
-                color: 'var(--notoo-text-primary)'
-              }}
+              className="notoo-input flex-1 min-w-0"
             />
             <button
               onClick={handleSend}
@@ -347,6 +390,7 @@ export default function StudyChat() {
             </button>
           </div>
         </div>
+        )}
       </div>
     </motion.div>
   );

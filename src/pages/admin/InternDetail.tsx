@@ -132,7 +132,7 @@ export default function InternDetail() {
       <div className="flex flex-col items-center justify-center h-64 gap-3">
         <User size={32} style={{ color: 'var(--notoo-text-secondary)' }} />
         <p style={{ color: 'var(--notoo-text-secondary)' }}>Intern not found</p>
-        <Link to="/admin/interns" className="btn-primary text-sm">← Back</Link>
+        <Link to="/admin/interns" className="notoo-btn notoo-btn-primary">← Back</Link>
       </div>
     );
   }
@@ -224,8 +224,7 @@ export default function InternDetail() {
             <select
               value={filterAction}
               onChange={e => { setFilterAction(e.target.value); setPage(1); }}
-              className="px-2.5 py-1.5 rounded-[var(--notoo-radius-sm)] border text-xs outline-none"
-              style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+              className="notoo-input"
             >
               <option value="">All actions</option>
               <option value="created">Created</option>
@@ -235,8 +234,7 @@ export default function InternDetail() {
             <select
               value={filterEntity}
               onChange={e => { setFilterEntity(e.target.value); setPage(1); }}
-              className="px-2.5 py-1.5 rounded-[var(--notoo-radius-sm)] border text-xs outline-none"
-              style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+              className="notoo-input"
             >
               <option value="">All types</option>
               <option value="resource">Resource</option>
@@ -245,15 +243,13 @@ export default function InternDetail() {
             <input
               type="date" value={filterDateFrom}
               onChange={e => { setFilterDateFrom(e.target.value); setPage(1); }}
-              className="px-2 py-1.5 rounded-[var(--notoo-radius-sm)] border text-xs outline-none"
-              style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+              className="notoo-input"
             />
             <span className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>to</span>
             <input
               type="date" value={filterDateTo}
               onChange={e => { setFilterDateTo(e.target.value); setPage(1); }}
-              className="px-2 py-1.5 rounded-[var(--notoo-radius-sm)] border text-xs outline-none"
-              style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+              className="notoo-input"
             />
           </div>
         </div>

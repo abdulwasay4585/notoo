@@ -23,7 +23,7 @@ export default function MyTutorAnnouncements() {
         <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>Updates and notifications from your tutors.</p>
       </div>
 
-      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div>
+      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /></div>
         : announcements.length === 0 ? (
           <div className="text-center py-20" style={{ color: 'var(--notoo-text-secondary)' }}>
             <Bell size={40} className="mx-auto mb-3 opacity-30" />
@@ -34,7 +34,7 @@ export default function MyTutorAnnouncements() {
             {announcements.map((a, i) => (
               <motion.div key={a.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
                 className="flex gap-4 p-5 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
-                <div className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,#f59e0b,#ef4444)' }}>
+                <div className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style={{ background: 'var(--notoo-warning)' }}>
                   <Bell size={16} color="white" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -46,7 +46,7 @@ export default function MyTutorAnnouncements() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-medium" style={{ color: 'var(--notoo-text-secondary)' }}>from <strong style={{ color: 'var(--notoo-text-primary)' }}>{a.tutor_name}</strong></span>
                     {a.course_title && (
-                      <span className="text-xs px-2.5 py-0.5 rounded-full" style={{ backgroundColor: '#6366f115', color: '#6366f1' }}>{a.course_title}</span>
+                      <span className="text-xs px-2.5 py-0.5 rounded-full" style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-primary) 8%, transparent)', color: 'var(--notoo-primary)' }}>{a.course_title}</span>
                     )}
                   </div>
                 </div>

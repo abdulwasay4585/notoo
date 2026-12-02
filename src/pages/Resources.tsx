@@ -108,12 +108,7 @@ export default function Resources() {
               type="text"
               placeholder="Search resources…"
               aria-label="Search resources"
-              className="pl-9 pr-4 py-2.5 rounded-[var(--notoo-radius-md)] text-sm outline-none w-full md:w-64 border"
-              style={{
-                backgroundColor: 'var(--notoo-surface)',
-                borderColor: 'var(--notoo-border)',
-                color: 'var(--notoo-text-primary)',
-              }}
+              className="notoo-input pl-9 pr-4 md:w-64"
               value={search}
               onChange={e => updateFilter('search', e.target.value || null)}
               onFocus={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-primary)'}

@@ -116,8 +116,19 @@ export const tagResource = async (id: number) => {
 
 // ─── RAG Chat (Section 1) ──────────────────────────────────────────────────
 
+/** Thrown when a guest has used all their free chat messages. */
+export class GuestLimitError extends Error {}
+
+const handleChatResponse = async (res: Response) => {
+  if (res.status === 403) {
+    const body = await res.clone().json().catch(() => null);
+    if (body?.code === 'guest_limit') throw new GuestLimitError(body.error);
+  }
+  return handleResponse(res);
+};
+
 export const createChatSession = async () => {
-  const res = await fetch('/api/chat/sessions', { method: 'POST' });
+  const res = await fetch('/api/chat/sessions', { method: 'POST', headers: getAuthHeaders() });
   return handleResponse(res);
 };
 
@@ -127,18 +138,19 @@ export const uploadChatFile = async (file: File) => {
   
   const res = await fetch('/api/chat/upload', {
     method: 'POST',
+    headers: getAuthHeaders(),
     body: formData,
   });
-  return handleResponse(res);
+  return handleChatResponse(res);
 };
 
 export const sendChatMessage = async (sessionId: string, sessionToken: string, content: string, attached_file_uri?: string, attached_file_mime?: string) => {
   const res = await fetch(`/api/chat/${sessionId}/message`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
     body: JSON.stringify({ session_token: sessionToken, content, attached_file_uri, attached_file_mime }),
   });
-  return handleResponse(res);
+  return handleChatResponse(res);
 };
 
 export const fetchChatHistory = async (sessionId: string, sessionToken: string) => {

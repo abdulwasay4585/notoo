@@ -3,17 +3,18 @@ import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { CreditCard, CheckCircle, Clock, Loader2, AlertCircle, Send, X } from 'lucide-react';
 import { fetchMyCourses, submitPaymentRef } from '../../api';
+import { tint } from '../../lib/colors';
 
 const METHODS = [
   { id: 'jazzcash', label: 'JazzCash', color: '#EF4444', emoji: '🟠', number: 'ask your tutor for the number' },
-  { id: 'easypaisa', label: 'EasyPaisa', color: '#10b981', emoji: '🟢', number: 'ask your tutor for the number' },
-  { id: 'bank', label: 'Bank Transfer', color: '#6366f1', emoji: '🏦', number: 'ask your tutor for account details' },
+  { id: 'easypaisa', label: 'EasyPaisa', color: 'var(--notoo-success)', emoji: '🟢', number: 'ask your tutor for the number' },
+  { id: 'bank', label: 'Bank Transfer', color: 'var(--notoo-primary)', emoji: '🏦', number: 'ask your tutor for account details' },
 ];
 
 const STATUS_UI: Record<string, { label: string; color: string; bg: string; icon: any }> = {
-  pending: { label: 'Pending', color: '#f59e0b', bg: '#f59e0b15', icon: Clock },
-  submitted: { label: 'Under Review', color: '#6366f1', bg: '#6366f115', icon: Clock },
-  confirmed: { label: 'Confirmed', color: '#10b981', bg: '#10b98115', icon: CheckCircle },
+  pending: { label: 'Pending', color: 'var(--notoo-warning)', bg: 'color-mix(in srgb, var(--notoo-warning) 8%, transparent)', icon: Clock },
+  submitted: { label: 'Under Review', color: 'var(--notoo-primary)', bg: 'color-mix(in srgb, var(--notoo-primary) 8%, transparent)', icon: Clock },
+  confirmed: { label: 'Confirmed', color: 'var(--notoo-success)', bg: 'color-mix(in srgb, var(--notoo-success) 8%, transparent)', icon: CheckCircle },
 };
 
 export default function MyTutorPayment() {
@@ -53,23 +54,23 @@ export default function MyTutorPayment() {
       </div>
 
       {success && (
-        <div className="flex items-center gap-2 p-4 rounded-2xl mb-5 text-sm" style={{ backgroundColor: '#10b98115', color: '#10b981' }}>
+        <div className="flex items-center gap-2 p-4 rounded-2xl mb-5 text-sm" style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-success) 8%, transparent)', color: 'var(--notoo-success)' }}>
           <CheckCircle size={16} /> {success}
         </div>
       )}
 
-      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div> : (
+      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /></div> : (
         <>
           {unpaid.length > 0 && (
             <div className="mb-6">
-              <h2 className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: '#ef4444' }}>Outstanding Payments</h2>
+              <h2 className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--notoo-danger)' }}>Outstanding Payments</h2>
               <div className="space-y-3">
                 {unpaid.map((c, i) => {
                   const status = STATUS_UI[c.payment_status] || STATUS_UI.pending;
                   return (
                     <motion.div key={c.enrollment_id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
-                      className="flex items-center gap-4 p-4 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: '#ef444430' }}>
-                      <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+                      className="flex items-center gap-4 p-4 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'color-mix(in srgb, var(--notoo-danger) 19%, transparent)' }}>
+                      <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'var(--notoo-primary)' }}>
                         <CreditCard size={18} color="white" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -82,8 +83,7 @@ export default function MyTutorPayment() {
                       </div>
                       {c.payment_status !== 'submitted' && (
                         <button onClick={() => { setModalCourse(c); setRef(''); setError(''); setMethod('jazzcash'); }}
-                          className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white shrink-0"
-                          style={{ background: 'linear-gradient(135deg,#ef4444,#f97316)' }}>
+                          className="notoo-btn notoo-btn-primary shrink-0">
                           <Send size={12} /> Pay Now
                         </button>
                       )}
@@ -96,20 +96,20 @@ export default function MyTutorPayment() {
 
           {paid.length > 0 && (
             <div>
-              <h2 className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: '#10b981' }}>Paid Courses</h2>
+              <h2 className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--notoo-success)' }}>Paid Courses</h2>
               <div className="space-y-2">
                 {paid.map(c => (
                   <div key={c.enrollment_id} className="flex items-center gap-3 p-3 rounded-xl border opacity-75" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
-                    <CheckCircle size={16} style={{ color: '#10b981' }} />
+                    <CheckCircle size={16} style={{ color: 'var(--notoo-success)' }} />
                     <span className="text-sm flex-1" style={{ color: 'var(--notoo-text-primary)' }}>{c.title}</span>
-                    <span className="text-xs font-semibold" style={{ color: '#10b981' }}>PKR {c.price}</span>
+                    <span className="text-xs font-semibold" style={{ color: 'var(--notoo-success)' }}>PKR {c.price}</span>
                   </div>
                 ))}
               </div>
             </div>
           )}
 
-          {loadError && <p className="text-center py-6 text-sm" style={{ color: '#ef4444' }}>Could not load your payments. Please refresh the page.</p>}
+          {loadError && <p className="text-center py-6 text-sm" style={{ color: 'var(--notoo-danger)' }}>Could not load your payments. Please refresh the page.</p>}
 
           {!loadError && courses.length === 0 && (
             <div className="text-center py-20" style={{ color: 'var(--notoo-text-secondary)' }}>
@@ -133,17 +133,17 @@ export default function MyTutorPayment() {
               Pay <strong style={{ color: 'var(--notoo-text-primary)' }}>PKR {modalCourse.price}</strong> for <strong style={{ color: 'var(--notoo-text-primary)' }}>{modalCourse.title}</strong> and enter your transaction ID below.
             </p>
 
-            {error && <div className="flex items-center gap-2 p-3 rounded-xl mb-4 text-sm" style={{ backgroundColor: '#ef444415', color: '#ef4444' }}><AlertCircle size={14} /> {error}</div>}
+            {error && <div className="notoo-alert-error mb-4"><AlertCircle size={14} /> {error}</div>}
 
             {/* Payment Method */}
             <div className="mb-4">
-              <label className="block text-xs font-semibold mb-2" style={{ color: 'var(--notoo-text-secondary)' }}>Payment Method</label>
+              <label className="notoo-label">Payment Method</label>
               <div className="space-y-2">
                 {METHODS.map(m => (
                   <button key={m.id} onClick={() => setMethod(m.id)}
                     className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border text-sm transition-all"
                     style={{
-                      backgroundColor: method === m.id ? m.color + '10' : 'var(--notoo-surface-alt)',
+                      backgroundColor: method === m.id ? tint(m.color, 6) : 'var(--notoo-surface-alt)',
                       borderColor: method === m.id ? m.color : 'var(--notoo-border)',
                     }}>
                     <span className="text-xl">{m.emoji}</span>
@@ -158,17 +158,14 @@ export default function MyTutorPayment() {
             </div>
 
             <div className="mb-5">
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Transaction ID / Reference Number</label>
+              <label className="notoo-label">Transaction ID / Reference Number</label>
               <input value={ref} onChange={e => setRef(e.target.value)} placeholder="e.g. JC-1234567890"
-                className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none font-mono"
-                style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                className="notoo-input font-mono" />
             </div>
             <div className="flex gap-3">
-              <button onClick={() => setModalCourse(null)} className="flex-1 py-2.5 rounded-xl border text-sm font-semibold"
-                style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}>Cancel</button>
+              <button onClick={() => setModalCourse(null)} className="notoo-btn notoo-btn-secondary flex-1">Cancel</button>
               <button onClick={handleSubmit} disabled={submitting}
-                className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2"
-                style={{ background: 'linear-gradient(135deg,#ef4444,#f97316)' }}>
+                className="notoo-btn notoo-btn-primary flex-1">
                 {submitting ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />} Submit
               </button>
             </div>

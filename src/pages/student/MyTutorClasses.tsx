@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Radio, ExternalLink, Calendar, Clock, Loader2 } from 'lucide-react';
 import { fetchMyClasses, pingStudentOnline } from '../../api';
+import { tint } from '../../lib/colors';
 
 const PLATFORM_COLORS: Record<string, string> = { zoom: '#2D8CFF', google_meet: '#00897B', teams: '#6264A7', google_classroom: '#4285F4' };
 const PLATFORM_ICONS: Record<string, string> = { zoom: '🎥', google_meet: '📹', teams: '💼', google_classroom: '🎓' };
@@ -38,7 +39,7 @@ export default function MyTutorClasses() {
         <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>Upcoming live classes from your tutors. Click "Join" to enter.</p>
       </div>
 
-      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div>
+      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /></div>
         : classes.length === 0 ? (
           <div className="text-center py-20" style={{ color: 'var(--notoo-text-secondary)' }}>
             <Radio size={40} className="mx-auto mb-3 opacity-30" />
@@ -47,7 +48,7 @@ export default function MyTutorClasses() {
         ) : (
           <div className="space-y-4">
             {classes.map((cls, i) => {
-              const color = PLATFORM_COLORS[cls.platform] || '#6366f1';
+              const color = PLATFORM_COLORS[cls.platform] || 'var(--notoo-primary)';
               const icon = PLATFORM_ICONS[cls.platform] || '📡';
               const label = PLATFORM_LABELS[cls.platform] || cls.platform;
               const isNow = new Date(cls.scheduled_at).getTime() - Date.now() < 15 * 60 * 1000;
@@ -59,14 +60,14 @@ export default function MyTutorClasses() {
                     <div className="absolute top-0 left-0 right-0 h-0.5" style={{ backgroundColor: color }} />
                   )}
                   <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shrink-0" style={{ backgroundColor: color + '15' }}>
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shrink-0" style={{ backgroundColor: tint(color, 8) }}>
                       {icon}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
                         <h3 className="font-bold text-sm" style={{ color: 'var(--notoo-text-primary)' }}>{cls.title}</h3>
                         {isNow && (
-                          <span className="flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full animate-pulse" style={{ backgroundColor: color + '20', color }}>
+                          <span className="flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full animate-pulse" style={{ backgroundColor: tint(color, 13), color }}>
                             🔴 Live Soon
                           </span>
                         )}
@@ -88,7 +89,7 @@ export default function MyTutorClasses() {
                     </div>
                   </div>
                   <div className="mt-4 flex items-center justify-between">
-                    <span className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ backgroundColor: color + '15', color }}>{label}</span>
+                    <span className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ backgroundColor: tint(color, 8), color }}>{label}</span>
                     <a href={cls.meeting_link} target="_blank" rel="noopener noreferrer"
                       className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold text-white transition-all hover:scale-105"
                       style={{ backgroundColor: color }}>

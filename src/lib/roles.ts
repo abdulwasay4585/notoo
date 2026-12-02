@@ -18,7 +18,10 @@ export function getPortalLink(role?: string): { path: string; label: string } | 
  * signed-in user opens /signin or /signup. Students go to the main app; the
  * tutoring area stays one click away in the nav.
  */
-export function getPostAuthRedirect(role?: string): string {
+export function getPostAuthRedirect(role?: string, next?: string | null): string {
+  // A page inside this site asked to come back after sign-in (e.g. /chat).
+  // Only same-site paths are accepted, never "//host" or full URLs.
+  if (next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\')) return next;
   if (role === 'student') return '/';
   return getPortalLink(role)?.path ?? '/';
 }

@@ -84,12 +84,7 @@ export default function HelpCenter() {
           aria-label="Search for help"
           value={query}
           onChange={e => setQuery(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 rounded-[var(--notoo-radius-lg)] border text-sm outline-none"
-          style={{
-            backgroundColor: 'var(--notoo-surface)',
-            borderColor: 'var(--notoo-border)',
-            color: 'var(--notoo-text-primary)',
-          }}
+          className="notoo-input pl-10 pr-4"
         />
       </div>
 

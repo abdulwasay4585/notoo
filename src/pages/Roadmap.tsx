@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Map, CalendarDays, BookOpen, Clock, CheckCircle, SkipForward, Loader2, AlertCircle } from 'lucide-react';
 import { fetchSubjects, createStudyPlan, fetchStudyPlan, updateStudyTask } from '../api';
+import { tint } from '../lib/colors';
 
 const pageVariants = {
   initial: { opacity: 0, y: 20 },
@@ -12,9 +13,9 @@ const pageVariants = {
 // Task status colors per design.md §7
 const taskStatusStyle = (status: string) => {
   switch (status) {
-    case 'done':    return { borderColor: 'var(--notoo-success)', backgroundColor: 'var(--notoo-success)' + '12' };
+    case 'done':    return { borderColor: 'var(--notoo-success)', backgroundColor: tint('var(--notoo-success)', 7) };
     case 'skipped': return { borderColor: 'var(--notoo-text-secondary)', backgroundColor: 'var(--notoo-surface-alt)' };
-    default:        return { borderColor: 'var(--notoo-accent-dark)', backgroundColor: 'var(--notoo-accent)' + '15' }; // pending
+    default:        return { borderColor: 'var(--notoo-accent-dark)', backgroundColor: tint('var(--notoo-accent)', 8) }; // pending
   }
 };
 
@@ -103,8 +104,7 @@ export default function Roadmap() {
             style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
           >
             {error && (
-              <div className="flex items-start gap-3 p-3 rounded-[var(--notoo-radius-md)] border text-sm"
-                style={{ backgroundColor: 'var(--notoo-danger)' + '12', borderColor: 'var(--notoo-danger)', color: 'var(--notoo-danger)' }}>
+              <div className="notoo-alert-error items-start">
                 <AlertCircle size={15} className="mt-0.5" /> {error}
               </div>
             )}
@@ -122,12 +122,7 @@ export default function Roadmap() {
                 min={new Date(Date.now() + 86400000).toISOString().split('T')[0]}
                 value={examDate}
                 onChange={e => setExamDate(e.target.value)}
-                className="px-4 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none w-full max-w-xs"
-                style={{
-                  backgroundColor: 'var(--notoo-surface-alt)',
-                  borderColor: 'var(--notoo-border)',
-                  color: 'var(--notoo-text-primary)',
-                }}
+                className="notoo-input max-w-xs"
               />
             </div>
 
@@ -187,7 +182,7 @@ export default function Roadmap() {
             <button
               type="submit"
               disabled={!examDate || selectedSubjects.length === 0}
-              className="btn-primary px-8 py-3 rounded-[var(--notoo-radius-md)] font-semibold text-sm disabled:opacity-40 flex items-center gap-2"
+              className="notoo-btn notoo-btn-primary"
             >
               <Map size={15} /> Generate Roadmap
             </button>
@@ -245,7 +240,7 @@ export default function Roadmap() {
                         {task.topic}
                         {task.is_weak_topic && (
                           <span className="ml-2 text-[10px] font-bold px-1.5 py-0.5 rounded-full uppercase"
-                            style={{ backgroundColor: 'var(--notoo-warning)' + '20', color: 'var(--notoo-warning)' }}>
+                            style={{ backgroundColor: tint('var(--notoo-warning)', 13), color: 'var(--notoo-warning)' }}>
                             Weak
                           </span>
                         )}

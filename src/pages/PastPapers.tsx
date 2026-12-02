@@ -69,16 +69,11 @@ export default function PastPapers() {
         <div className="flex flex-wrap items-center gap-6">
           {/* Subject */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium" style={{ color: 'var(--notoo-text-secondary)' }}>Subject</label>
+            <label className="notoo-label">Subject</label>
             <select aria-label="Subject"
               value={subjectId ?? ''}
               onChange={e => setSubjectId(e.target.value ? Number(e.target.value) : undefined)}
-              className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-              style={{
-                backgroundColor: 'var(--notoo-surface-alt)',
-                borderColor: 'var(--notoo-border)',
-                color: 'var(--notoo-text-primary)',
-              }}
+              className="notoo-input"
             >
               <option value="">All subjects</option>
               {subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -87,19 +82,17 @@ export default function PastPapers() {
 
           {/* Year range */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium" style={{ color: 'var(--notoo-text-secondary)' }}>Year from</label>
+            <label className="notoo-label">Year from</label>
             <input aria-label="Year from" type="number" placeholder="2015" min="2000" max={currentYear}
               value={yearFrom} onChange={e => setYearFrom(e.target.value)}
-              className="w-24 px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-              style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+              className="notoo-input w-24"
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium" style={{ color: 'var(--notoo-text-secondary)' }}>Year to</label>
+            <label className="notoo-label">Year to</label>
             <input aria-label="Year to" type="number" placeholder={String(currentYear)} min="2000" max={currentYear}
               value={yearTo} onChange={e => setYearTo(e.target.value)}
-              className="w-24 px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-              style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+              className="notoo-input w-24"
             />
           </div>
         </div>

@@ -260,7 +260,7 @@ export default function InternManager() {
             {interns.filter(i => i.is_active).length} active of {interns.length} total
           </p>
         </div>
-        <button onClick={openCreate} className="btn-primary flex items-center gap-2 text-sm">
+        <button onClick={openCreate} className="notoo-btn notoo-btn-primary">
           <Plus size={15} /> Create Intern
         </button>
       </div>
@@ -459,30 +459,28 @@ export default function InternManager() {
                 {/* Credentials */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-widest block mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Username</label>
+                    <label className="notoo-label">Username</label>
                     <input
                       required value={createForm.username}
                       onChange={e => setCreateForm(f => ({ ...f, username: e.target.value }))}
                       placeholder="e.g. ali_intern"
-                      className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-                      style={inputStyle}
+                      className="notoo-input"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-widest block mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Email</label>
+                    <label className="notoo-label">Email</label>
                     <input
                       type="email" required value={createForm.email}
                       onChange={e => setCreateForm(f => ({ ...f, email: e.target.value }))}
                       placeholder="intern@example.com"
-                      className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-                      style={inputStyle}
+                      className="notoo-input"
                     />
                   </div>
                 </div>
 
                 {/* Password */}
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-widest block mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>
+                  <label className="notoo-label">
                     Temporary Password
                   </label>
                   <div className="flex gap-2">
@@ -507,8 +505,7 @@ export default function InternManager() {
                         setGeneratedPassword(pwd);
                         setCreateForm(f => ({ ...f, temporary_password: pwd }));
                       }}
-                      className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm"
-                      style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}
+                      className="notoo-btn notoo-btn-secondary"
                       title="Regenerate"
                     >
                       <RefreshCw size={16} />
@@ -528,15 +525,14 @@ export default function InternManager() {
                 </div>
 
                 {createError && (
-                  <div className="flex items-center gap-2 px-3 py-2 rounded-[var(--notoo-radius-md)] text-sm"
-                    style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-danger) 10%, transparent)', color: 'var(--notoo-danger)' }}>
+                  <div className="notoo-alert-error">
                     <AlertCircle size={14} /> {createError}
                   </div>
                 )}
 
                 <div className="flex justify-end gap-3 pt-2">
-                  <button type="button" onClick={() => setCreateOpen(false)} className="btn-secondary text-sm">Cancel</button>
-                  <button type="submit" disabled={creating} className="btn-primary text-sm flex items-center gap-2">
+                  <button type="button" onClick={() => setCreateOpen(false)} className="notoo-btn notoo-btn-secondary">Cancel</button>
+                  <button type="submit" disabled={creating} className="notoo-btn notoo-btn-primary">
                     {creating && <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />}
                     Create Intern
                   </button>
@@ -581,11 +577,11 @@ export default function InternManager() {
               <div className="p-6">
                 <PermGrid perms={permData} onChange={setPermData} />
                 <div className="flex justify-end gap-3 mt-4">
-                  <button onClick={() => setPermOpen(false)} className="btn-secondary text-sm">Cancel</button>
+                  <button onClick={() => setPermOpen(false)} className="notoo-btn notoo-btn-secondary">Cancel</button>
                   <button
                     onClick={savePermissions}
                     disabled={savingPerms}
-                    className="btn-primary text-sm flex items-center gap-2"
+                    className="notoo-btn notoo-btn-primary"
                   >
                     {savingPerms && <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />}
                     Save

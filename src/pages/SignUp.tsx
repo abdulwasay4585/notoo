@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, Navigate, Link } from 'react-router-dom';
+import { useNavigate, Navigate, Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Eye, EyeOff, Lock, User, AlertCircle, Mail, Phone } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -8,6 +8,7 @@ import { getPostAuthRedirect } from '../lib/roles';
 export default function SignUp() {
   const { user, register } = useAuth();
   const navigate = useNavigate();
+  const next = useSearchParams()[0].get('next');
   
   const [formData, setFormData] = useState({
     firstName: '',
@@ -24,7 +25,7 @@ export default function SignUp() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  if (user) return <Navigate to={getPostAuthRedirect(user.role)} replace />;
+  if (user) return <Navigate to={getPostAuthRedirect(user.role, next)} replace />;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -58,7 +59,7 @@ export default function SignUp() {
         password: formData.password,
         terms_accepted: formData.termsAccepted
       });
-      navigate(getPostAuthRedirect(loggedUser.role), { replace: true });
+      navigate(getPostAuthRedirect(loggedUser.role, next), { replace: true });
     } catch (err: any) {
       setError(err.message ?? `Sign up failed. Please try again.`);
     } finally {
@@ -70,7 +71,7 @@ export default function SignUp() {
     <div
       className="min-h-screen flex items-center justify-center px-4 py-12"
       style={{
-        background: 'radial-gradient(circle at top right, #6366f115, transparent 400px), var(--notoo-bg)',
+        background: 'radial-gradient(circle at top right, color-mix(in srgb, var(--notoo-primary) 8%, transparent), transparent 400px), var(--notoo-background)',
       }}
     >
       <div className="absolute top-8 left-8">
@@ -86,7 +87,7 @@ export default function SignUp() {
         className="w-full max-w-xl p-8 rounded-3xl border shadow-xl relative overflow-hidden my-8"
         style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
       >
-        <div className="absolute top-0 left-0 w-full h-1" style={{ background: 'linear-gradient(90deg, #6366f1, #8b5cf6)' }} />
+        <div className="absolute top-0 left-0 w-full h-1" style={{ background: 'var(--notoo-primary)' }} />
         <div className="text-center mb-8">
           <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
             Create an account
@@ -102,8 +103,7 @@ export default function SignUp() {
               initial={{ opacity: 0, height: 0, marginBottom: 0 }}
               animate={{ opacity: 1, height: 'auto', marginBottom: 20 }}
               exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-              className="flex items-center gap-2 p-3 rounded-xl text-sm"
-              style={{ backgroundColor: '#ef444415', color: '#ef4444' }}
+              className="notoo-alert-error"
             >
               <AlertCircle size={16} />
               {error}
@@ -114,7 +114,7 @@ export default function SignUp() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>
+              <label className="notoo-label">
                 First Name
               </label>
               <div className="relative">
@@ -126,17 +126,12 @@ export default function SignUp() {
                   value={formData.firstName}
                   onChange={handleChange}
                   placeholder="First name"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl text-sm border outline-none transition-colors"
-                  style={{
-                    backgroundColor: 'var(--notoo-surface-alt)',
-                    borderColor: 'var(--notoo-border)',
-                    color: 'var(--notoo-text-primary)'
-                  }}
+                  className="notoo-input pl-10 pr-4"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>
+              <label className="notoo-label">
                 Last Name
               </label>
               <div className="relative">
@@ -148,19 +143,14 @@ export default function SignUp() {
                   value={formData.lastName}
                   onChange={handleChange}
                   placeholder="Last name"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl text-sm border outline-none transition-colors"
-                  style={{
-                    backgroundColor: 'var(--notoo-surface-alt)',
-                    borderColor: 'var(--notoo-border)',
-                    color: 'var(--notoo-text-primary)'
-                  }}
+                  className="notoo-input pl-10 pr-4"
                 />
               </div>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>
+            <label className="notoo-label">
               Email Address
             </label>
             <div className="relative">
@@ -172,18 +162,13 @@ export default function SignUp() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="Enter your email"
-                className="w-full pl-10 pr-4 py-3 rounded-xl text-sm border outline-none transition-colors"
-                style={{
-                  backgroundColor: 'var(--notoo-surface-alt)',
-                  borderColor: 'var(--notoo-border)',
-                  color: 'var(--notoo-text-primary)'
-                }}
+                className="notoo-input pl-10 pr-4"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>
+            <label className="notoo-label">
               Phone Number
             </label>
             <div className="relative">
@@ -195,19 +180,14 @@ export default function SignUp() {
                 value={formData.phoneNumber}
                 onChange={handleChange}
                 placeholder="Enter your phone number"
-                className="w-full pl-10 pr-4 py-3 rounded-xl text-sm border outline-none transition-colors"
-                style={{
-                  backgroundColor: 'var(--notoo-surface-alt)',
-                  borderColor: 'var(--notoo-border)',
-                  color: 'var(--notoo-text-primary)'
-                }}
+                className="notoo-input pl-10 pr-4"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>
+              <label className="notoo-label">
                 Password
               </label>
               <div className="relative">
@@ -219,12 +199,7 @@ export default function SignUp() {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="Password"
-                  className="w-full pl-10 pr-10 py-3 rounded-xl text-sm border outline-none transition-colors"
-                  style={{
-                    backgroundColor: 'var(--notoo-surface-alt)',
-                    borderColor: 'var(--notoo-border)',
-                    color: 'var(--notoo-text-primary)'
-                  }}
+                  className="notoo-input pl-10 pr-10"
                 />
                 <button
                   type="button"
@@ -238,7 +213,7 @@ export default function SignUp() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>
+              <label className="notoo-label">
                 Confirm Password
               </label>
               <div className="relative">
@@ -250,12 +225,7 @@ export default function SignUp() {
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   placeholder="Confirm Password"
-                  className="w-full pl-10 pr-10 py-3 rounded-xl text-sm border outline-none transition-colors"
-                  style={{
-                    backgroundColor: 'var(--notoo-surface-alt)',
-                    borderColor: 'var(--notoo-border)',
-                    color: 'var(--notoo-text-primary)'
-                  }}
+                  className="notoo-input pl-10 pr-10"
                 />
                 <button
                   type="button"
@@ -295,8 +265,7 @@ export default function SignUp() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 mt-6 rounded-xl text-sm font-bold text-white transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-70 disabled:hover:scale-100 relative overflow-hidden"
-            style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' }}
+            className="notoo-btn notoo-btn-primary w-full mt-6 hover:scale-[1.02] disabled:hover:scale-100 relative overflow-hidden"
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">
@@ -311,7 +280,7 @@ export default function SignUp() {
 
         <p className="mt-6 text-center text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
           Already have an account?{' '}
-          <Link to="/signin" className="font-semibold transition-colors hover:underline" style={{ color: 'var(--notoo-primary)' }}>
+          <Link to={next ? `/signin?next=${encodeURIComponent(next)}` : '/signin'} className="font-semibold transition-colors hover:underline" style={{ color: 'var(--notoo-primary)' }}>
             Sign in
           </Link>
         </p>

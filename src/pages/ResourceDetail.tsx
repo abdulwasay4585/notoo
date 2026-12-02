@@ -216,12 +216,7 @@ export default function ResourceDetail() {
                 <button
                   onClick={handleGenerateSummary}
                   disabled={summarizing || showSummary}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-[var(--notoo-radius-md)] font-medium text-sm border transition-all duration-150 disabled:opacity-50"
-                  style={{
-                    backgroundColor: 'var(--notoo-surface-alt)',
-                    borderColor: 'var(--notoo-border)',
-                    color: 'var(--notoo-text-primary)',
-                  }}
+                  className="notoo-btn notoo-btn-secondary w-full"
                   onMouseEnter={e => {
                     if (!summarizing && !showSummary) (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-primary)';
                   }}

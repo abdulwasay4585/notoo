@@ -20,7 +20,7 @@ function Field({
 }: { label: string; children: React.ReactNode; hint?: string }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--notoo-text-secondary)' }}>
+      <label className="notoo-label">
         {label}
       </label>
       {children}
@@ -34,8 +34,7 @@ function Input({ value, onChange, ...rest }: any) {
     <input
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none transition-colors"
-      style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+      className="notoo-input"
       onFocus={e => (e.currentTarget.style.borderColor = 'var(--notoo-primary)')}
       onBlur={e => (e.currentTarget.style.borderColor = 'var(--notoo-border)')}
       {...rest}
@@ -48,8 +47,7 @@ function Select({ value, onChange, children, ...rest }: any) {
     <select
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-      style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+      className="notoo-input"
       {...rest}
     >
       {children}
@@ -208,14 +206,13 @@ export default function ResourceManager() {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search resources…"
-              className="w-full sm:w-[220px] pl-8 pr-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-              style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+              className="notoo-input sm:w-[220px] pl-8 pr-3"
             />
           </div>
           {can('resources', 'write') && (
             <button
               onClick={openAdd}
-              className="btn-primary shrink-0 flex items-center gap-2 text-sm whitespace-nowrap"
+              className="notoo-btn notoo-btn-primary shrink-0"
             >
               <Plus size={15} /> Add Resource
             </button>
@@ -375,8 +372,7 @@ export default function ResourceManager() {
                     onChange={e => setFormData(f => ({ ...f, description: e.target.value }))}
                     rows={2}
                     placeholder="Brief description…"
-                    className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none resize-none"
-                    style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+                    className="notoo-input resize-none"
                   />
                 </Field>
 
@@ -454,17 +450,16 @@ export default function ResourceManager() {
                 </Field>
 
                 {error && (
-                  <div className="flex items-center gap-2 px-3 py-2 rounded-[var(--notoo-radius-md)] text-sm"
-                    style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-danger) 10%, transparent)', color: 'var(--notoo-danger)' }}>
+                  <div className="notoo-alert-error">
                     <AlertCircle size={14} /> {error}
                   </div>
                 )}
 
                 <div className="flex justify-end gap-3 pt-2">
-                  <button type="button" onClick={() => setIsModalOpen(false)} className="btn-secondary text-sm">
+                  <button type="button" onClick={() => setIsModalOpen(false)} className="notoo-btn notoo-btn-secondary">
                     Cancel
                   </button>
-                  <button type="submit" disabled={submitting} className="btn-primary text-sm gap-2">
+                  <button type="submit" disabled={submitting} className="notoo-btn notoo-btn-primary">
                     {submitting ? (
                       <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
                     ) : null}

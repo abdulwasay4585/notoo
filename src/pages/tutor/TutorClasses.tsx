@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Radio, Plus, Trash2, Loader2, X, AlertCircle, ExternalLink, Clock, Calendar } from 'lucide-react';
 import { fetchTutorClasses, createTutorClass, deleteTutorClass, fetchTutorCourses } from '../../api';
+import { tint } from '../../lib/colors';
 
 const PLATFORMS = [
   { id: 'zoom', label: 'Zoom', color: '#2D8CFF', icon: '🎥' },
@@ -59,13 +60,12 @@ export default function TutorClasses() {
           <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>Schedule live classes via Zoom, Meet, Teams, or Classroom.</p>
         </div>
         <button onClick={() => { setError(''); setModalOpen(true); }}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white"
-          style={{ background: 'linear-gradient(135deg,#8b5cf6,#6366f1)' }}>
+          className="notoo-btn notoo-btn-primary">
           <Plus size={15} /> Schedule Class
         </button>
       </div>
 
-      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div> : (
+      {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /></div> : (
         <>
           {upcoming.length > 0 && (
             <>
@@ -76,7 +76,7 @@ export default function TutorClasses() {
                   return (
                     <motion.div key={cls.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}
                       className="flex items-center gap-4 p-4 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
-                      <div className="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0" style={{ backgroundColor: platform.color + '20' }}>
+                      <div className="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0" style={{ backgroundColor: tint(platform.color, 13) }}>
                         {platform.icon}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -84,7 +84,7 @@ export default function TutorClasses() {
                         <div className="flex flex-wrap items-center gap-3 mt-1">
                           <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}><Calendar size={11} /> {formatDT(cls.scheduled_at)}</span>
                           <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}><Clock size={11} /> {cls.duration_minutes} min</span>
-                          {cls.course_title && <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#6366f115', color: '#6366f1' }}>{cls.course_title}</span>}
+                          {cls.course_title && <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-primary) 8%, transparent)', color: 'var(--notoo-primary)' }}>{cls.course_title}</span>}
                         </div>
                       </div>
                       <a href={cls.meeting_link} target="_blank" rel="noopener noreferrer"
@@ -92,7 +92,7 @@ export default function TutorClasses() {
                         style={{ backgroundColor: platform.color }}>
                         Join <ExternalLink size={11} />
                       </a>
-                      <button onClick={() => handleDelete(cls.id)} className="p-1.5 rounded-lg shrink-0" style={{ color: '#ef4444' }}>
+                      <button onClick={() => handleDelete(cls.id)} className="p-1.5 rounded-lg shrink-0" style={{ color: 'var(--notoo-danger)' }}>
                         <Trash2 size={14} />
                       </button>
                     </motion.div>
@@ -133,17 +133,17 @@ export default function TutorClasses() {
               <h2 className="text-lg font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>Schedule Live Class</h2>
               <button onClick={() => setModalOpen(false)} style={{ color: 'var(--notoo-text-secondary)' }}><X size={18} /></button>
             </div>
-            {error && <div className="flex items-center gap-2 p-3 rounded-xl mb-4 text-sm" style={{ backgroundColor: '#ef444415', color: '#ef4444' }}><AlertCircle size={14} /> {error}</div>}
+            {error && <div className="notoo-alert-error mb-4"><AlertCircle size={14} /> {error}</div>}
 
             {/* Platform Selection */}
             <div className="mb-4">
-              <label className="block text-xs font-semibold mb-2" style={{ color: 'var(--notoo-text-secondary)' }}>Platform</label>
+              <label className="notoo-label">Platform</label>
               <div className="grid grid-cols-2 gap-2">
                 {PLATFORMS.map(p => (
                   <button key={p.id} onClick={() => setForm(f => ({ ...f, platform: p.id }))}
                     className="flex items-center gap-2 px-3 py-2.5 rounded-xl border text-sm font-medium transition-all"
                     style={{
-                      backgroundColor: form.platform === p.id ? p.color + '20' : 'var(--notoo-surface-alt)',
+                      backgroundColor: form.platform === p.id ? tint(p.color, 13) : 'var(--notoo-surface-alt)',
                       borderColor: form.platform === p.id ? p.color : 'var(--notoo-border)',
                       color: form.platform === p.id ? p.color : 'var(--notoo-text-secondary)',
                     }}>
@@ -161,38 +161,33 @@ export default function TutorClasses() {
                 { key: 'duration_minutes', label: 'Duration (minutes)', placeholder: '60', type: 'number' },
               ].map(f => (
                 <div key={f.key}>
-                  <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>{f.label}</label>
+                  <label className="notoo-label">{f.label}</label>
                   <input type={f.type} value={(form as any)[f.key]} onChange={e => setForm(d => ({ ...d, [f.key]: e.target.value }))}
                     placeholder={f.placeholder}
-                    className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none"
-                    style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                    className="notoo-input" />
                 </div>
               ))}
               {courses.length > 0 && (
                 <div>
-                  <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Course (optional)</label>
+                  <label className="notoo-label">Course (optional)</label>
                   <select value={form.course_id} onChange={e => setForm(d => ({ ...d, course_id: e.target.value }))}
-                    className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none"
-                    style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}>
+                    className="notoo-input">
                     <option value="">All students</option>
                     {courses.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
                   </select>
                 </div>
               )}
               <div>
-                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Description (optional)</label>
+                <label className="notoo-label">Description (optional)</label>
                 <textarea rows={2} value={form.description} onChange={e => setForm(d => ({ ...d, description: e.target.value }))}
                   placeholder="What will you cover?"
-                  className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none resize-none"
-                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                  className="notoo-input resize-none" />
               </div>
             </div>
             <div className="flex gap-3">
-              <button onClick={() => setModalOpen(false)} className="flex-1 py-2.5 rounded-xl border text-sm font-semibold"
-                style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}>Cancel</button>
+              <button onClick={() => setModalOpen(false)} className="notoo-btn notoo-btn-secondary flex-1">Cancel</button>
               <button onClick={handleSave} disabled={saving}
-                className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2"
-                style={{ background: 'linear-gradient(135deg,#8b5cf6,#6366f1)' }}>
+                className="notoo-btn notoo-btn-primary flex-1">
                 {saving ? <Loader2 size={14} className="animate-spin" /> : <Radio size={14} />} Schedule
               </button>
             </div>

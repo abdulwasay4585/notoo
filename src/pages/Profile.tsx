@@ -10,10 +10,10 @@ export default function Profile() {
 
   const getRoleBadge = (role: string) => {
     switch(role) {
-      case 'admin': return { label: 'Administrator', color: '#ef4444' };
-      case 'tutor': return { label: 'Tutor / Instructor', color: '#8b5cf6' };
-      case 'intern': return { label: 'Intern', color: '#f59e0b' };
-      default: return { label: 'Student', color: '#10b981' };
+      case 'admin': return { label: 'Administrator', color: 'var(--notoo-danger)' };
+      case 'tutor': return { label: 'Tutor / Instructor', color: 'var(--notoo-primary-light)' };
+      case 'intern': return { label: 'Intern', color: 'var(--notoo-warning)' };
+      default: return { label: 'Student', color: 'var(--notoo-success)' };
     }
   };
 
@@ -27,7 +27,7 @@ export default function Profile() {
         className="rounded-3xl border overflow-hidden shadow-sm"
         style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
       >
-        <div className="h-32 w-full relative" style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' }}>
+        <div className="h-32 w-full relative" style={{ background: 'var(--notoo-primary)' }}>
           {/* Header background */}
         </div>
         
@@ -63,7 +63,7 @@ export default function Profile() {
 
             <div className="grid gap-4">
               <div className="flex items-center gap-4 p-4 rounded-2xl border" style={{ borderColor: 'var(--notoo-border)', backgroundColor: 'var(--notoo-surface-alt)' }}>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#6366f115', color: '#6366f1' }}>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-primary) 8%, transparent)', color: 'var(--notoo-primary)' }}>
                   <User size={20} />
                 </div>
                 <div>
@@ -75,7 +75,7 @@ export default function Profile() {
               </div>
 
               <div className="flex items-center gap-4 p-4 rounded-2xl border" style={{ borderColor: 'var(--notoo-border)', backgroundColor: 'var(--notoo-surface-alt)' }}>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#8b5cf615', color: '#8b5cf6' }}>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-primary-light) 8%, transparent)', color: 'var(--notoo-primary-light)' }}>
                   <Mail size={20} />
                 </div>
                 <div>
@@ -85,7 +85,7 @@ export default function Profile() {
               </div>
 
               <div className="flex items-center gap-4 p-4 rounded-2xl border" style={{ borderColor: 'var(--notoo-border)', backgroundColor: 'var(--notoo-surface-alt)' }}>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#10b98115', color: '#10b981' }}>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-success) 8%, transparent)', color: 'var(--notoo-success)' }}>
                   <Phone size={20} />
                 </div>
                 <div>
@@ -95,7 +95,7 @@ export default function Profile() {
               </div>
 
               <div className="flex items-center gap-4 p-4 rounded-2xl border" style={{ borderColor: 'var(--notoo-border)', backgroundColor: 'var(--notoo-surface-alt)' }}>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#f59e0b15', color: '#f59e0b' }}>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-warning) 8%, transparent)', color: 'var(--notoo-warning)' }}>
                   <ShieldCheck size={20} />
                 </div>
                 <div>

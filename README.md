@@ -31,6 +31,7 @@ Students can read and search the library, ask an AI assistant questions about th
 * Remembers the conversation, so follow-up questions such as "explain that again" work.
 * Attach an image, PDF or text file and ask about it.
 * Answers render Markdown, tables, LaTeX maths (KaTeX) and Mermaid diagrams.
+* Visitors can try it without an account: 3 free messages a day, then a prompt to sign in or sign up.
 
 ### Smart Roadmap
 

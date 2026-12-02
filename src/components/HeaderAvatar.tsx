@@ -33,7 +33,7 @@ export default function HeaderAvatar() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm text-white transition-transform hover:scale-105 active:scale-95 shadow-sm"
-        style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' }}
+        style={{ background: 'var(--notoo-primary)' }}
         aria-label="User menu"
       >
         {initial}
@@ -68,7 +68,7 @@ export default function HeaderAvatar() {
               </Link>
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-[#ef444415] hover:text-[#ef4444]"
+                className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-[color-mix(in_srgb,_var(--notoo-danger)_8%,_transparent)] hover:text-[var(--notoo-danger)]"
                 style={{ color: 'var(--notoo-text-primary)' }}
               >
                 <LogOut size={16} style={{ color: 'var(--notoo-text-secondary)' }} />

@@ -46,14 +46,13 @@ export default function TutorCourses() {
           <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>Courses</h1>
           <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>Organise your teaching content into courses.</p>
         </div>
-        <button onClick={openCreate} className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white"
-          style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+        <button onClick={openCreate} className="notoo-btn notoo-btn-primary">
           <Plus size={15} /> New Course
         </button>
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div>
+        <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /></div>
       ) : courses.length === 0 ? (
         <div className="text-center py-20 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
           <BookOpen size={40} className="mx-auto mb-3 opacity-30" />
@@ -65,12 +64,12 @@ export default function TutorCourses() {
             <motion.div key={c.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
               className="p-5 rounded-2xl border flex flex-col gap-3" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
               <div className="flex items-start justify-between gap-2">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'var(--notoo-primary)' }}>
                   <BookOpen size={18} color="white" />
                 </div>
                 <div className="flex gap-1.5 shrink-0">
                   <button onClick={() => openEdit(c)} className="p-1.5 rounded-lg transition-colors hover:bg-[var(--notoo-surface-alt)]" style={{ color: 'var(--notoo-text-secondary)' }}><Pencil size={14} /></button>
-                  <button onClick={() => handleDelete(c.id)} className="p-1.5 rounded-lg transition-colors hover:bg-[#ef444415]" style={{ color: '#ef4444' }}><Trash2 size={14} /></button>
+                  <button onClick={() => handleDelete(c.id)} className="p-1.5 rounded-lg transition-colors hover:bg-[color-mix(in_srgb,_var(--notoo-danger)_8%,_transparent)]" style={{ color: 'var(--notoo-danger)' }}><Trash2 size={14} /></button>
                 </div>
               </div>
               <div>
@@ -87,7 +86,7 @@ export default function TutorCourses() {
                   <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}><Video size={11} /> {c.video_count} videos</span>
                   <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}><Users size={11} /> {c.student_count} students</span>
                 </div>
-                <span className="text-xs font-bold" style={{ color: '#10b981' }}>PKR {c.price}</span>
+                <span className="text-xs font-bold" style={{ color: 'var(--notoo-success)' }}>PKR {c.price}</span>
               </div>
             </motion.div>
           ))}
@@ -104,34 +103,30 @@ export default function TutorCourses() {
               </h2>
               <button onClick={() => setModalOpen(false)} style={{ color: 'var(--notoo-text-secondary)' }}><X size={18} /></button>
             </div>
-            {error && <div className="flex items-center gap-2 p-3 rounded-xl mb-4 text-sm" style={{ backgroundColor: '#ef444415', color: '#ef4444' }}><AlertCircle size={14} /> {error}</div>}
+            {error && <div className="notoo-alert-error mb-4"><AlertCircle size={14} /> {error}</div>}
             <div className="space-y-3 mb-5">
               {[
                 { key: 'title', label: 'Course Title', placeholder: 'e.g. A-Level Physics', type: 'text' },
                 { key: 'price', label: 'Price (PKR)', placeholder: '0', type: 'number' },
               ].map(f => (
                 <div key={f.key}>
-                  <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>{f.label}</label>
+                  <label className="notoo-label">{f.label}</label>
                   <input type={f.type} value={(form as any)[f.key]} onChange={e => setForm(d => ({ ...d, [f.key]: e.target.value }))}
                     placeholder={f.placeholder}
-                    className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none"
-                    style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                    className="notoo-input" />
                 </div>
               ))}
               <div>
-                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Description</label>
+                <label className="notoo-label">Description</label>
                 <textarea rows={3} value={form.description} onChange={e => setForm(d => ({ ...d, description: e.target.value }))}
                   placeholder="What will students learn?"
-                  className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none resize-none"
-                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
+                  className="notoo-input resize-none" />
               </div>
             </div>
             <div className="flex gap-3">
-              <button onClick={() => setModalOpen(false)} className="flex-1 py-2.5 rounded-xl border text-sm font-semibold"
-                style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}>Cancel</button>
+              <button onClick={() => setModalOpen(false)} className="notoo-btn notoo-btn-secondary flex-1">Cancel</button>
               <button onClick={handleSave} disabled={saving}
-                className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2"
-                style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+                className="notoo-btn notoo-btn-primary flex-1">
                 {saving ? <Loader2 size={14} className="animate-spin" /> : <BookOpen size={14} />}
                 {editCourse ? 'Update' : 'Create'}
               </button>

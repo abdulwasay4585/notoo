@@ -83,14 +83,14 @@ export default function InternDashboard() {
                 {hasAccess ? (
                   <Link
                     to={mod.path}
-                    className="btn-primary w-full justify-center text-sm"
+                    className="notoo-btn notoo-btn-primary w-full"
                   >
                     Open {mod.label}
                   </Link>
                 ) : (
                   <button
                     disabled
-                    className="btn-secondary w-full justify-center text-sm opacity-50 cursor-not-allowed"
+                    className="notoo-btn notoo-btn-secondary w-full opacity-50 cursor-not-allowed"
                   >
                     Access Denied
                   </button>
