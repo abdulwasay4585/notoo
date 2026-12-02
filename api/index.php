@@ -664,6 +664,7 @@ try {
         curl_setopt($embedCh, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
         curl_setopt($embedCh, CURLOPT_POSTFIELDS, json_encode([
             "model" => "models/gemini-embedding-001",
+            "taskType" => "RETRIEVAL_QUERY",
             "outputDimensionality" => 768,
             "content" => ["parts" => [["text" => $searchText]]]
         ]));

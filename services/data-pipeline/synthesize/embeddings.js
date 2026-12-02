@@ -12,7 +12,8 @@ export async function runEmbeddings(db, resourceId, chunks) {
     try {
         const response = await ai.models.embedContent({
             model: 'gemini-embedding-001',
-            config: { outputDimensionality: 768 },
+            // Stored as a document so chat questions (RETRIEVAL_QUERY) match it well
+            config: { outputDimensionality: 768, taskType: 'RETRIEVAL_DOCUMENT' },
             contents: combinedText
         });
         

@@ -59,9 +59,12 @@ class TaggingService {
         }, $topics)) . '}';
 
         // Step 2: Generate Vector Embedding
-        // 768 dimensions matches the VECTOR(768) column
+        // 768 dimensions matches the VECTOR(768) column. Resources are embedded as
+        // documents and chat questions as queries, which improves search matches.
         $embedPayload = [
             "model" => "models/gemini-embedding-001",
+            "taskType" => "RETRIEVAL_DOCUMENT",
+            "title" => (string)$resource['title'],
             "outputDimensionality" => 768,
             "content" => [
                 "parts" => [["text" => $textContext]]
