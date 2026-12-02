@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Eye, EyeOff, Lock, User, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getPostAuthRedirect } from '../lib/roles';
+import AuthTopBar from '../components/AuthTopBar';
 
 export default function SignIn() {
   const { user, login } = useAuth();
@@ -33,17 +34,12 @@ export default function SignIn() {
 
   return (
     <div
-      className="min-h-screen flex items-center justify-center px-4"
+      className="min-h-screen flex items-center justify-center px-4 py-24"
       style={{
         background: 'radial-gradient(circle at top right, color-mix(in srgb, var(--notoo-primary) 8%, transparent), transparent 400px), var(--notoo-background)',
       }}
     >
-      <div className="absolute top-8 left-8">
-        <Link to="/" className="flex items-center gap-2 text-2xl font-bold tracking-tighter" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-primary)' }}>
-          <img src="/logo.png" alt="NOTOO Logo" className="w-8 h-8 object-contain" />
-          NOTOO
-        </Link>
-      </div>
+      <AuthTopBar />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
