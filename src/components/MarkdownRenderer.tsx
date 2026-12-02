@@ -2,6 +2,7 @@ import ReactMarkdown from 'react-markdown';
 import Mermaid from './Mermaid';
 import { useState } from 'react';
 import remarkMath from 'remark-math';
+import remarkGfm from 'remark-gfm';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 
@@ -19,7 +20,7 @@ const MarkdownImage = ({ src, alt, ...props }: any) => {
   return (
     <>
       <span 
-        className="block relative min-h-[150px] w-full max-w-full bg-[var(--noto-surface-alt)] rounded-lg overflow-hidden my-4 cursor-pointer hover:opacity-90 transition-opacity"
+        className="block relative min-h-[150px] w-full max-w-full bg-[var(--notoo-surface-alt)] rounded-lg overflow-hidden my-4 cursor-pointer hover:opacity-90 transition-opacity"
         onClick={() => setIsEnlarged(true)}
       >
         <img
@@ -35,7 +36,7 @@ const MarkdownImage = ({ src, alt, ...props }: any) => {
           }}
         />
         {!loaded && (
-          <span className="absolute inset-0 flex items-center justify-center text-xs text-[var(--noto-text-secondary)] animate-pulse">
+          <span className="absolute inset-0 flex items-center justify-center text-xs text-[var(--notoo-text-secondary)] animate-pulse">
             Loading image...
           </span>
         )}
@@ -79,10 +80,24 @@ const MarkdownCode = ({ node, inline, className, children, ...props }: any) => {
   );
 };
 
+/**
+ * remark-math only reads $ delimiters, so rewrite \( \) and \[ \], and put one-line
+ * $$...$$ on its own lines so it renders as a display equation. Code is left alone.
+ */
+function normalizeMath(markdown: string) {
+  return markdown
+    .split(/(```[\s\S]*?(?:```|$)|`[^`\n]*`)/)
+    .map((chunk, i) => i % 2 ? chunk : chunk
+      .replace(/\\\[([\s\S]+?)\\\]/g, (_, math) => `\n$$\n${math.trim()}\n$$\n`)
+      .replace(/\\\(([\s\S]+?)\\\)/g, (_, math) => `$${math.trim()}$`)
+      .replace(/^([ \t]*)\$\$(.+?)\$\$[ \t]*$/gm, (_, indent, math) => `${indent}$$\n${indent}${math.trim()}\n${indent}$$`))
+    .join('');
+}
+
 export default function MarkdownRenderer({ content, className = '', remarkPlugins = [], rehypePlugins = [] }: MarkdownRendererProps) {
   // Pre-process AI output to normalize Mermaid blocks
   // AI models sometimes output raw HTML tags like <pre class="mermaid"> instead of markdown code blocks
-  const normalizedContent = (content || '').replace(
+  const normalizedContent = normalizeMath(content || '').replace(
     /<(?:pre|div)\s+class(?:Name)?="mermaid">([\s\S]*?)<\/(?:pre|div)>/gi,
     "```mermaid\n$1\n```"
   );
@@ -90,7 +105,7 @@ export default function MarkdownRenderer({ content, className = '', remarkPlugin
   return (
     <div className={className}>
       <ReactMarkdown
-        remarkPlugins={[remarkMath, ...remarkPlugins]}
+        remarkPlugins={[remarkGfm, remarkMath, ...remarkPlugins]}
         rehypePlugins={[rehypeKatex, ...rehypePlugins]}
         components={{
           img: MarkdownImage,

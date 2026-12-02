@@ -58,7 +58,7 @@ export default function Home() {
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section
         className="relative overflow-hidden"
-        style={{ backgroundColor: 'var(--noto-primary)' }}
+        style={{ backgroundColor: 'var(--notoo-primary)' }}
       >
 
 
@@ -66,7 +66,7 @@ export default function Home() {
         <div
           className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
           style={{
-            background: 'linear-gradient(to top, var(--noto-primary) 0%, transparent 100%)',
+            background: 'linear-gradient(to top, var(--notoo-primary) 0%, transparent 100%)',
           }}
         />
 
@@ -81,7 +81,7 @@ export default function Home() {
             style={{ color: '#ffffff', fontFamily: 'Space Grotesk, sans-serif' }}
           >
             Elite Curated{' '}
-            <span style={{ color: 'var(--noto-accent)' }}>Study Archives</span>
+            <span style={{ color: 'var(--notoo-accent)' }}>Study Archives</span>
           </motion.h1>
 
           <motion.p
@@ -102,21 +102,21 @@ export default function Home() {
           >
             <Link
               to="/resources"
-              className="flex items-center gap-2 px-8 py-3.5 rounded-[var(--noto-radius-md)] font-semibold text-base transition-all duration-150 hover:scale-105 active:scale-95 shadow-lg"
+              className="flex items-center gap-2 px-8 py-3.5 rounded-[var(--notoo-radius-md)] font-semibold text-base transition-all duration-150 hover:scale-105 active:scale-95 shadow-lg"
               style={{
-                backgroundColor: 'var(--noto-accent)',
-                color: 'var(--noto-accent-text)',
+                backgroundColor: 'var(--notoo-accent)',
+                color: 'var(--notoo-accent-text)',
               }}
-              onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--noto-accent-dark)'}
-              onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--noto-accent)'}
+              onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--notoo-accent-dark)'}
+              onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--notoo-accent)'}
             >
               Access Library <ArrowRight size={18} />
             </Link>
             <a
               href="#categories"
-              className="flex items-center gap-2 px-8 py-3.5 rounded-[var(--noto-radius-md)] font-semibold text-base transition-all duration-150"
+              className="flex items-center gap-2 px-8 py-3.5 rounded-[var(--notoo-radius-md)] font-semibold text-base transition-all duration-150"
               style={{
-                color: 'var(--noto-accent)',
+                color: 'var(--notoo-accent)',
                 border: '1px solid rgba(242, 234, 211, 0.35)',
               }}
               onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(242,234,211,0.08)'}
@@ -140,11 +140,11 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="text-3xl md:text-4xl font-bold mb-3"
-            style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+            style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
           >
             Distinct Pathways
           </motion.h2>
-          <p style={{ color: 'var(--noto-text-secondary)' }}>
+          <p style={{ color: 'var(--notoo-text-secondary)' }}>
             Select your academic track to uncover specialised study materials.
           </p>
         </div>
@@ -164,32 +164,32 @@ export default function Home() {
               >
                 <Link
                   to={`/resources?categoryId=${cat.id}`}
-                  className="group block p-8 rounded-[var(--noto-radius-xl)] border transition-all duration-300 hover:-translate-y-1"
+                  className="group block p-8 rounded-[var(--notoo-radius-xl)] border transition-all duration-300 hover:-translate-y-1"
                   style={{
-                    backgroundColor: 'var(--noto-surface)',
-                    borderColor: 'var(--noto-border)',
+                    backgroundColor: 'var(--notoo-surface)',
+                    borderColor: 'var(--notoo-border)',
                   }}
                   onMouseEnter={e => {
-                    (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-primary)';
+                    (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-primary)';
                     (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 24px rgba(18, 120, 176, 0.12)';
                   }}
                   onMouseLeave={e => {
-                    (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-border)';
+                    (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-border)';
                     (e.currentTarget as HTMLElement).style.boxShadow = 'none';
                   }}
                 >
                   <h3
                     className="text-2xl font-bold mb-3 transition-colors duration-200 pt-2"
-                    style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+                    style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
                   >
                     {cat.name}
                   </h3>
-                  <p className="text-sm mb-5 leading-relaxed" style={{ color: 'var(--noto-text-secondary)' }}>
+                  <p className="text-sm mb-5 leading-relaxed" style={{ color: 'var(--notoo-text-secondary)' }}>
                     Rigorous materials specifically curated for {cat.name} scholars.
                   </p>
                   <div
                     className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider"
-                    style={{ color: 'var(--noto-primary)' }}
+                    style={{ color: 'var(--notoo-primary)' }}
                   >
                     Enter Archive
                     <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-200" />
@@ -203,7 +203,7 @@ export default function Home() {
 
       {/* Divider */}
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="border-t" style={{ borderColor: 'var(--noto-border)' }} />
+        <div className="border-t" style={{ borderColor: 'var(--notoo-border)' }} />
       </div>
 
       {/* ── Recent Resources ─────────────────────────────────────────────── */}
@@ -213,18 +213,18 @@ export default function Home() {
             <div>
               <h2
                 className="text-2xl md:text-3xl font-bold"
-                style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+                style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
               >
                 Recently Added
               </h2>
-              <p className="text-sm mt-1" style={{ color: 'var(--noto-text-secondary)' }}>
+              <p className="text-sm mt-1" style={{ color: 'var(--notoo-text-secondary)' }}>
                 The latest additions to the archive.
               </p>
             </div>
             <Link
               to="/resources"
               className="flex items-center gap-1.5 text-sm font-semibold"
-              style={{ color: 'var(--noto-primary)' }}
+              style={{ color: 'var(--notoo-primary)' }}
             >
               View all <ArrowRight size={15} />
             </Link>
@@ -235,8 +235,8 @@ export default function Home() {
               {[...Array(4)].map((_, i) => (
                 <div
                   key={i}
-                  className="animate-pulse rounded-[var(--noto-radius-lg)] h-72 border"
-                  style={{ backgroundColor: 'var(--noto-surface-alt)', borderColor: 'var(--noto-border)' }}
+                  className="animate-pulse rounded-[var(--notoo-radius-lg)] h-72 border"
+                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)' }}
                 />
               ))}
             </div>
@@ -252,7 +252,7 @@ export default function Home() {
 
       {/* Divider */}
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="border-t" style={{ borderColor: 'var(--noto-border)' }} />
+        <div className="border-t" style={{ borderColor: 'var(--notoo-border)' }} />
       </div>
 
       {/* ── v2 Feature Previews ───────────────────────────────────────────── */}
@@ -264,11 +264,11 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="text-3xl md:text-4xl font-bold mb-3"
-            style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+            style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
           >
             Full Study Platform
           </motion.h2>
-          <p style={{ color: 'var(--noto-text-secondary)' }}>
+          <p style={{ color: 'var(--notoo-text-secondary)' }}>
             Every tool you need to accelerate from confused to confident.
           </p>
         </div>
@@ -284,32 +284,32 @@ export default function Home() {
             >
               <Link
                 to={path}
-                className="group flex flex-col h-full p-6 rounded-[var(--noto-radius-lg)] border transition-all duration-250 hover:-translate-y-0.5"
+                className="group flex flex-col h-full p-6 rounded-[var(--notoo-radius-lg)] border transition-all duration-250 hover:-translate-y-0.5"
                 style={{
-                  backgroundColor: 'var(--noto-surface)',
-                  borderColor: 'var(--noto-border)',
+                  backgroundColor: 'var(--notoo-surface)',
+                  borderColor: 'var(--notoo-border)',
                 }}
                 onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-primary-light)';
+                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-primary-light)';
                   (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 16px rgba(18, 120, 176, 0.1)';
                 }}
                 onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-border)';
+                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-border)';
                   (e.currentTarget as HTMLElement).style.boxShadow = 'none';
                 }}
               >
                 <h3
                   className="font-bold text-lg mb-2 pt-1"
-                  style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+                  style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
                 >
                   {label}
                 </h3>
-                <p className="text-sm flex-1 leading-relaxed" style={{ color: 'var(--noto-text-secondary)' }}>
+                <p className="text-sm flex-1 leading-relaxed" style={{ color: 'var(--notoo-text-secondary)' }}>
                   {desc}
                 </p>
                 <div
                   className="flex items-center gap-1 mt-4 text-xs font-semibold uppercase tracking-wider"
-                  style={{ color: 'var(--noto-primary)' }}
+                  style={{ color: 'var(--notoo-primary)' }}
                 >
                   Try it <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
                 </div>
@@ -326,8 +326,8 @@ export default function Home() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="relative overflow-hidden rounded-[var(--noto-radius-xl)] p-12 md:p-16 text-center"
-          style={{ backgroundColor: 'var(--noto-primary)' }}
+          className="relative overflow-hidden rounded-[var(--notoo-radius-xl)] p-12 md:p-16 text-center"
+          style={{ backgroundColor: 'var(--notoo-primary)' }}
         >
           {/* Background bars echo */}
           <div className="absolute inset-0 flex items-end justify-center gap-4 pb-0 pointer-events-none overflow-hidden">
@@ -345,20 +345,20 @@ export default function Home() {
               className="text-3xl md:text-5xl font-bold mb-4"
               style={{ color: '#ffffff', fontFamily: 'Space Grotesk, sans-serif' }}
             >
-              Ready to <span style={{ color: 'var(--noto-accent)' }}>Excel?</span>
+              Ready to <span style={{ color: 'var(--notoo-accent)' }}>Excel?</span>
             </h2>
             <p className="text-base md:text-lg mb-8 max-w-xl mx-auto" style={{ color: 'rgba(255,255,255,0.75)' }}>
               Join thousands of students who rely on NOTOO to prepare smarter and perform better.
             </p>
             <Link
               to="/resources"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-[var(--noto-radius-md)] font-semibold transition-all duration-150 hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-[var(--notoo-radius-md)] font-semibold transition-all duration-150 hover:scale-105 active:scale-95"
               style={{
-                backgroundColor: 'var(--noto-accent)',
-                color: 'var(--noto-accent-text)',
+                backgroundColor: 'var(--notoo-accent)',
+                color: 'var(--notoo-accent-text)',
               }}
-              onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--noto-accent-dark)'}
-              onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--noto-accent)'}
+              onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--notoo-accent-dark)'}
+              onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--notoo-accent)'}
             >
               Access The Vault <ArrowRight size={18} />
             </Link>

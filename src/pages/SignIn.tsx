@@ -3,6 +3,7 @@ import { useNavigate, Navigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Eye, EyeOff, Lock, User, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { getPostAuthRedirect } from '../lib/roles';
 
 export default function SignIn() {
   const { user, login } = useAuth();
@@ -13,15 +14,7 @@ export default function SignIn() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const getRedirectPath = (role?: string) => {
-    if (role === 'admin') return '/admin';
-    if (role === 'intern') return '/intern';
-    if (role === 'tutor') return '/tutor';
-    if (role === 'student') return '/my-tutor';
-    return '/';
-  };
-
-  if (user) return <Navigate to={getRedirectPath(user.role)} replace />;
+  if (user) return <Navigate to={getPostAuthRedirect(user.role)} replace />;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,7 +22,7 @@ export default function SignIn() {
     setLoading(true);
     try {
       const loggedUser = await login(identifier, password);
-      navigate(getRedirectPath(loggedUser.role), { replace: true });
+      navigate(getPostAuthRedirect(loggedUser.role), { replace: true });
     } catch (err: any) {
       setError(err.message ?? `Sign in failed. Please try again.`);
     } finally {
@@ -41,11 +34,11 @@ export default function SignIn() {
     <div
       className="min-h-screen flex items-center justify-center px-4"
       style={{
-        background: 'radial-gradient(circle at top right, #6366f115, transparent 400px), var(--noto-bg)',
+        background: 'radial-gradient(circle at top right, #6366f115, transparent 400px), var(--notoo-bg)',
       }}
     >
       <div className="absolute top-8 left-8">
-        <Link to="/" className="flex items-center gap-2 text-2xl font-bold tracking-tighter" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-primary)' }}>
+        <Link to="/" className="flex items-center gap-2 text-2xl font-bold tracking-tighter" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-primary)' }}>
           <img src="/logo.png" alt="NOTOO Logo" className="w-8 h-8 object-contain" />
           NOTOO
         </Link>
@@ -55,14 +48,14 @@ export default function SignIn() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md p-8 rounded-3xl border shadow-xl relative overflow-hidden"
-        style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}
+        style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
       >
         <div className="absolute top-0 left-0 w-full h-1" style={{ background: 'linear-gradient(90deg, #6366f1, #8b5cf6)' }} />
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+          <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
             Welcome back
           </h2>
-          <p className="text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+          <p className="text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
             Sign in to access your dashboard
           </p>
         </div>
@@ -84,33 +77,34 @@ export default function SignIn() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--noto-text-secondary)' }}>
+            <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>
               Email or Username
             </label>
             <div className="relative">
-              <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--noto-text-secondary)' }} />
-              <input
+              <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--notoo-text-secondary)' }} />
+              <input aria-label="Email or Username"
                 type="text"
                 required
+                autoComplete="username"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="Enter your email or username"
                 className="w-full pl-10 pr-4 py-3 rounded-xl text-sm border outline-none transition-colors"
                 style={{
-                  backgroundColor: 'var(--noto-surface-alt)',
-                  borderColor: 'var(--noto-border)',
-                  color: 'var(--noto-text-primary)'
+                  backgroundColor: 'var(--notoo-surface-alt)',
+                  borderColor: 'var(--notoo-border)',
+                  color: 'var(--notoo-text-primary)'
                 }}
               />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--noto-text-secondary)' }}>
+            <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>
               Password
             </label>
             <div className="relative">
-              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--noto-text-secondary)' }} />
-              <input
+              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--notoo-text-secondary)' }} />
+              <input aria-label="Password"
                 type={showPassword ? 'text' : 'password'}
                 required
                 value={password}
@@ -118,16 +112,16 @@ export default function SignIn() {
                 placeholder="Enter your password"
                 className="w-full pl-10 pr-10 py-3 rounded-xl text-sm border outline-none transition-colors"
                 style={{
-                  backgroundColor: 'var(--noto-surface-alt)',
-                  borderColor: 'var(--noto-border)',
-                  color: 'var(--noto-text-primary)'
+                  backgroundColor: 'var(--notoo-surface-alt)',
+                  borderColor: 'var(--notoo-border)',
+                  color: 'var(--notoo-text-primary)'
                 }}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 transition-colors hover:text-[var(--noto-text-primary)]"
-                style={{ color: 'var(--noto-text-secondary)' }}
+                className="absolute right-3 top-1/2 -translate-y-1/2 transition-colors hover:text-[var(--notoo-text-primary)]"
+                style={{ color: 'var(--notoo-text-secondary)' }}
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -151,9 +145,9 @@ export default function SignIn() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+        <p className="mt-6 text-center text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
           Don't have an account?{' '}
-          <Link to="/signup" className="font-semibold transition-colors hover:underline" style={{ color: 'var(--noto-primary)' }}>
+          <Link to="/signup" className="font-semibold transition-colors hover:underline" style={{ color: 'var(--notoo-primary)' }}>
             Sign up
           </Link>
         </p>

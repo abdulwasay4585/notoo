@@ -6,6 +6,7 @@ import {
   Plus, Eye, Settings, Power, RefreshCw, X, Check,
   AlertCircle, Copy, CheckCircle,
 } from 'lucide-react';
+import { timeAgo as sharedTimeAgo } from '../../lib/time';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -44,19 +45,10 @@ const RESOURCE_LABELS: Record<keyof PermGrid, string> = {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function timeAgo(ts: string | null): string {
-  if (!ts) return 'Never';
-  const diff = Date.now() - new Date(ts).getTime();
-  const m = Math.floor(diff / 60000);
-  if (m < 1) return 'just now';
-  if (m < 60) return `${m}m ago`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
-  return `${Math.floor(h / 24)}d ago`;
-}
+const timeAgo = (ts: string | null | undefined) => sharedTimeAgo(ts, { justNow: 'just now', fallback: 'Never' });
 
 function apiHeaders() {
-  const token = localStorage.getItem('noto_token');
+  const token = localStorage.getItem('notoo_token');
   return { 'Content-Type': 'application/json', Authorization: `Bearer ${token ?? ''}` };
 }
 
@@ -71,15 +63,15 @@ function PermGrid({ perms, onChange }: {
   };
 
   return (
-    <div className="overflow-hidden rounded-[var(--noto-radius-md)] border" style={{ borderColor: 'var(--noto-border)' }}>
+    <div className="overflow-hidden rounded-[var(--notoo-radius-md)] border" style={{ borderColor: 'var(--notoo-border)' }}>
       <table className="w-full text-sm">
         <thead>
-          <tr style={{ backgroundColor: 'var(--noto-surface-alt)' }}>
-            <th className="text-left px-3 py-2 text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--noto-text-secondary)' }}>
+          <tr style={{ backgroundColor: 'var(--notoo-surface-alt)' }}>
+            <th className="text-left px-3 py-2 text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--notoo-text-secondary)' }}>
               Resource Type
             </th>
             {(['Read', 'Write', 'Edit'] as const).map(a => (
-              <th key={a} className="px-3 py-2 text-xs font-semibold uppercase tracking-widest text-center" style={{ color: 'var(--noto-text-secondary)' }}>
+              <th key={a} className="px-3 py-2 text-xs font-semibold uppercase tracking-widest text-center" style={{ color: 'var(--notoo-text-secondary)' }}>
                 {a}
               </th>
             ))}
@@ -87,8 +79,8 @@ function PermGrid({ perms, onChange }: {
         </thead>
         <tbody>
           {(Object.keys(RESOURCE_LABELS) as (keyof PermGrid)[]).map((rt, i) => (
-            <tr key={rt} style={{ backgroundColor: i % 2 === 0 ? 'var(--noto-surface)' : 'var(--noto-surface-alt)' }}>
-              <td className="px-3 py-2.5 font-medium" style={{ color: 'var(--noto-text-primary)' }}>
+            <tr key={rt} style={{ backgroundColor: i % 2 === 0 ? 'var(--notoo-surface)' : 'var(--notoo-surface-alt)' }}>
+              <td className="px-3 py-2.5 font-medium" style={{ color: 'var(--notoo-text-primary)' }}>
                 {RESOURCE_LABELS[rt]}
               </td>
               {(['can_read', 'can_write', 'can_edit'] as const).map(field => (
@@ -99,10 +91,10 @@ function PermGrid({ perms, onChange }: {
                     className="w-7 h-7 rounded flex items-center justify-center mx-auto transition-colors"
                     style={{
                       backgroundColor: perms[rt][field]
-                        ? 'color-mix(in srgb, var(--noto-success) 15%, transparent)'
-                        : 'var(--noto-surface-alt)',
-                      border: `1px solid ${perms[rt][field] ? 'var(--noto-success)' : 'var(--noto-border)'}`,
-                      color: perms[rt][field] ? 'var(--noto-success)' : 'var(--noto-border)',
+                        ? 'color-mix(in srgb, var(--notoo-success) 15%, transparent)'
+                        : 'var(--notoo-surface-alt)',
+                      border: `1px solid ${perms[rt][field] ? 'var(--notoo-success)' : 'var(--notoo-border)'}`,
+                      color: perms[rt][field] ? 'var(--notoo-success)' : 'var(--notoo-border)',
                     }}
                     aria-label={`Toggle ${field} for ${rt}`}
                   >
@@ -114,7 +106,7 @@ function PermGrid({ perms, onChange }: {
           ))}
         </tbody>
       </table>
-      <p className="px-3 py-2 text-[11px] border-t" style={{ borderColor: 'var(--noto-border)', color: 'var(--noto-text-secondary)', backgroundColor: 'var(--noto-surface-alt)' }}>
+      <p className="px-3 py-2 text-[11px] border-t" style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)', backgroundColor: 'var(--notoo-surface-alt)' }}>
         Delete is never granted to interns - enforced at the server level.
       </p>
     </div>
@@ -251,9 +243,9 @@ export default function InternManager() {
   };
 
   const inputStyle = {
-    backgroundColor: 'var(--noto-surface-alt)',
-    borderColor: 'var(--noto-border)',
-    color: 'var(--noto-text-primary)',
+    backgroundColor: 'var(--notoo-surface-alt)',
+    borderColor: 'var(--notoo-border)',
+    color: 'var(--notoo-text-primary)',
   };
 
   return (
@@ -261,10 +253,10 @@ export default function InternManager() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+          <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
             Interns
           </h1>
-          <p className="text-sm mt-0.5" style={{ color: 'var(--noto-text-secondary)' }}>
+          <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>
             {interns.filter(i => i.is_active).length} active of {interns.length} total
           </p>
         </div>
@@ -283,7 +275,7 @@ export default function InternManager() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr style={{ backgroundColor: 'var(--noto-primary-dark)' }}>
+                <tr style={{ backgroundColor: 'var(--notoo-primary-dark)' }}>
                   {['Intern', 'Status', 'Last Seen', 'Resources Added', 'Actions'].map(h => (
                     <th key={h} className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-widest text-white">
                       {h}
@@ -295,22 +287,22 @@ export default function InternManager() {
                 {interns.map((intern, i) => (
                   <tr
                     key={intern.id}
-                    style={{ backgroundColor: i % 2 === 0 ? 'var(--noto-surface)' : 'var(--noto-surface-alt)' }}
+                    style={{ backgroundColor: i % 2 === 0 ? 'var(--notoo-surface)' : 'var(--notoo-surface-alt)' }}
                   >
                     {/* Intern info */}
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <div
                           className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
-                          style={{ backgroundColor: 'var(--noto-primary)', color: 'white' }}
+                          style={{ backgroundColor: 'var(--notoo-primary)', color: 'white' }}
                         >
                           {intern.username[0].toUpperCase()}
                         </div>
                         <div>
-                          <p className="font-semibold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+                          <p className="font-semibold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
                             {intern.username}
                           </p>
-                          <p className="text-xs" style={{ color: 'var(--noto-text-secondary)' }}>
+                          <p className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>
                             {intern.email}
                           </p>
                         </div>
@@ -323,9 +315,9 @@ export default function InternManager() {
                         className="text-xs font-semibold px-2 py-1 rounded-full"
                         style={{
                           backgroundColor: intern.is_active
-                            ? 'color-mix(in srgb, var(--noto-success) 15%, transparent)'
-                            : 'color-mix(in srgb, var(--noto-danger) 15%, transparent)',
-                          color: intern.is_active ? 'var(--noto-success)' : 'var(--noto-danger)',
+                            ? 'color-mix(in srgb, var(--notoo-success) 15%, transparent)'
+                            : 'color-mix(in srgb, var(--notoo-danger) 15%, transparent)',
+                          color: intern.is_active ? 'var(--notoo-success)' : 'var(--notoo-danger)',
                         }}
                       >
                         {intern.is_active ? 'Active' : 'Inactive'}
@@ -333,7 +325,7 @@ export default function InternManager() {
                     </td>
 
                     {/* Last seen */}
-                    <td className="px-4 py-3 text-xs" style={{ color: 'var(--noto-text-secondary)' }}>
+                    <td className="px-4 py-3 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>
                       {timeAgo(intern.last_seen)}
                     </td>
 
@@ -341,7 +333,7 @@ export default function InternManager() {
                     <td className="px-4 py-3">
                       <span
                         className="text-sm font-bold"
-                        style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--noto-text-primary)' }}
+                        style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--notoo-text-primary)' }}
                       >
                         {intern.resources_added ?? 0}
                       </span>
@@ -353,7 +345,7 @@ export default function InternManager() {
                         <Link
                           to={`/admin/interns/${intern.id}`}
                           className="p-1.5 rounded transition-colors"
-                          style={{ color: 'var(--noto-primary)' }}
+                          style={{ color: 'var(--notoo-primary)' }}
                           title="View activity"
                         >
                           <Eye size={15} />
@@ -361,7 +353,7 @@ export default function InternManager() {
                         <button
                           onClick={() => openPermissions(intern)}
                           className="p-1.5 rounded transition-colors"
-                          style={{ color: 'var(--noto-text-secondary)' }}
+                          style={{ color: 'var(--notoo-text-secondary)' }}
                           title="Edit permissions"
                         >
                           <Settings size={15} />
@@ -369,7 +361,7 @@ export default function InternManager() {
                         <button
                           onClick={() => handleResetPassword(intern.id)}
                           className="p-1.5 rounded transition-colors"
-                          style={{ color: 'var(--noto-warning)' }}
+                          style={{ color: 'var(--notoo-warning)' }}
                           title="Reset password"
                         >
                           <RefreshCw size={15} />
@@ -377,7 +369,7 @@ export default function InternManager() {
                         <button
                           onClick={() => toggleActive(intern)}
                           className="p-1.5 rounded transition-colors"
-                          style={{ color: intern.is_active ? 'var(--noto-danger)' : 'var(--noto-success)' }}
+                          style={{ color: intern.is_active ? 'var(--notoo-danger)' : 'var(--notoo-success)' }}
                           title={intern.is_active ? 'Deactivate' : 'Reactivate'}
                         >
                           <Power size={15} />
@@ -388,7 +380,7 @@ export default function InternManager() {
                 ))}
                 {interns.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="text-center py-12" style={{ color: 'var(--noto-text-secondary)' }}>
+                    <td colSpan={5} className="text-center py-12" style={{ color: 'var(--notoo-text-secondary)' }}>
                       No interns yet. Create the first one above.
                     </td>
                   </tr>
@@ -406,29 +398,29 @@ export default function InternManager() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-6 right-6 z-50 p-4 rounded-[var(--noto-radius-lg)] shadow-xl border max-w-sm"
-            style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}
+            className="fixed bottom-6 right-6 z-50 p-4 rounded-[var(--notoo-radius-lg)] shadow-xl border max-w-sm"
+            style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
           >
             <div className="flex items-start justify-between gap-3 mb-2">
-              <p className="text-sm font-semibold" style={{ color: 'var(--noto-text-primary)' }}>Password reset</p>
-              <button onClick={() => setResetId(null)} style={{ color: 'var(--noto-text-secondary)' }}>
+              <p className="text-sm font-semibold" style={{ color: 'var(--notoo-text-primary)' }}>Password reset</p>
+              <button onClick={() => setResetId(null)} style={{ color: 'var(--notoo-text-secondary)' }}>
                 <X size={16} />
               </button>
             </div>
-            <p className="text-xs mb-2" style={{ color: 'var(--noto-text-secondary)' }}>
+            <p className="text-xs mb-2" style={{ color: 'var(--notoo-text-secondary)' }}>
               New temporary password (share securely):
             </p>
             <div className="flex items-center gap-2">
               <code
                 className="flex-1 px-2 py-1.5 rounded text-sm font-mono"
-                style={{ backgroundColor: 'var(--noto-surface-alt)', color: 'var(--noto-text-primary)' }}
+                style={{ backgroundColor: 'var(--notoo-surface-alt)', color: 'var(--notoo-text-primary)' }}
               >
                 {resetPassword}
               </code>
               <button
                 onClick={() => copyToClipboard(resetPassword, setResetCopied)}
                 className="p-1.5 rounded transition-colors"
-                style={{ color: resetCopied ? 'var(--noto-success)' : 'var(--noto-text-secondary)' }}
+                style={{ color: resetCopied ? 'var(--notoo-success)' : 'var(--notoo-text-secondary)' }}
               >
                 {resetCopied ? <CheckCircle size={16} /> : <Copy size={16} />}
               </button>
@@ -451,14 +443,14 @@ export default function InternManager() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-              className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-[var(--noto-radius-xl)] shadow-2xl"
-              style={{ backgroundColor: 'var(--noto-surface)', border: '1px solid var(--noto-border)' }}
+              className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-[var(--notoo-radius-xl)] shadow-2xl"
+              style={{ backgroundColor: 'var(--notoo-surface)', border: '1px solid var(--notoo-border)' }}
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: 'var(--noto-border)' }}>
-                <h2 className="text-lg font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+              <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: 'var(--notoo-border)' }}>
+                <h2 className="text-lg font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
                   Create Intern Account
                 </h2>
-                <button onClick={() => setCreateOpen(false)} style={{ color: 'var(--noto-text-secondary)' }}>
+                <button onClick={() => setCreateOpen(false)} style={{ color: 'var(--notoo-text-secondary)' }}>
                   <X size={20} />
                 </button>
               </div>
@@ -467,22 +459,22 @@ export default function InternManager() {
                 {/* Credentials */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-widest block mb-1.5" style={{ color: 'var(--noto-text-secondary)' }}>Username</label>
+                    <label className="text-xs font-semibold uppercase tracking-widest block mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Username</label>
                     <input
                       required value={createForm.username}
                       onChange={e => setCreateForm(f => ({ ...f, username: e.target.value }))}
                       placeholder="e.g. ali_intern"
-                      className="w-full px-3 py-2.5 rounded-[var(--noto-radius-md)] border text-sm outline-none"
+                      className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
                       style={inputStyle}
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold uppercase tracking-widest block mb-1.5" style={{ color: 'var(--noto-text-secondary)' }}>Email</label>
+                    <label className="text-xs font-semibold uppercase tracking-widest block mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Email</label>
                     <input
                       type="email" required value={createForm.email}
                       onChange={e => setCreateForm(f => ({ ...f, email: e.target.value }))}
                       placeholder="intern@example.com"
-                      className="w-full px-3 py-2.5 rounded-[var(--noto-radius-md)] border text-sm outline-none"
+                      className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
                       style={inputStyle}
                     />
                   </div>
@@ -490,21 +482,21 @@ export default function InternManager() {
 
                 {/* Password */}
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-widest block mb-1.5" style={{ color: 'var(--noto-text-secondary)' }}>
+                  <label className="text-xs font-semibold uppercase tracking-widest block mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>
                     Temporary Password
                   </label>
                   <div className="flex gap-2">
                     <code
-                      className="flex-1 px-3 py-2.5 rounded-[var(--noto-radius-md)] text-sm font-mono border"
-                      style={{ ...inputStyle, color: 'var(--noto-text-primary)' }}
+                      className="flex-1 px-3 py-2.5 rounded-[var(--notoo-radius-md)] text-sm font-mono border"
+                      style={{ ...inputStyle, color: 'var(--notoo-text-primary)' }}
                     >
                       {createForm.temporary_password}
                     </code>
                     <button
                       type="button"
                       onClick={() => copyToClipboard(createForm.temporary_password, setNewPasswordCopied)}
-                      className="px-3 py-2 rounded-[var(--noto-radius-md)] border text-sm transition-colors"
-                      style={{ borderColor: 'var(--noto-border)', color: newPasswordCopied ? 'var(--noto-success)' : 'var(--noto-text-secondary)' }}
+                      className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm transition-colors"
+                      style={{ borderColor: 'var(--notoo-border)', color: newPasswordCopied ? 'var(--notoo-success)' : 'var(--notoo-text-secondary)' }}
                     >
                       {newPasswordCopied ? <CheckCircle size={16} /> : <Copy size={16} />}
                     </button>
@@ -515,29 +507,29 @@ export default function InternManager() {
                         setGeneratedPassword(pwd);
                         setCreateForm(f => ({ ...f, temporary_password: pwd }));
                       }}
-                      className="px-3 py-2 rounded-[var(--noto-radius-md)] border text-sm"
-                      style={{ borderColor: 'var(--noto-border)', color: 'var(--noto-text-secondary)' }}
+                      className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm"
+                      style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}
                       title="Regenerate"
                     >
                       <RefreshCw size={16} />
                     </button>
                   </div>
-                  <p className="text-[11px] mt-1" style={{ color: 'var(--noto-text-secondary)' }}>
+                  <p className="text-[11px] mt-1" style={{ color: 'var(--notoo-text-secondary)' }}>
                     Intern will be forced to change this on first login.
                   </p>
                 </div>
 
                 {/* Permissions grid */}
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--noto-text-secondary)' }}>
+                  <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--notoo-text-secondary)' }}>
                     Initial Permissions
                   </p>
                   <PermGrid perms={createPerms} onChange={setCreatePerms} />
                 </div>
 
                 {createError && (
-                  <div className="flex items-center gap-2 px-3 py-2 rounded-[var(--noto-radius-md)] text-sm"
-                    style={{ backgroundColor: 'color-mix(in srgb, var(--noto-danger) 10%, transparent)', color: 'var(--noto-danger)' }}>
+                  <div className="flex items-center gap-2 px-3 py-2 rounded-[var(--notoo-radius-md)] text-sm"
+                    style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-danger) 10%, transparent)', color: 'var(--notoo-danger)' }}>
                     <AlertCircle size={14} /> {createError}
                   </div>
                 )}
@@ -569,19 +561,19 @@ export default function InternManager() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-              className="w-full max-w-lg rounded-[var(--noto-radius-xl)] shadow-2xl"
-              style={{ backgroundColor: 'var(--noto-surface)', border: '1px solid var(--noto-border)' }}
+              className="w-full max-w-lg rounded-[var(--notoo-radius-xl)] shadow-2xl"
+              style={{ backgroundColor: 'var(--notoo-surface)', border: '1px solid var(--notoo-border)' }}
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: 'var(--noto-border)' }}>
+              <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: 'var(--notoo-border)' }}>
                 <div>
-                  <h2 className="text-base font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+                  <h2 className="text-base font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
                     Edit Permissions
                   </h2>
-                  <p className="text-xs mt-0.5" style={{ color: 'var(--noto-text-secondary)' }}>
+                  <p className="text-xs mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>
                     {permIntern.username}
                   </p>
                 </div>
-                <button onClick={() => setPermOpen(false)} style={{ color: 'var(--noto-text-secondary)' }}>
+                <button onClick={() => setPermOpen(false)} style={{ color: 'var(--notoo-text-secondary)' }}>
                   <X size={20} />
                 </button>
               </div>

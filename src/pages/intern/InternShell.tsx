@@ -79,7 +79,7 @@ export default function InternShell() {
             end={path === '/intern'}
             onClick={() => setMobileSidebarOpen(false)}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2.5 rounded-[var(--noto-radius-sm)] text-sm font-medium transition-all duration-150 group ${
+              `flex items-center gap-3 px-3 py-2.5 rounded-[var(--notoo-radius-sm)] text-sm font-medium transition-all duration-150 group ${
                 isActive ? 'text-white' : 'text-white/60 hover:text-white/90'
               }`
             }
@@ -104,10 +104,10 @@ export default function InternShell() {
     </div>
   );
 
-  const sidebarBg = 'var(--noto-primary-dark)';
+  const sidebarBg = 'var(--notoo-primary-dark)';
 
   return (
-    <div className="flex h-screen overflow-hidden" style={{ backgroundColor: 'var(--noto-background)' }}>
+    <div className="flex h-screen overflow-hidden" style={{ backgroundColor: 'var(--notoo-background)' }}>
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex flex-col w-56 shrink-0" style={{ backgroundColor: sidebarBg }}>
         <SidebarContent />
@@ -144,22 +144,22 @@ export default function InternShell() {
         <div
           className="flex items-center justify-between gap-3 px-6 py-3 border-b shrink-0"
           style={{
-            backgroundColor: 'var(--noto-surface)',
-            borderColor: 'var(--noto-border)',
+            backgroundColor: 'var(--notoo-surface)',
+            borderColor: 'var(--notoo-border)',
           }}
         >
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileSidebarOpen(true)}
-              className="lg:hidden p-1.5 rounded-[var(--noto-radius-sm)]"
-              style={{ color: 'var(--noto-text-secondary)' }}
+              className="lg:hidden p-1.5 rounded-[var(--notoo-radius-sm)]"
+              style={{ color: 'var(--notoo-text-secondary)' }}
               aria-label="Open menu"
             >
               <Menu size={20} />
             </button>
             <span
               className="text-sm font-semibold"
-              style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+              style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
             >
               Intern Portal
             </span>

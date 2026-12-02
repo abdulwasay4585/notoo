@@ -19,13 +19,13 @@ export default function About() {
       {/* Label */}
       <h1
         className="text-4xl md:text-6xl font-bold tracking-tight leading-tight mb-10"
-        style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+        style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
       >
         About{' '}
-        <span style={{ color: 'var(--noto-primary)' }}>NOTOO</span>
+        <span style={{ color: 'var(--notoo-primary)' }}>NOTOO</span>
       </h1>
 
-      <div className="space-y-6 text-base leading-relaxed" style={{ color: 'var(--noto-text-secondary)' }}>
+      <div className="space-y-6 text-base leading-relaxed" style={{ color: 'var(--notoo-text-secondary)' }}>
         <p>
           NOTOO (Notes Organized Through Open Opportunities) is an elite educational archive, built to empower ambitious students preparing for the most rigorous academic examinations globally.
         </p>
@@ -35,14 +35,14 @@ export default function About() {
 
         {/* Mission box */}
         <div
-          className="p-8 rounded-[var(--noto-radius-xl)] border relative overflow-hidden my-10"
-          style={{ backgroundColor: 'var(--noto-primary)', borderColor: 'transparent' }}
+          className="p-8 rounded-[var(--notoo-radius-xl)] border relative overflow-hidden my-10"
+          style={{ backgroundColor: 'var(--notoo-primary)', borderColor: 'transparent' }}
         >
           {/* Bar motif */}
           <div className="absolute bottom-0 right-0 flex items-end gap-2 h-full pb-0 pointer-events-none opacity-10">
             {[60, 80, 100, 75, 55, 90].map((h, i) => (
               <div key={i} className="w-4 rounded-t-full"
-                style={{ height: `${h}%`, backgroundColor: 'var(--noto-accent)' }} />
+                style={{ height: `${h}%`, backgroundColor: 'var(--notoo-accent)' }} />
             ))}
           </div>
           <h3

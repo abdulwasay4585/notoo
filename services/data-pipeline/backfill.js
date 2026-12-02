@@ -17,7 +17,7 @@ async function backfillAll() {
         user: process.env.POSTGRES_USER || 'postgres',
         password: process.env.POSTGRES_PASSWORD || 'password',
         host: process.env.POSTGRES_HOST || 'db',
-        database: process.env.POSTGRES_DB || 'noto_db',
+        database: process.env.POSTGRES_DB || 'notoo_db',
         port: process.env.POSTGRES_PORT || 5432,
     });
 

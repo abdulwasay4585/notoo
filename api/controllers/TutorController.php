@@ -16,6 +16,7 @@ class TutorController {
         $bio = trim($body['bio'] ?? '');
         $subjects = trim($body['subjects'] ?? '');
         if (!$email || !$password || !$username) sendError('email, password, and username are required');
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8) sendError('Enter a valid email and a password of at least 8 characters');
         $check = $this->pdo->prepare('SELECT id FROM users WHERE email=?');
         $check->execute([$email]);
         if ($check->fetch()) sendError('Email already registered', 409);

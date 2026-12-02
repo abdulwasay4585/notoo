@@ -11,7 +11,8 @@ export async function runEmbeddings(db, resourceId, chunks) {
     
     try {
         const response = await ai.models.embedContent({
-            model: 'text-embedding-004',
+            model: 'gemini-embedding-001',
+            config: { outputDimensionality: 768 },
             contents: combinedText
         });
         

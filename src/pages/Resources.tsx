@@ -62,10 +62,10 @@ export default function Resources() {
   };
 
   const filterBtnStyle = (active: boolean) => ({
-    backgroundColor: active ? 'var(--noto-primary)' : 'var(--noto-surface-alt)',
-    color:           active ? '#ffffff' : 'var(--noto-text-secondary)',
-    border:          `1px solid ${active ? 'var(--noto-primary)' : 'var(--noto-border)'}`,
-    borderRadius:    'var(--noto-radius-sm)',
+    backgroundColor: active ? 'var(--notoo-primary)' : 'var(--notoo-surface-alt)',
+    color:           active ? '#ffffff' : 'var(--notoo-text-secondary)',
+    border:          `1px solid ${active ? 'var(--notoo-primary)' : 'var(--notoo-border)'}`,
+    borderRadius:    'var(--notoo-radius-sm)',
     padding:         '0.35rem 0.875rem',
     fontSize:        '0.75rem',
     fontWeight:      500,
@@ -87,45 +87,46 @@ export default function Resources() {
 
           <h1
             className="text-4xl md:text-5xl font-bold tracking-tight"
-            style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+            style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
           >
             Library
           </h1>
-          <p className="mt-2 text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+          <p className="mt-2 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
             Browse our curated collection of study materials.
           </p>
         </div>
 
         {/* Search + Filter toggle */}
-        <div className="flex items-center gap-3">
-          <div className="relative">
+        <div className="flex items-center gap-3 w-full md:w-auto">
+          <div className="relative flex-1 min-w-0">
             <Search
               size={15}
               className="absolute left-3 top-1/2 -translate-y-1/2"
-              style={{ color: 'var(--noto-text-secondary)' }}
+              style={{ color: 'var(--notoo-text-secondary)' }}
             />
             <input
               type="text"
               placeholder="Search resources…"
-              className="pl-9 pr-4 py-2.5 rounded-[var(--noto-radius-md)] text-sm outline-none w-64 border"
+              aria-label="Search resources"
+              className="pl-9 pr-4 py-2.5 rounded-[var(--notoo-radius-md)] text-sm outline-none w-full md:w-64 border"
               style={{
-                backgroundColor: 'var(--noto-surface)',
-                borderColor: 'var(--noto-border)',
-                color: 'var(--noto-text-primary)',
+                backgroundColor: 'var(--notoo-surface)',
+                borderColor: 'var(--notoo-border)',
+                color: 'var(--notoo-text-primary)',
               }}
               value={search}
               onChange={e => updateFilter('search', e.target.value || null)}
-              onFocus={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-primary)'}
-              onBlur={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-border)'}
+              onFocus={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-primary)'}
+              onBlur={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-border)'}
             />
           </div>
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-[var(--noto-radius-md)] text-sm font-medium border transition-colors duration-150"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-[var(--notoo-radius-md)] text-sm font-medium border transition-colors duration-150"
             style={{
-              backgroundColor: showFilters ? 'var(--noto-primary)' : 'var(--noto-surface)',
-              color:           showFilters ? '#ffffff' : 'var(--noto-text-secondary)',
-              borderColor:     showFilters ? 'var(--noto-primary)' : 'var(--noto-border)',
+              backgroundColor: showFilters ? 'var(--notoo-primary)' : 'var(--notoo-surface)',
+              color:           showFilters ? '#ffffff' : 'var(--notoo-text-secondary)',
+              borderColor:     showFilters ? 'var(--notoo-primary)' : 'var(--notoo-border)',
             }}
           >
             <Filter size={14} />
@@ -145,13 +146,13 @@ export default function Resources() {
             className="overflow-hidden mb-8"
           >
             <div
-              className="p-6 rounded-[var(--noto-radius-lg)] border grid grid-cols-1 md:grid-cols-3 gap-8"
-              style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}
+              className="p-6 rounded-[var(--notoo-radius-lg)] border grid grid-cols-1 md:grid-cols-3 gap-8"
+              style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
             >
               {/* Category */}
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-widest mb-3"
-                  style={{ color: 'var(--noto-text-secondary)' }}>
+                  style={{ color: 'var(--notoo-text-secondary)' }}>
                   Category
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -171,7 +172,7 @@ export default function Resources() {
               {/* Subject */}
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-widest mb-3"
-                  style={{ color: 'var(--noto-text-secondary)' }}>
+                  style={{ color: 'var(--notoo-text-secondary)' }}>
                   Subject
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -191,7 +192,7 @@ export default function Resources() {
               {/* Type */}
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-widest mb-3"
-                  style={{ color: 'var(--noto-text-secondary)' }}>
+                  style={{ color: 'var(--notoo-text-secondary)' }}>
                   Type
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -218,8 +219,8 @@ export default function Resources() {
           {[...Array(8)].map((_, i) => (
             <div
               key={i}
-              className="animate-pulse rounded-[var(--noto-radius-lg)] h-80 border"
-              style={{ backgroundColor: 'var(--noto-surface-alt)', borderColor: 'var(--noto-border)' }}
+              className="animate-pulse rounded-[var(--notoo-radius-lg)] h-80 border"
+              style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)' }}
             />
           ))}
         </div>
@@ -235,19 +236,19 @@ export default function Resources() {
               <button
                 disabled={pagination.page === 1}
                 onClick={() => updateFilter('page', (pagination.page - 1).toString())}
-                className="p-2.5 rounded-[var(--noto-radius-md)] border disabled:opacity-30 transition-colors duration-150"
-                style={{ borderColor: 'var(--noto-border)', backgroundColor: 'var(--noto-surface)', color: 'var(--noto-text-primary)' }}
+                className="p-2.5 rounded-[var(--notoo-radius-md)] border disabled:opacity-30 transition-colors duration-150"
+                style={{ borderColor: 'var(--notoo-border)', backgroundColor: 'var(--notoo-surface)', color: 'var(--notoo-text-primary)' }}
               >
                 <ChevronLeft size={18} />
               </button>
-              <span className="text-sm font-medium" style={{ color: 'var(--noto-text-secondary)' }}>
-                Page <span style={{ color: 'var(--noto-primary)', fontWeight: 600 }}>{pagination.page}</span> of {pagination.totalPages}
+              <span className="text-sm font-medium" style={{ color: 'var(--notoo-text-secondary)' }}>
+                Page <span style={{ color: 'var(--notoo-primary)', fontWeight: 600 }}>{pagination.page}</span> of {pagination.totalPages}
               </span>
               <button
                 disabled={pagination.page === pagination.totalPages}
                 onClick={() => updateFilter('page', (pagination.page + 1).toString())}
-                className="p-2.5 rounded-[var(--noto-radius-md)] border disabled:opacity-30 transition-colors duration-150"
-                style={{ borderColor: 'var(--noto-border)', backgroundColor: 'var(--noto-surface)', color: 'var(--noto-text-primary)' }}
+                className="p-2.5 rounded-[var(--notoo-radius-md)] border disabled:opacity-30 transition-colors duration-150"
+                style={{ borderColor: 'var(--notoo-border)', backgroundColor: 'var(--notoo-surface)', color: 'var(--notoo-text-primary)' }}
               >
                 <ChevronRight size={18} />
               </button>
@@ -258,19 +259,19 @@ export default function Resources() {
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="text-center py-24 rounded-[var(--noto-radius-xl)] border"
-          style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}
+          className="text-center py-24 rounded-[var(--notoo-radius-xl)] border"
+          style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
         >
           <div
             className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5"
-            style={{ backgroundColor: 'var(--noto-surface-alt)', color: 'var(--noto-text-secondary)' }}
+            style={{ backgroundColor: 'var(--notoo-surface-alt)', color: 'var(--notoo-text-secondary)' }}
           >
             <X size={28} />
           </div>
-          <h3 className="text-xl font-semibold mb-2" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+          <h3 className="text-xl font-semibold mb-2" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
             No Resources Found
           </h3>
-          <p className="text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+          <p className="text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
             Try adjusting your filters or search query.
           </p>
         </motion.div>

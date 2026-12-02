@@ -47,31 +47,31 @@ export default function HeaderAvatar() {
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15 }}
             className="absolute right-0 mt-2 w-56 rounded-xl border shadow-xl overflow-hidden z-50"
-            style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}
+            style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
           >
-            <div className="px-4 py-3 border-b" style={{ borderColor: 'var(--noto-border)', backgroundColor: 'var(--noto-surface-alt)' }}>
-              <p className="text-sm font-semibold truncate" style={{ color: 'var(--noto-text-primary)' }}>
+            <div className="px-4 py-3 border-b" style={{ borderColor: 'var(--notoo-border)', backgroundColor: 'var(--notoo-surface-alt)' }}>
+              <p className="text-sm font-semibold truncate" style={{ color: 'var(--notoo-text-primary)' }}>
                 {user.first_name && user.last_name ? `${user.first_name} ${user.last_name}` : (user.username || user.email.split('@')[0])}
               </p>
-              <p className="text-xs truncate mt-0.5" style={{ color: 'var(--noto-text-secondary)' }}>{user.email}</p>
+              <p className="text-xs truncate mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>{user.email}</p>
             </div>
             
             <div className="py-1">
               <Link
                 to="/profile"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-[var(--noto-surface-alt)]"
-                style={{ color: 'var(--noto-text-primary)' }}
+                className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-[var(--notoo-surface-alt)]"
+                style={{ color: 'var(--notoo-text-primary)' }}
               >
-                <User size={16} style={{ color: 'var(--noto-text-secondary)' }} />
+                <User size={16} style={{ color: 'var(--notoo-text-secondary)' }} />
                 My Profile
               </Link>
               <button
                 onClick={handleLogout}
                 className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-[#ef444415] hover:text-[#ef4444]"
-                style={{ color: 'var(--noto-text-primary)' }}
+                style={{ color: 'var(--notoo-text-primary)' }}
               >
-                <LogOut size={16} style={{ color: 'var(--noto-text-secondary)' }} />
+                <LogOut size={16} style={{ color: 'var(--notoo-text-secondary)' }} />
                 Sign Out
               </button>
             </div>

@@ -29,6 +29,11 @@ class AuthController {
             exit(json_encode(['error' => 'Email and password are required']));
         }
 
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8) {
+            http_response_code(400);
+            exit(json_encode(['error' => 'Enter a valid email and a password of at least 8 characters']));
+        }
+
         // Check if email exists
         $stmt = $this->pdo->prepare("SELECT id FROM users WHERE email = ?");
         $stmt->execute([$email]);
@@ -45,7 +50,7 @@ class AuthController {
 
         // Generate JWT
         $payload = [
-            'iss' => 'noto_api',
+            'iss' => 'notoo_api',
             'iat' => time(),
             'exp' => time() + (8 * 3600), // 8 hours
             'user_id' => $user_id,
@@ -84,12 +89,22 @@ class AuthController {
             exit(json_encode(['error' => 'Email and password are required']));
         }
 
-        // Login by email only (no username or is_active column in schema)
-        $stmt = $this->pdo->prepare(
-            "SELECT id, email, password_hash, role, first_name, last_name, phone_number FROM users WHERE email = ?"
-        );
+        // Look up by email first. If that misses and the identifier is not an
+        // email address, fall back to username (tutors register with one).
+        // username is not UNIQUE in the schema, so only accept an unambiguous match.
+        $columns = "id, email, password_hash, role, first_name, last_name, phone_number";
+        $stmt = $this->pdo->prepare("SELECT $columns FROM users WHERE email = ?");
         $stmt->execute([$identifier]);
         $user = $stmt->fetch();
+
+        if (!$user && strpos($identifier, '@') === false) {
+            $stmt = $this->pdo->prepare("SELECT $columns FROM users WHERE username = ? LIMIT 2");
+            $stmt->execute([$identifier]);
+            $matches = $stmt->fetchAll();
+            if (count($matches) === 1) {
+                $user = $matches[0];
+            }
+        }
 
         if (!$user) {
             http_response_code(401);
@@ -103,7 +118,7 @@ class AuthController {
 
         // Generate JWT
         $payload = [
-            'iss' => 'noto_api',
+            'iss' => 'notoo_api',
             'iat' => time(),
             'exp' => time() + (8 * 3600), // 8 hours
             'user_id' => $user['id'],

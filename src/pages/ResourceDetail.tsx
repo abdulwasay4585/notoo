@@ -70,7 +70,7 @@ export default function ResourceDetail() {
   if (loading) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center">
-        <Loader2 size={36} className="animate-spin" style={{ color: 'var(--noto-primary)', opacity: 0.5 }} />
+        <Loader2 size={36} className="animate-spin" style={{ color: 'var(--notoo-primary)', opacity: 0.5 }} />
       </div>
     );
   }
@@ -79,10 +79,10 @@ export default function ResourceDetail() {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6">
         <h2 className="text-3xl font-bold mb-4"
-          style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+          style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
           {error || 'Resource not found'}
         </h2>
-        <Link to="/resources" style={{ color: 'var(--noto-primary)' }} className="text-sm font-semibold hover:underline">
+        <Link to="/resources" style={{ color: 'var(--notoo-primary)' }} className="text-sm font-semibold hover:underline">
           ← Return to Library
         </Link>
       </div>
@@ -101,9 +101,9 @@ export default function ResourceDetail() {
       <Link
         to="/resources"
         className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider mb-8 transition-colors duration-150"
-        style={{ color: 'var(--noto-text-secondary)' }}
-        onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-primary)'}
-        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)'}
+        style={{ color: 'var(--notoo-text-secondary)' }}
+        onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary)'}
+        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)'}
       >
         <ChevronLeft size={14} /> Back to Library
       </Link>
@@ -115,8 +115,8 @@ export default function ResourceDetail() {
 
           {/* Thumbnail */}
           <div
-            className="relative aspect-video rounded-[var(--noto-radius-xl)] overflow-hidden border"
-            style={{ borderColor: 'var(--noto-border)' }}
+            className="relative aspect-video rounded-[var(--notoo-radius-xl)] overflow-hidden border"
+            style={{ borderColor: 'var(--notoo-border)' }}
           >
             <img
               src={resource.thumbnail || `https://picsum.photos/seed/${resource.id}/1200/800`}
@@ -128,15 +128,15 @@ export default function ResourceDetail() {
             <div className="absolute bottom-4 left-4 flex gap-2">
               <span
                 className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full"
-                style={{ backgroundColor: 'var(--noto-primary)', color: '#ffffff' }}
+                style={{ backgroundColor: 'var(--notoo-primary)', color: '#ffffff' }}
               >
                 {resource.category_name}
               </span>
               <span
                 className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full"
                 style={{
-                  backgroundColor: 'var(--noto-accent)',
-                  color: 'var(--noto-text-primary)',
+                  backgroundColor: 'var(--notoo-accent)',
+                  color: 'var(--notoo-text-primary)',
                 }}
               >
                 {resource.subject_name}
@@ -148,16 +148,16 @@ export default function ResourceDetail() {
           <div>
             <h1
               className="text-3xl md:text-5xl font-bold tracking-tight leading-tight mb-5"
-              style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+              style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
             >
               {resource.title}
             </h1>
 
             <div
               className="flex flex-wrap items-center gap-5 text-xs font-semibold uppercase tracking-wider pb-6 mb-6 border-b"
-              style={{ color: 'var(--noto-text-secondary)', borderColor: 'var(--noto-border)' }}
+              style={{ color: 'var(--notoo-text-secondary)', borderColor: 'var(--notoo-border)' }}
             >
-              <div className="flex items-center gap-1.5" style={{ color: 'var(--noto-primary)' }}>
+              <div className="flex items-center gap-1.5" style={{ color: 'var(--notoo-primary)' }}>
                 <TypeIcon size={15} />
                 {resource.type}
               </div>
@@ -175,7 +175,7 @@ export default function ResourceDetail() {
               )}
             </div>
 
-            <p className="text-base leading-relaxed" style={{ color: 'var(--noto-text-secondary)' }}>
+            <p className="text-base leading-relaxed" style={{ color: 'var(--notoo-text-secondary)' }}>
               {resource.description}
             </p>
           </div>
@@ -184,12 +184,12 @@ export default function ResourceDetail() {
         {/* Sidebar */}
         <div className="lg:col-span-4">
           <div
-            className="sticky top-24 p-7 rounded-[var(--noto-radius-xl)] border shadow-sm"
-            style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}
+            className="sticky top-24 p-7 rounded-[var(--notoo-radius-xl)] border shadow-sm"
+            style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
           >
             <h3
               className="text-xs font-semibold uppercase tracking-widest mb-6 pb-4 border-b"
-              style={{ color: 'var(--noto-text-secondary)', borderColor: 'var(--noto-border)' }}
+              style={{ color: 'var(--notoo-text-secondary)', borderColor: 'var(--notoo-border)' }}
             >
               Actions
             </h3>
@@ -200,13 +200,13 @@ export default function ResourceDetail() {
                 href={resource.google_drive_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-[var(--noto-radius-md)] font-semibold text-sm transition-all duration-150 hover:scale-[1.01] active:scale-[0.99]"
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-[var(--notoo-radius-md)] font-semibold text-sm transition-all duration-150 hover:scale-[1.01] active:scale-[0.99]"
                 style={{
-                  backgroundColor: 'var(--noto-primary)',
+                  backgroundColor: 'var(--notoo-primary)',
                   color: '#ffffff',
                 }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--noto-primary-dark)'}
-                onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--noto-primary)'}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--notoo-primary-dark)'}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--notoo-primary)'}
               >
                 Access Document <ExternalLink size={14} />
               </a>
@@ -216,19 +216,19 @@ export default function ResourceDetail() {
                 <button
                   onClick={handleGenerateSummary}
                   disabled={summarizing || showSummary}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-[var(--noto-radius-md)] font-medium text-sm border transition-all duration-150 disabled:opacity-50"
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-[var(--notoo-radius-md)] font-medium text-sm border transition-all duration-150 disabled:opacity-50"
                   style={{
-                    backgroundColor: 'var(--noto-surface-alt)',
-                    borderColor: 'var(--noto-border)',
-                    color: 'var(--noto-text-primary)',
+                    backgroundColor: 'var(--notoo-surface-alt)',
+                    borderColor: 'var(--notoo-border)',
+                    color: 'var(--notoo-text-primary)',
                   }}
                   onMouseEnter={e => {
-                    if (!summarizing && !showSummary) (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-primary)';
+                    if (!summarizing && !showSummary) (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-primary)';
                   }}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-border)'}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-border)'}
                 >
                   {summarizing ? (
-                    <><Loader2 size={15} className="animate-spin" style={{ color: 'var(--noto-primary)' }} /> Generating…</>
+                    <><Loader2 size={15} className="animate-spin" style={{ color: 'var(--notoo-primary)' }} /> Generating…</>
                   ) : (
                     <>Generate Summary</>
                   )}
@@ -243,16 +243,16 @@ export default function ResourceDetail() {
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   className="overflow-hidden mt-6 pt-6 border-t"
-                  style={{ borderColor: 'var(--noto-border)' }}
+                  style={{ borderColor: 'var(--notoo-border)' }}
                 >
-                  <div className="flex items-center gap-2 mb-4" style={{ color: 'var(--noto-primary)' }}>
+                  <div className="flex items-center gap-2 mb-4" style={{ color: 'var(--notoo-primary)' }}>
                     <span className="text-xs font-semibold uppercase tracking-widest">Summary</span>
                   </div>
                   <div
-                    className="p-4 rounded-[var(--noto-radius-md)] max-h-[60vh] overflow-y-auto"
-                    style={{ backgroundColor: 'var(--noto-surface-alt)', border: '1px solid var(--noto-border)' }}
+                    className="p-4 rounded-[var(--notoo-radius-md)] max-h-[60vh] overflow-y-auto"
+                    style={{ backgroundColor: 'var(--notoo-surface-alt)', border: '1px solid var(--notoo-border)' }}
                   >
-                    <div className="text-sm leading-relaxed prose prose-sm prose-p:my-2 prose-headings:my-3 prose-ul:my-2 prose-li:my-0.5" style={{ color: 'var(--noto-text-primary)', maxWidth: 'none' }}>
+                    <div className="text-sm leading-relaxed prose prose-sm prose-p:my-2 prose-headings:my-3 prose-ul:my-2 prose-li:my-0.5" style={{ color: 'var(--notoo-text-primary)', maxWidth: 'none' }}>
                       <MarkdownRenderer content={resource.ai_summary} />
                     </div>
                   </div>

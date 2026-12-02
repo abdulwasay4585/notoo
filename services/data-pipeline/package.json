@@ -1,7 +1,7 @@
 {
   "name": "data-pipeline",
   "version": "1.0.0",
-  "description": "NOTO PDF Synthesis Pipeline",
+  "description": "NOTOO PDF Synthesis Pipeline",
   "main": "backfill.js",
   "type": "module",
   "scripts": {

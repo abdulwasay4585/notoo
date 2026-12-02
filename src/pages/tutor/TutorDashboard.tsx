@@ -31,16 +31,16 @@ export default function TutorDashboard() {
           <GraduationCap size={18} style={{ color: '#6366f1' }} />
           <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#6366f1' }}>Tutor Panel</span>
         </div>
-        <h1 className="text-3xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+        <h1 className="text-3xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
           Welcome back, {user?.username} 👋
         </h1>
-        <p className="mt-1 text-sm" style={{ color: 'var(--noto-text-secondary)' }}>Here's what's happening with your students today.</p>
+        <p className="mt-1 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>Here's what's happening with your students today.</p>
       </div>
 
       {loading ? (
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-28 rounded-2xl animate-pulse" style={{ backgroundColor: 'var(--noto-surface)' }} />
+            <div key={i} className="h-28 rounded-2xl animate-pulse" style={{ backgroundColor: 'var(--notoo-surface)' }} />
           ))}
         </div>
       ) : (
@@ -52,7 +52,7 @@ export default function TutorDashboard() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.06 }}
               className="p-5 rounded-2xl border"
-              style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}
+              style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
             >
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: card.bg }}>
@@ -62,17 +62,17 @@ export default function TutorDashboard() {
               <div className="text-3xl font-bold mb-0.5" style={{ fontFamily: 'JetBrains Mono, monospace', color: card.color }}>
                 {card.value}
               </div>
-              <div className="text-xs font-medium" style={{ color: 'var(--noto-text-secondary)' }}>{card.label}</div>
+              <div className="text-xs font-medium" style={{ color: 'var(--notoo-text-secondary)' }}>{card.label}</div>
             </motion.div>
           ))}
         </div>
       )}
 
       {/* Quick Actions */}
-      <div className="mt-8 p-6 rounded-2xl border" style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}>
+      <div className="mt-8 p-6 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
         <div className="flex items-center gap-2 mb-4">
           <TrendingUp size={16} style={{ color: '#6366f1' }} />
-          <h2 className="font-semibold text-sm" style={{ color: 'var(--noto-text-primary)' }}>Quick Links</h2>
+          <h2 className="font-semibold text-sm" style={{ color: 'var(--notoo-text-primary)' }}>Quick Links</h2>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
@@ -83,12 +83,12 @@ export default function TutorDashboard() {
           ].map(link => (
             <a key={link.path} href={link.path}
               className="flex flex-col items-center gap-2 p-4 rounded-xl border text-center transition-all duration-150 hover:scale-105"
-              style={{ borderColor: 'var(--noto-border)', backgroundColor: 'var(--noto-surface-alt)' }}
+              style={{ borderColor: 'var(--notoo-border)', backgroundColor: 'var(--notoo-surface-alt)' }}
             >
               <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: link.color + '15' }}>
                 <link.icon size={18} style={{ color: link.color }} />
               </div>
-              <span className="text-xs font-medium" style={{ color: 'var(--noto-text-primary)' }}>{link.label}</span>
+              <span className="text-xs font-medium" style={{ color: 'var(--notoo-text-primary)' }}>{link.label}</span>
             </a>
           ))}
         </div>

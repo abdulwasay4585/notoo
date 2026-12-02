@@ -5,6 +5,7 @@ import {
   ChevronDown, ChevronUp, Plus, Edit2, AlertTriangle, CheckCircle,
   Clock, Search,
 } from 'lucide-react';
+import { timeAgo as sharedTimeAgo } from '../../lib/time';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -29,26 +30,18 @@ interface InternOption {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function timeAgo(ts: string): string {
-  const diff = Date.now() - new Date(ts).getTime();
-  const m = Math.floor(diff / 60000);
-  if (m < 1) return 'just now';
-  if (m < 60) return `${m}m ago`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
-  return `${Math.floor(h / 24)}d ago`;
-}
+const timeAgo = (ts: string | null | undefined) => sharedTimeAgo(ts, { justNow: 'just now' });
 
 const actionConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
-  created:          { label: 'Created',          icon: Plus,          color: 'var(--noto-success)' },
-  updated:          { label: 'Updated',          icon: Edit2,         color: 'var(--noto-primary)' },
-  attempted_delete: { label: 'Attempted Delete', icon: AlertTriangle, color: 'var(--noto-danger)' },
-  deleted:          { label: 'Deleted',          icon: AlertTriangle, color: 'var(--noto-danger)' },
-  uploaded:         { label: 'Uploaded',         icon: CheckCircle,   color: 'var(--noto-success)' },
+  created:          { label: 'Created',          icon: Plus,          color: 'var(--notoo-success)' },
+  updated:          { label: 'Updated',          icon: Edit2,         color: 'var(--notoo-primary)' },
+  attempted_delete: { label: 'Attempted Delete', icon: AlertTriangle, color: 'var(--notoo-danger)' },
+  deleted:          { label: 'Deleted',          icon: AlertTriangle, color: 'var(--notoo-danger)' },
+  uploaded:         { label: 'Uploaded',         icon: CheckCircle,   color: 'var(--notoo-success)' },
 };
 
 function apiHeaders() {
-  const token = localStorage.getItem('noto_token');
+  const token = localStorage.getItem('notoo_token');
   return { Authorization: `Bearer ${token ?? ''}` };
 }
 
@@ -56,11 +49,11 @@ function apiHeaders() {
 
 function MetadataPanel({ entry }: { entry: ActivityEntry }) {
   const { metadata, action } = entry;
-  if (!metadata) return <p className="text-xs py-1" style={{ color: 'var(--noto-text-secondary)' }}>No additional details.</p>;
+  if (!metadata) return <p className="text-xs py-1" style={{ color: 'var(--notoo-text-secondary)' }}>No additional details.</p>;
 
   if (action === 'attempted_delete') {
     return (
-      <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--noto-danger)' }}>
+      <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--notoo-danger)' }}>
         <AlertTriangle size={13} />
         Intern attempted to delete this {entry.entity_type} - blocked by server policy.
       </div>
@@ -73,14 +66,14 @@ function MetadataPanel({ entry }: { entry: ActivityEntry }) {
         {(metadata.changed_fields ?? []).map((field: string) => (
           <div key={field} className="text-xs flex flex-wrap items-center gap-1.5">
             <code className="font-mono px-1 rounded text-[10px]"
-              style={{ backgroundColor: 'var(--noto-surface-alt)', color: 'var(--noto-text-secondary)' }}>
+              style={{ backgroundColor: 'var(--notoo-surface-alt)', color: 'var(--notoo-text-secondary)' }}>
               {field}
             </code>
-            <span style={{ color: 'var(--noto-danger)', textDecoration: 'line-through' }}>
+            <span style={{ color: 'var(--notoo-danger)', textDecoration: 'line-through' }}>
               {String(metadata.before[field] ?? '').slice(0, 80)}
             </span>
-            <span style={{ color: 'var(--noto-text-secondary)' }}>→</span>
-            <span style={{ color: 'var(--noto-success)' }}>
+            <span style={{ color: 'var(--notoo-text-secondary)' }}>→</span>
+            <span style={{ color: 'var(--notoo-success)' }}>
               {String(metadata.after[field] ?? '').slice(0, 80)}
             </span>
           </div>
@@ -91,13 +84,13 @@ function MetadataPanel({ entry }: { entry: ActivityEntry }) {
 
   if (metadata.type || metadata.google_drive_url) {
     return (
-      <div className="text-xs space-y-1" style={{ color: 'var(--noto-text-secondary)' }}>
+      <div className="text-xs space-y-1" style={{ color: 'var(--notoo-text-secondary)' }}>
         {metadata.type && <div><strong>Type:</strong> {metadata.type}</div>}
         {metadata.google_drive_url && (
           <div>
             <strong>Drive URL: </strong>
             <a href={metadata.google_drive_url} target="_blank" rel="noopener noreferrer"
-              style={{ color: 'var(--noto-primary)' }} className="underline">
+              style={{ color: 'var(--notoo-primary)' }} className="underline">
               {String(metadata.google_drive_url).slice(0, 80)}…
             </a>
           </div>
@@ -108,7 +101,7 @@ function MetadataPanel({ entry }: { entry: ActivityEntry }) {
 
   return (
     <pre className="text-xs overflow-x-auto rounded p-2"
-      style={{ backgroundColor: 'var(--noto-surface-alt)', color: 'var(--noto-text-secondary)', maxHeight: '120px' }}>
+      style={{ backgroundColor: 'var(--notoo-surface-alt)', color: 'var(--notoo-text-secondary)', maxHeight: '120px' }}>
       {JSON.stringify(metadata, null, 2)}
     </pre>
   );
@@ -166,19 +159,19 @@ export default function ActivityFeed() {
   };
 
   const selectStyle = {
-    backgroundColor: 'var(--noto-surface)',
-    borderColor: 'var(--noto-border)',
-    color: 'var(--noto-text-primary)',
+    backgroundColor: 'var(--notoo-surface)',
+    borderColor: 'var(--notoo-border)',
+    color: 'var(--notoo-text-primary)',
   };
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+        <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
           Activity Feed
         </h1>
-        <p className="text-sm mt-0.5" style={{ color: 'var(--noto-text-secondary)' }}>
+        <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>
           All intern actions across the platform
         </p>
       </div>
@@ -188,7 +181,7 @@ export default function ActivityFeed() {
         <select
           value={filterUser}
           onChange={e => { setFilterUser(e.target.value); setPage(1); }}
-          className="px-3 py-2 rounded-[var(--noto-radius-md)] border text-sm outline-none"
+          className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
           style={selectStyle}
         >
           <option value="">All interns</option>
@@ -198,7 +191,7 @@ export default function ActivityFeed() {
         <select
           value={filterAction}
           onChange={e => { setFilterAction(e.target.value); setPage(1); }}
-          className="px-3 py-2 rounded-[var(--noto-radius-md)] border text-sm outline-none"
+          className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
           style={selectStyle}
         >
           <option value="">All actions</option>
@@ -210,7 +203,7 @@ export default function ActivityFeed() {
         <select
           value={filterEntity}
           onChange={e => { setFilterEntity(e.target.value); setPage(1); }}
-          className="px-3 py-2 rounded-[var(--noto-radius-md)] border text-sm outline-none"
+          className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
           style={selectStyle}
         >
           <option value="">All types</option>
@@ -224,14 +217,14 @@ export default function ActivityFeed() {
           <input
             type="date" value={filterDateFrom}
             onChange={e => { setFilterDateFrom(e.target.value); setPage(1); }}
-            className="px-3 py-2 rounded-[var(--noto-radius-md)] border text-sm outline-none"
+            className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
             style={selectStyle}
           />
-          <span className="text-xs" style={{ color: 'var(--noto-text-secondary)' }}>–</span>
+          <span className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>–</span>
           <input
             type="date" value={filterDateTo}
             onChange={e => { setFilterDateTo(e.target.value); setPage(1); }}
-            className="px-3 py-2 rounded-[var(--noto-radius-md)] border text-sm outline-none"
+            className="px-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
             style={selectStyle}
           />
         </div>
@@ -239,8 +232,8 @@ export default function ActivityFeed() {
         {(filterUser || filterAction || filterEntity || filterDateFrom || filterDateTo) && (
           <button
             onClick={resetFilters}
-            className="text-xs font-medium px-3 py-2 rounded-[var(--noto-radius-md)] transition-colors"
-            style={{ color: 'var(--noto-danger)', backgroundColor: 'color-mix(in srgb, var(--noto-danger) 10%, transparent)' }}
+            className="text-xs font-medium px-3 py-2 rounded-[var(--notoo-radius-md)] transition-colors"
+            style={{ color: 'var(--notoo-danger)', backgroundColor: 'color-mix(in srgb, var(--notoo-danger) 10%, transparent)' }}
           >
             Clear filters
           </button>
@@ -257,7 +250,7 @@ export default function ActivityFeed() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr style={{ backgroundColor: 'var(--noto-primary-dark)' }}>
+                <tr style={{ backgroundColor: 'var(--notoo-primary-dark)' }}>
                   {['Timestamp', 'User', 'Action', 'Entity Type', 'Entity Title', ''].map(h => (
                     <th key={h} className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-widest text-white">
                       {h}
@@ -267,29 +260,29 @@ export default function ActivityFeed() {
               </thead>
               <tbody>
                 {logs.map((entry, i) => {
-                  const cfg = actionConfig[entry.action] ?? { label: entry.action, icon: Clock, color: 'var(--noto-text-secondary)' };
+                  const cfg = actionConfig[entry.action] ?? { label: entry.action, icon: Clock, color: 'var(--notoo-text-secondary)' };
                   const Icon = cfg.icon;
                   const isExpanded = expanded === entry.id;
 
                   return (
                     <React.Fragment key={entry.id}>
                       <tr
-                        style={{ backgroundColor: i % 2 === 0 ? 'var(--noto-surface)' : 'var(--noto-surface-alt)' }}
+                        style={{ backgroundColor: i % 2 === 0 ? 'var(--notoo-surface)' : 'var(--notoo-surface-alt)' }}
                         className="hover:bg-primary/5 transition-colors"
                       >
                         {/* Timestamp */}
                         <td className="px-4 py-3">
-                          <p className="text-xs font-mono" style={{ color: 'var(--noto-text-primary)' }}>
+                          <p className="text-xs font-mono" style={{ color: 'var(--notoo-text-primary)' }}>
                             {new Date(entry.created_at).toLocaleString()}
                           </p>
-                          <p className="text-[10px] mt-0.5" style={{ color: 'var(--noto-text-secondary)' }}>
+                          <p className="text-[10px] mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>
                             {timeAgo(entry.created_at)}
                           </p>
                         </td>
 
                         {/* User */}
                         <td className="px-4 py-3">
-                          <p className="font-semibold text-xs" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+                          <p className="font-semibold text-xs" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
                             {entry.username || '—'}
                           </p>
                         </td>
@@ -309,12 +302,12 @@ export default function ActivityFeed() {
                         </td>
 
                         {/* Entity type */}
-                        <td className="px-4 py-3 text-xs capitalize" style={{ color: 'var(--noto-text-secondary)' }}>
+                        <td className="px-4 py-3 text-xs capitalize" style={{ color: 'var(--notoo-text-secondary)' }}>
                           {entry.entity_type}
                         </td>
 
                         {/* Entity title */}
-                        <td className="px-4 py-3 text-xs" style={{ color: 'var(--noto-text-primary)', maxWidth: '200px' }}>
+                        <td className="px-4 py-3 text-xs" style={{ color: 'var(--notoo-text-primary)', maxWidth: '200px' }}>
                           <p className="truncate">{entry.entity_title ?? '—'}</p>
                         </td>
 
@@ -323,7 +316,7 @@ export default function ActivityFeed() {
                           <button
                             onClick={() => setExpanded(isExpanded ? null : entry.id)}
                             className="p-1 rounded transition-colors"
-                            style={{ color: 'var(--noto-text-secondary)' }}
+                            style={{ color: 'var(--notoo-text-secondary)' }}
                             title="Show details"
                           >
                             {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
@@ -333,18 +326,18 @@ export default function ActivityFeed() {
 
                       {/* Expanded metadata row */}
                       {isExpanded && (
-                        <tr style={{ backgroundColor: i % 2 === 0 ? 'var(--noto-surface)' : 'var(--noto-surface-alt)' }}>
+                        <tr style={{ backgroundColor: i % 2 === 0 ? 'var(--notoo-surface)' : 'var(--notoo-surface-alt)' }}>
                           <td colSpan={6} className="px-8 pb-4 pt-0">
                             <div
-                              className="p-3 rounded-[var(--noto-radius-md)] border"
-                              style={{ backgroundColor: 'var(--noto-background)', borderColor: 'var(--noto-border)' }}
+                              className="p-3 rounded-[var(--notoo-radius-md)] border"
+                              style={{ backgroundColor: 'var(--notoo-background)', borderColor: 'var(--notoo-border)' }}
                             >
-                              <p className="text-[10px] font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--noto-text-secondary)' }}>
+                              <p className="text-[10px] font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--notoo-text-secondary)' }}>
                                 Details
                               </p>
                               <MetadataPanel entry={entry} />
                               {entry.ip_address && (
-                                <p className="text-[10px] mt-2" style={{ color: 'var(--noto-text-secondary)' }}>
+                                <p className="text-[10px] mt-2" style={{ color: 'var(--notoo-text-secondary)' }}>
                                   IP: {entry.ip_address}
                                 </p>
                               )}
@@ -358,7 +351,7 @@ export default function ActivityFeed() {
 
                 {logs.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="text-center py-12" style={{ color: 'var(--noto-text-secondary)' }}>
+                    <td colSpan={6} className="text-center py-12" style={{ color: 'var(--notoo-text-secondary)' }}>
                       No activity matching your filters
                     </td>
                   </tr>
@@ -369,23 +362,23 @@ export default function ActivityFeed() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-2 px-4 py-3 border-t" style={{ borderColor: 'var(--noto-border)' }}>
+            <div className="flex items-center justify-center gap-2 px-4 py-3 border-t" style={{ borderColor: 'var(--notoo-border)' }}>
               <button
                 onClick={() => setPage(p => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-3 py-1.5 rounded-[var(--noto-radius-sm)] border text-xs transition-colors disabled:opacity-40"
-                style={{ borderColor: 'var(--noto-border)', color: 'var(--noto-text-primary)' }}
+                className="px-3 py-1.5 rounded-[var(--notoo-radius-sm)] border text-xs transition-colors disabled:opacity-40"
+                style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
               >
                 Previous
               </button>
-              <span className="text-xs" style={{ color: 'var(--noto-text-secondary)' }}>
+              <span className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>
                 Page {page} of {totalPages}
               </span>
               <button
                 onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="px-3 py-1.5 rounded-[var(--noto-radius-sm)] border text-xs transition-colors disabled:opacity-40"
-                style={{ borderColor: 'var(--noto-border)', color: 'var(--noto-text-primary)' }}
+                className="px-3 py-1.5 rounded-[var(--notoo-radius-sm)] border text-xs transition-colors disabled:opacity-40"
+                style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
               >
                 Next
               </button>

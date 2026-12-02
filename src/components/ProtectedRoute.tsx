@@ -9,7 +9,7 @@ function FullPageSpinner() {
   return (
     <div
       className="min-h-screen flex items-center justify-center"
-      style={{ backgroundColor: 'var(--noto-background)' }}
+      style={{ backgroundColor: 'var(--notoo-background)' }}
     >
       <div className="flex flex-col items-center gap-4">
         {/* NOTOO logo mark animation */}
@@ -19,7 +19,7 @@ function FullPageSpinner() {
               key={i}
               className="w-2 rounded-sm animate-bounce"
               style={{
-                backgroundColor: 'var(--noto-primary)',
+                backgroundColor: 'var(--notoo-primary)',
                 height: `${14 + i * 6}px`,
                 animationDelay: `${i * 0.15}s`,
               }}
@@ -28,7 +28,7 @@ function FullPageSpinner() {
         </div>
         <p
           className="text-sm font-medium"
-          style={{ color: 'var(--noto-text-secondary)', fontFamily: 'Inter, sans-serif' }}
+          style={{ color: 'var(--notoo-text-secondary)', fontFamily: 'Inter, sans-serif' }}
         >
           Loading…
         </p>

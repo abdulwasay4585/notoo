@@ -53,7 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // Restore session on mount
   useEffect(() => {
-    const token = localStorage.getItem('noto_token');
+    const token = localStorage.getItem('notoo_token');
     if (!token) {
       setLoading(false);
       return;
@@ -69,14 +69,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .then(data => {
         setUser(data.user);
         // Keep localStorage in sync for legacy Admin.tsx compatibility
-        localStorage.setItem('noto_user', JSON.stringify(data.user));
+        localStorage.setItem('notoo_user', JSON.stringify(data.user));
       })
       .catch(() => {
-        localStorage.removeItem('noto_token');
-        localStorage.removeItem('noto_user');
+        localStorage.removeItem('notoo_token');
+        localStorage.removeItem('notoo_user');
         setUser(null);
+        // Tell legacy listeners (Admin.tsx) that the session is gone.
+        window.dispatchEvent(new Event('notoo_auth_change'));
       })
       .finally(() => setLoading(false));
+  }, []);
+
+  // Some screens (AuthModal, TutorRegister, api.ts on a 401) write localStorage
+  // directly and fire 'notoo_auth_change' instead of going through this
+  // context. Re-read storage on that event so every consumer stays in sync.
+  useEffect(() => {
+    const syncFromStorage = () => {
+      const saved = localStorage.getItem('notoo_user');
+      if (!saved || !localStorage.getItem('notoo_token')) {
+        setUser(null);
+        return;
+      }
+      try {
+        setUser(JSON.parse(saved));
+      } catch {
+        setUser(null);
+      }
+    };
+    window.addEventListener('notoo_auth_change', syncFromStorage);
+    return () => window.removeEventListener('notoo_auth_change', syncFromStorage);
   }, []);
 
   const login = useCallback(async (identifier: string, password: string): Promise<AuthUser> => {
@@ -92,10 +114,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     const data = await res.json();
-    localStorage.setItem('noto_token', data.token);
-    localStorage.setItem('noto_user', JSON.stringify(data.user));
+    localStorage.setItem('notoo_token', data.token);
+    localStorage.setItem('notoo_user', JSON.stringify(data.user));
     // Legacy event for old Admin.tsx
-    window.dispatchEvent(new Event('noto_auth_change'));
+    window.dispatchEvent(new Event('notoo_auth_change'));
     setUser(data.user);
     return data.user;
   }, []);
@@ -113,24 +135,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     const respData = await res.json();
-    localStorage.setItem('noto_token', respData.token);
-    localStorage.setItem('noto_user', JSON.stringify(respData.user));
-    window.dispatchEvent(new Event('noto_auth_change'));
+    localStorage.setItem('notoo_token', respData.token);
+    localStorage.setItem('notoo_user', JSON.stringify(respData.user));
+    window.dispatchEvent(new Event('notoo_auth_change'));
     setUser(respData.user);
     return respData.user;
   }, []);
 
   const logout = useCallback(async () => {
-    const token = localStorage.getItem('noto_token');
+    const token = localStorage.getItem('notoo_token');
     if (token) {
       await fetch('/api/auth/logout', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       }).catch(() => {});
     }
-    localStorage.removeItem('noto_token');
-    localStorage.removeItem('noto_user');
-    window.dispatchEvent(new Event('noto_auth_change'));
+    localStorage.removeItem('notoo_token');
+    localStorage.removeItem('notoo_user');
+    window.dispatchEvent(new Event('notoo_auth_change'));
     setUser(null);
   }, []);
 

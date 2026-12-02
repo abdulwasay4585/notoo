@@ -70,7 +70,7 @@ export default function TutorShell() {
   const sidebarBg = 'linear-gradient(180deg, #1e1b4b 0%, #312e81 100%)';
 
   return (
-    <div className="flex h-screen overflow-hidden" style={{ backgroundColor: 'var(--noto-background)' }}>
+    <div className="flex h-screen overflow-hidden" style={{ backgroundColor: 'var(--notoo-background)' }}>
       <aside className="hidden lg:flex flex-col w-60 shrink-0" style={{ background: sidebarBg }}>
         <SidebarContent />
       </aside>
@@ -91,12 +91,12 @@ export default function TutorShell() {
 
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <div className="flex items-center justify-between gap-3 px-6 py-3 border-b shrink-0"
-          style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}>
+          style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
           <div className="flex items-center gap-3">
-            <button onClick={() => setMobileOpen(true)} className="lg:hidden p-1.5 rounded-lg" style={{ color: 'var(--noto-text-secondary)' }}>
+            <button onClick={() => setMobileOpen(true)} className="lg:hidden p-1.5 rounded-lg" style={{ color: 'var(--notoo-text-secondary)' }}>
               <Menu size={20} />
             </button>
-            <span className="text-sm font-semibold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>NOTOO Tutor</span>
+            <span className="text-sm font-semibold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>NOTOO Tutor</span>
           </div>
           <HeaderAvatar />
         </div>

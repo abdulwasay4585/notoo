@@ -1,6 +1,6 @@
 {
-    "name": "noto/api",
-    "description": "NOTO API",
+    "name": "notoo/api",
+    "description": "NOTOO API",
     "type": "project",
     "require": {
         "firebase/php-jwt": "^7.1"

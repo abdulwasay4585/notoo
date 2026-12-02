@@ -317,9 +317,9 @@ CREATE TABLE IF NOT EXISTS tutor_announcements (
 
 -- ─── Seed Data ────────────────────────────────────────────────────────────
 
--- Insert default admin (password: noto-admin)
+-- Insert default admin (password: notoo-admin)
 INSERT INTO users (email, password_hash, role, username) 
-VALUES ('admin@noto.com', '$2y$12$uqpJEqnGQbA3O17Mrq6of.KQLTCLKK98Acu9P2dUhAuLpSvj2U3Ju', 'admin', 'admin') 
+VALUES ('admin@notoo.com', '$2y$12$uqpJEqnGQbA3O17Mrq6of.KQLTCLKK98Acu9P2dUhAuLpSvj2U3Ju', 'admin', 'admin') 
 ON CONFLICT DO NOTHING;
 
 INSERT INTO categories (name) VALUES ('O Level'), ('A Level'), ('SAT') ON CONFLICT DO NOTHING;

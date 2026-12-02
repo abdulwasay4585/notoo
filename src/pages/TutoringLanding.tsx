@@ -13,7 +13,7 @@ export default function TutoringLanding() {
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-16" style={{ backgroundColor: 'var(--noto-background)', color: 'var(--noto-text-primary)' }}>
+    <div className="min-h-screen pt-24 pb-16" style={{ backgroundColor: 'var(--notoo-background)', color: 'var(--notoo-text-primary)' }}>
       {/* Hero Section */}
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -22,7 +22,7 @@ export default function TutoringLanding() {
             <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
               Connect. Learn. <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(135deg, #6366f1, #8b5cf6)' }}>Succeed.</span>
             </h1>
-            <p className="text-lg md:text-xl leading-relaxed mb-10" style={{ color: 'var(--noto-text-secondary)' }}>
+            <p className="text-lg md:text-xl leading-relaxed mb-10" style={{ color: 'var(--notoo-text-secondary)' }}>
               Whether you want to share your expertise and earn as a tutor, or master new subjects with personalized guidance as a student, NOTOO connects you seamlessly.
             </p>
             
@@ -35,9 +35,9 @@ export default function TutoringLanding() {
               </Link>
               <Link to={getStudentPath()}
                 className="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold flex items-center justify-center gap-2 border transition-all"
-                style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)', color: 'var(--noto-text-primary)' }}
-                onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'var(--noto-surface-alt)')}
-                onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'var(--noto-surface)')}>
+                style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+                onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'var(--notoo-surface-alt)')}
+                onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'var(--notoo-surface)')}>
                 <Users size={20} />
                 Become a Student
               </Link>
@@ -50,7 +50,7 @@ export default function TutoringLanding() {
           {/* For Tutors */}
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}
             className="p-8 rounded-3xl border relative overflow-hidden"
-            style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}>
+            style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
             <div className="absolute top-0 right-0 p-8 opacity-5">
               <GraduationCap size={120} />
             </div>
@@ -58,7 +58,7 @@ export default function TutoringLanding() {
               <GraduationCap size={28} color="white" />
             </div>
             <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>For Tutors</h3>
-            <ul className="space-y-4 mb-8" style={{ color: 'var(--noto-text-secondary)' }}>
+            <ul className="space-y-4 mb-8" style={{ color: 'var(--notoo-text-secondary)' }}>
               <li className="flex items-start gap-3">
                 <div className="mt-1"><CheckIcon /></div>
                 <span>Create courses, upload videos, and organize readings easily.</span>
@@ -80,7 +80,7 @@ export default function TutoringLanding() {
           {/* For Students */}
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}
             className="p-8 rounded-3xl border relative overflow-hidden"
-            style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}>
+            style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
             <div className="absolute top-0 right-0 p-8 opacity-5">
               <BookOpen size={120} />
             </div>
@@ -88,7 +88,7 @@ export default function TutoringLanding() {
               <Users size={28} color="white" />
             </div>
             <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>For Students</h3>
-            <ul className="space-y-4 mb-8" style={{ color: 'var(--noto-text-secondary)' }}>
+            <ul className="space-y-4 mb-8" style={{ color: 'var(--notoo-text-secondary)' }}>
               <li className="flex items-start gap-3">
                 <div className="mt-1"><CheckIcon /></div>
                 <span>Browse expert tutors and enroll in comprehensive courses.</span>
@@ -115,7 +115,7 @@ export default function TutoringLanding() {
 function CheckIcon() {
   return (
     <div className="w-5 h-5 rounded-full flex items-center justify-center bg-gray-100 dark:bg-gray-800 shrink-0">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--noto-text-primary)' }}>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--notoo-text-primary)' }}>
         <polyline points="20 6 9 17 4 12"></polyline>
       </svg>
     </div>

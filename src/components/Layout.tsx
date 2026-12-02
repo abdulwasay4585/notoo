@@ -8,10 +8,12 @@ import { motion, AnimatePresence } from 'motion/react';
 import { toggleTheme, getTheme } from '../lib/theme';
 import AuthModal from './AuthModal';
 import HeaderAvatar from './HeaderAvatar';
+import { useAuth } from '../context/AuthContext';
+import { getPortalLink } from '../lib/roles';
 
 // ─── NOTOO Logo SVG ─────────────────────────────────────────────────────────
 // Blue rounded shape with one squared corner (top-left), cream vertical bars
-function NotoMark({ size = 32 }: { size?: number }) {
+function NotooMark({ size = 32 }: { size?: number }) {
   return (
     <img 
       src="/logo.png" 
@@ -48,23 +50,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
-  const [user, setUser] = useState<{ id: number; email: string; role: string; username?: string } | null>(() => {
-    const saved = localStorage.getItem('noto_user');
-    if (saved) {
-      try { return JSON.parse(saved); } catch (e) { return null; }
-    }
-    return null;
-  });
-
-  useEffect(() => {
-    // Listen for auth changes (login/logout)
-    const onAuthChange = () => {
-      const u = localStorage.getItem('noto_user');
-      try { setUser(u ? JSON.parse(u) : null); } catch { setUser(null); }
-    };
-    window.addEventListener('noto_auth_change', onAuthChange);
-    return () => window.removeEventListener('noto_auth_change', onAuthChange);
-  }, []);
+  // AuthContext is the single source of truth: it clears the user when the
+  // stored session turns out to be expired, which a localStorage copy would miss.
+  const { user, logout } = useAuth();
+  const portal = getPortalLink(user?.role);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -86,15 +75,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div
       className="min-h-screen"
-      style={{ backgroundColor: 'var(--noto-background)', color: 'var(--noto-text-primary)' }}
+      style={{ backgroundColor: 'var(--notoo-background)', color: 'var(--notoo-text-primary)' }}
     >
       {/* ── Navbar ─────────────────────────────────────────────────────────── */}
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'backdrop-blur-md' : ''}`}
         style={{
-          backgroundColor: scrolled ? 'var(--noto-surface)' : 'var(--noto-surface)',
+          backgroundColor: scrolled ? 'var(--notoo-surface)' : 'var(--notoo-surface)',
           opacity: scrolled ? 0.95 : 1,
-          borderBottom: scrolled ? '1px solid var(--noto-border)' : '1px solid transparent',
+          borderBottom: scrolled ? '1px solid var(--notoo-border)' : '1px solid transparent',
           boxShadow: scrolled ? '0 4px 30px rgba(0, 0, 0, 0.1)' : 'none',
         }}
       >
@@ -104,11 +93,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2.5 shrink-0 group" onClick={() => window.scrollTo(0, 0)}>
               <motion.div whileHover={{ rotate: -8 }} transition={{ type: 'spring', stiffness: 300 }}>
-                <NotoMark size={32} />
+                <NotooMark size={32} />
               </motion.div>
               <span
                 className="text-xl font-bold tracking-wide hidden sm:block"
-                style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-primary)' }}
+                style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-primary)' }}
               >
                 NOTOO
               </span>
@@ -122,15 +111,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   to={item.path}
                   className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150"
                   style={{
-                    color: isActive(item.path) ? 'var(--noto-primary)' : 'var(--noto-text-secondary)',
+                    color: isActive(item.path) ? 'var(--notoo-primary)' : 'var(--notoo-text-secondary)',
                   }}
                   onMouseEnter={e => {
                     if (!isActive(item.path))
-                      (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-primary)';
+                      (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-primary)';
                   }}
                   onMouseLeave={e => {
                     if (!isActive(item.path))
-                      (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)';
+                      (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)';
                   }}
                 >
                   <item.icon size={15} />
@@ -139,7 +128,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <motion.span
                       layoutId="nav-underline"
                       className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full"
-                      style={{ backgroundColor: 'var(--noto-primary)' }}
+                      style={{ backgroundColor: 'var(--notoo-primary)' }}
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -150,14 +139,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <div className="relative group">
                 <button
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150"
-                  style={{ color: 'var(--noto-text-secondary)' }}
+                  style={{ color: 'var(--notoo-text-secondary)' }}
                 >
                   Tools ▾
                 </button>
                 <div className="absolute top-full left-0 pt-1 w-44 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
                   <div
                     className="rounded-lg shadow-lg border py-1"
-                    style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}
+                    style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
                   >
                     {toolsNav.map(item => (
                       <Link
@@ -165,16 +154,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         to={item.path}
                         className="flex items-center gap-2.5 px-4 py-2 text-sm transition-colors duration-100"
                         style={{
-                          color: isActive(item.path) ? 'var(--noto-primary)' : 'var(--noto-text-secondary)',
-                          backgroundColor: isActive(item.path) ? 'var(--noto-surface-alt)' : 'transparent',
+                          color: isActive(item.path) ? 'var(--notoo-primary)' : 'var(--notoo-text-secondary)',
+                          backgroundColor: isActive(item.path) ? 'var(--notoo-surface-alt)' : 'transparent',
                         }}
                         onMouseEnter={e => {
-                          (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--noto-surface-alt)';
-                          (e.currentTarget as HTMLElement).style.color = 'var(--noto-primary)';
+                          (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--notoo-surface-alt)';
+                          (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary)';
                         }}
                         onMouseLeave={e => {
-                          (e.currentTarget as HTMLElement).style.backgroundColor = isActive(item.path) ? 'var(--noto-surface-alt)' : 'transparent';
-                          (e.currentTarget as HTMLElement).style.color = isActive(item.path) ? 'var(--noto-primary)' : 'var(--noto-text-secondary)';
+                          (e.currentTarget as HTMLElement).style.backgroundColor = isActive(item.path) ? 'var(--notoo-surface-alt)' : 'transparent';
+                          (e.currentTarget as HTMLElement).style.color = isActive(item.path) ? 'var(--notoo-primary)' : 'var(--notoo-text-secondary)';
                         }}
                       >
                         <item.icon size={15} />
@@ -191,9 +180,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <Link
                 to="/about"
                 className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150"
-                style={{ color: 'var(--noto-text-secondary)' }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-primary)'}
-                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)'}
+                style={{ color: 'var(--notoo-text-secondary)' }}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-primary)'}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)'}
               >
                 <Info size={15} />
                 About
@@ -203,9 +192,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {user && user.role === 'admin' && (
                 <Link to="/admin"
                   className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150"
-                  style={{ color: 'var(--noto-text-secondary)' }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-primary)'}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)'}
+                  style={{ color: 'var(--notoo-text-secondary)' }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-primary)'}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)'}
                 >
                   <ShieldCheck size={15} /> Admin
                 </Link>
@@ -213,9 +202,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {user && user.role === 'intern' && (
                 <Link to="/intern"
                   className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150"
-                  style={{ color: 'var(--noto-text-secondary)' }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-primary)'}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)'}
+                  style={{ color: 'var(--notoo-text-secondary)' }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-primary)'}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)'}
                 >
                   <ShieldCheck size={15} /> Portal
                 </Link>
@@ -245,11 +234,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <button
                 onClick={handleToggleTheme}
                 className="p-2 rounded-md transition-colors duration-150"
-                style={{ color: 'var(--noto-text-secondary)' }}
+                style={{ color: 'var(--notoo-text-secondary)' }}
                 aria-label="Toggle theme"
                 title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-primary)'}
-                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)'}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary)'}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)'}
               >
                 {isDark ? <Sun size={18} /> : <Moon size={18} />}
               </button>
@@ -264,11 +253,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   to="/signin"
                   className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-semibold transition-all duration-150 hover:scale-105 active:scale-95"
                   style={{
-                    backgroundColor: 'var(--noto-primary)',
+                    backgroundColor: 'var(--notoo-primary)',
                     color: '#ffffff',
                   }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--noto-primary-dark)'}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--noto-primary)'}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--notoo-primary-dark)'}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--notoo-primary)'}
                 >
                   <LogIn size={15} /> Sign In
                 </Link>
@@ -278,7 +267,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <button
                 onClick={() => setMobileOpen(prev => !prev)}
                 className="lg:hidden p-2 rounded-md"
-                style={{ color: 'var(--noto-text-secondary)' }}
+                style={{ color: 'var(--notoo-text-secondary)' }}
                 aria-label="Toggle menu"
               >
                 {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -297,8 +286,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               transition={{ duration: 0.2 }}
               className="lg:hidden overflow-hidden border-t"
               style={{
-                backgroundColor: 'var(--noto-surface)',
-                borderColor: 'var(--noto-border)',
+                backgroundColor: 'var(--notoo-surface)',
+                borderColor: 'var(--notoo-border)',
               }}
             >
               <div className="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 gap-1">
@@ -308,8 +297,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     to={item.path}
                     className="flex items-center gap-2 px-3 py-2.5 rounded-md text-sm font-medium transition-colors"
                     style={{
-                      color: isActive(item.path) ? 'var(--noto-primary)' : 'var(--noto-text-secondary)',
-                      backgroundColor: isActive(item.path) ? 'var(--noto-surface-alt)' : 'transparent',
+                      color: isActive(item.path) ? 'var(--notoo-primary)' : 'var(--notoo-text-secondary)',
+                      backgroundColor: isActive(item.path) ? 'var(--notoo-surface-alt)' : 'transparent',
                     }}
                   >
                     <item.icon size={16} />
@@ -319,35 +308,36 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Link
                   to="/about"
                   className="flex items-center gap-2 px-3 py-2.5 rounded-md text-sm font-medium"
-                  style={{ color: 'var(--noto-text-secondary)' }}
+                  style={{ color: 'var(--notoo-text-secondary)' }}
                 >
                   <Info size={16} /> About
                 </Link>
 
                 {/* Mobile Auth actions */}
-                <div className="border-t pt-2 mt-2" style={{ borderColor: 'var(--noto-border)' }}>
+                <div className="border-t pt-2 mt-2" style={{ borderColor: 'var(--notoo-border)' }}>
                   {user ? (
                     <>
-                      {user.role !== 'student' && (
+                      {portal && (
                         <Link
-                          to={user.role === 'admin' ? '/admin' : '/intern'}
+                          to={portal.path}
                           className="flex items-center gap-2 px-3 py-2.5 rounded-md text-sm font-medium"
-                          style={{ color: 'var(--noto-text-secondary)' }}
+                          style={{ color: 'var(--notoo-text-secondary)' }}
                           onClick={() => setMobileOpen(false)}
                         >
-                          <ShieldCheck size={16} /> {user.role === 'admin' ? 'Admin' : 'Portal'}
+                          {user.role === 'tutor' || user.role === 'student'
+                            ? <GraduationCap size={16} />
+                            : <ShieldCheck size={16} />}
+                          {portal.label}
                         </Link>
                       )}
                       <button
-                        onClick={() => {
-                          localStorage.removeItem('noto_token');
-                          localStorage.removeItem('noto_user');
-                          window.dispatchEvent(new Event('noto_auth_change'));
+                        onClick={async () => {
                           setMobileOpen(false);
+                          await logout();
                           window.location.href = '/';
                         }}
                         className="w-full mt-4 flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold transition-all border"
-                        style={{ borderColor: 'var(--noto-border)', color: 'var(--noto-text-secondary)' }}
+                        style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}
                       >
                         <LogOut size={18} /> Sign Out
                       </button>
@@ -356,7 +346,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <Link
                       to="/signin"
                       className="flex items-center gap-2 px-3 py-2.5 rounded-md text-sm font-medium w-full text-left"
-                      style={{ color: 'var(--noto-text-secondary)' }}
+                      style={{ color: 'var(--notoo-text-secondary)' }}
                       onClick={() => setMobileOpen(false)}
                     >
                       <LogIn size={16} /> Sign In
@@ -378,8 +368,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <footer
         className="border-t mt-24"
         style={{
-          backgroundColor: 'var(--noto-surface-alt)',
-          borderColor: 'var(--noto-border)',
+          backgroundColor: 'var(--notoo-surface-alt)',
+          borderColor: 'var(--notoo-border)',
         }}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
@@ -387,17 +377,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {/* Brand */}
             <div className="col-span-2 md:col-span-2">
               <Link to="/" className="flex items-center gap-2.5 mb-4">
-                <NotoMark size={28} />
+                <NotooMark size={28} />
                 <span
                   className="text-lg font-bold"
-                  style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-primary)' }}
+                  style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-primary)' }}
                 >
                   NOTOO
                 </span>
               </Link>
               <p
                 className="text-sm leading-relaxed max-w-xs"
-                style={{ color: 'var(--noto-text-secondary)' }}
+                style={{ color: 'var(--notoo-text-secondary)' }}
               >
                 An elite academic repository empowering students with high-quality notes, past papers, and premium study tools.
               </p>
@@ -407,11 +397,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h4
                 className="text-xs font-semibold uppercase tracking-wider mb-4"
-                style={{ color: 'var(--noto-text-primary)' }}
+                style={{ color: 'var(--notoo-text-primary)' }}
               >
                 Library
               </h4>
-              <ul className="space-y-2.5 text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+              <ul className="space-y-2.5 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
                 {[
                   ['All Resources', '/resources'],
                   ['O Level', '/resources?categoryId=1'],
@@ -423,9 +413,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <Link
                       to={path}
                       className="hover:underline transition-colors"
-                      style={{ color: 'var(--noto-text-secondary)' }}
-                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-primary)'}
-                      onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)'}
+                      style={{ color: 'var(--notoo-text-secondary)' }}
+                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary)'}
+                      onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)'}
                     >
                       {label}
                     </Link>
@@ -438,19 +428,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h4
                 className="text-xs font-semibold uppercase tracking-wider mb-4"
-                style={{ color: 'var(--noto-text-primary)' }}
+                style={{ color: 'var(--notoo-text-primary)' }}
               >
                 Study Tools
               </h4>
-              <ul className="space-y-2.5 text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+              <ul className="space-y-2.5 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
                 {toolsNav.map((item) => (
                   <li key={item.path}>
                     <Link
                       to={item.path}
                       className="hover:underline transition-colors"
-                      style={{ color: 'var(--noto-text-secondary)' }}
-                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-primary)'}
-                      onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)'}
+                      style={{ color: 'var(--notoo-text-secondary)' }}
+                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary)'}
+                      onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)'}
                     >
                       {item.name}
                     </Link>
@@ -463,20 +453,20 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h4
                 className="text-xs font-semibold uppercase tracking-wider mb-4"
-                style={{ color: 'var(--noto-text-primary)' }}
+                style={{ color: 'var(--notoo-text-primary)' }}
               >
                 Company
               </h4>
-              <ul className="space-y-2.5 text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+              <ul className="space-y-2.5 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
                 {[['About', '/about'], ['Help', '/help'], ['Terms', '/terms'], ['Privacy', '/privacy']].map(
                   ([label, path]) => (
                     <li key={path}>
                       <Link
                         to={path}
                         className="hover:underline transition-colors"
-                        style={{ color: 'var(--noto-text-secondary)' }}
-                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-primary)'}
-                        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)'}
+                        style={{ color: 'var(--notoo-text-secondary)' }}
+                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary)'}
+                        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)'}
                       >
                         {label}
                       </Link>
@@ -490,14 +480,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Bottom bar */}
           <div
             className="flex flex-col sm:flex-row items-center justify-between pt-8 border-t gap-4 text-xs"
-            style={{ borderColor: 'var(--noto-border)', color: 'var(--noto-text-secondary)' }}
+            style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}
           >
             <p>© {new Date().getFullYear()} NOTOO Foundation. All rights reserved.</p>
             <div className="flex items-center gap-4">
               <button
                 onClick={handleToggleTheme}
                 className="flex items-center gap-1.5 hover:underline"
-                style={{ color: 'var(--noto-text-secondary)' }}
+                style={{ color: 'var(--notoo-text-secondary)' }}
               >
                 {isDark ? <Sun size={13} /> : <Moon size={13} />}
                 {isDark ? 'Light mode' : 'Dark mode'}

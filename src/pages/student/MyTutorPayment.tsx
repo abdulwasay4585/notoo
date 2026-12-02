@@ -5,9 +5,9 @@ import { CreditCard, CheckCircle, Clock, Loader2, AlertCircle, Send, X } from 'l
 import { fetchMyCourses, submitPaymentRef } from '../../api';
 
 const METHODS = [
-  { id: 'jazzcash', label: 'JazzCash', color: '#EF4444', emoji: '🟠', number: '03XX-XXXXXXX' },
-  { id: 'easypaisa', label: 'EasyPaisa', color: '#10b981', emoji: '🟢', number: '03XX-XXXXXXX' },
-  { id: 'bank', label: 'Bank Transfer', color: '#6366f1', emoji: '🏦', number: 'IBAN / Account' },
+  { id: 'jazzcash', label: 'JazzCash', color: '#EF4444', emoji: '🟠', number: 'ask your tutor for the number' },
+  { id: 'easypaisa', label: 'EasyPaisa', color: '#10b981', emoji: '🟢', number: 'ask your tutor for the number' },
+  { id: 'bank', label: 'Bank Transfer', color: '#6366f1', emoji: '🏦', number: 'ask your tutor for account details' },
 ];
 
 const STATUS_UI: Record<string, { label: string; color: string; bg: string; icon: any }> = {
@@ -25,8 +25,9 @@ export default function MyTutorPayment() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [loadError, setLoadError] = useState(false);
 
-  useEffect(() => { fetchMyCourses().then(setCourses).finally(() => setLoading(false)); }, []);
+  useEffect(() => { fetchMyCourses().then(setCourses).catch(() => setLoadError(true)).finally(() => setLoading(false)); }, []);
 
   const handleSubmit = async () => {
     if (!ref.trim()) { setError('Enter your transaction ID'); return; }
@@ -47,8 +48,8 @@ export default function MyTutorPayment() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>Payments</h1>
-        <p className="text-sm mt-0.5" style={{ color: 'var(--noto-text-secondary)' }}>Manage your course fee payments via JazzCash or EasyPaisa.</p>
+        <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>Payments</h1>
+        <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>Manage your course fee payments via JazzCash or EasyPaisa.</p>
       </div>
 
       {success && (
@@ -67,13 +68,13 @@ export default function MyTutorPayment() {
                   const status = STATUS_UI[c.payment_status] || STATUS_UI.pending;
                   return (
                     <motion.div key={c.enrollment_id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
-                      className="flex items-center gap-4 p-4 rounded-2xl border" style={{ backgroundColor: 'var(--noto-surface)', borderColor: '#ef444430' }}>
+                      className="flex items-center gap-4 p-4 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: '#ef444430' }}>
                       <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
                         <CreditCard size={18} color="white" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="font-semibold text-sm" style={{ color: 'var(--noto-text-primary)' }}>{c.title}</p>
-                        <p className="text-xs" style={{ color: 'var(--noto-text-secondary)' }}>by {c.tutor_name} · PKR {c.price}</p>
+                        <p className="font-semibold text-sm" style={{ color: 'var(--notoo-text-primary)' }}>{c.title}</p>
+                        <p className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>by {c.tutor_name} · PKR {c.price}</p>
                         <div className="flex items-center gap-1.5 mt-1">
                           <status.icon size={11} style={{ color: status.color }} />
                           <span className="text-xs font-semibold" style={{ color: status.color }}>{status.label}</span>
@@ -98,9 +99,9 @@ export default function MyTutorPayment() {
               <h2 className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: '#10b981' }}>Paid Courses</h2>
               <div className="space-y-2">
                 {paid.map(c => (
-                  <div key={c.enrollment_id} className="flex items-center gap-3 p-3 rounded-xl border opacity-75" style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}>
+                  <div key={c.enrollment_id} className="flex items-center gap-3 p-3 rounded-xl border opacity-75" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
                     <CheckCircle size={16} style={{ color: '#10b981' }} />
-                    <span className="text-sm flex-1" style={{ color: 'var(--noto-text-primary)' }}>{c.title}</span>
+                    <span className="text-sm flex-1" style={{ color: 'var(--notoo-text-primary)' }}>{c.title}</span>
                     <span className="text-xs font-semibold" style={{ color: '#10b981' }}>PKR {c.price}</span>
                   </div>
                 ))}
@@ -108,8 +109,10 @@ export default function MyTutorPayment() {
             </div>
           )}
 
-          {courses.length === 0 && (
-            <div className="text-center py-20" style={{ color: 'var(--noto-text-secondary)' }}>
+          {loadError && <p className="text-center py-6 text-sm" style={{ color: '#ef4444' }}>Could not load your payments. Please refresh the page.</p>}
+
+          {!loadError && courses.length === 0 && (
+            <div className="text-center py-20" style={{ color: 'var(--notoo-text-secondary)' }}>
               <CreditCard size={40} className="mx-auto mb-3 opacity-30" />
               <p className="text-sm">No enrolled courses found.</p>
             </div>
@@ -121,32 +124,32 @@ export default function MyTutorPayment() {
       {modalCourse && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
           <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-            className="w-full max-w-sm p-6 rounded-2xl border" style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}>
+            className="w-full max-w-sm p-6 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-bold text-lg" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>Submit Payment</h2>
-              <button onClick={() => setModalCourse(null)} style={{ color: 'var(--noto-text-secondary)' }}><X size={18} /></button>
+              <h2 className="font-bold text-lg" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>Submit Payment</h2>
+              <button onClick={() => setModalCourse(null)} style={{ color: 'var(--notoo-text-secondary)' }}><X size={18} /></button>
             </div>
-            <p className="text-sm mb-4" style={{ color: 'var(--noto-text-secondary)' }}>
-              Pay <strong style={{ color: 'var(--noto-text-primary)' }}>PKR {modalCourse.price}</strong> for <strong style={{ color: 'var(--noto-text-primary)' }}>{modalCourse.title}</strong> and enter your transaction ID below.
+            <p className="text-sm mb-4" style={{ color: 'var(--notoo-text-secondary)' }}>
+              Pay <strong style={{ color: 'var(--notoo-text-primary)' }}>PKR {modalCourse.price}</strong> for <strong style={{ color: 'var(--notoo-text-primary)' }}>{modalCourse.title}</strong> and enter your transaction ID below.
             </p>
 
             {error && <div className="flex items-center gap-2 p-3 rounded-xl mb-4 text-sm" style={{ backgroundColor: '#ef444415', color: '#ef4444' }}><AlertCircle size={14} /> {error}</div>}
 
             {/* Payment Method */}
             <div className="mb-4">
-              <label className="block text-xs font-semibold mb-2" style={{ color: 'var(--noto-text-secondary)' }}>Payment Method</label>
+              <label className="block text-xs font-semibold mb-2" style={{ color: 'var(--notoo-text-secondary)' }}>Payment Method</label>
               <div className="space-y-2">
                 {METHODS.map(m => (
                   <button key={m.id} onClick={() => setMethod(m.id)}
                     className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border text-sm transition-all"
                     style={{
-                      backgroundColor: method === m.id ? m.color + '10' : 'var(--noto-surface-alt)',
-                      borderColor: method === m.id ? m.color : 'var(--noto-border)',
+                      backgroundColor: method === m.id ? m.color + '10' : 'var(--notoo-surface-alt)',
+                      borderColor: method === m.id ? m.color : 'var(--notoo-border)',
                     }}>
                     <span className="text-xl">{m.emoji}</span>
                     <div className="text-left">
-                      <p className="font-semibold text-sm" style={{ color: method === m.id ? m.color : 'var(--noto-text-primary)' }}>{m.label}</p>
-                      <p className="text-xs" style={{ color: 'var(--noto-text-secondary)' }}>Send to: {m.number}</p>
+                      <p className="font-semibold text-sm" style={{ color: method === m.id ? m.color : 'var(--notoo-text-primary)' }}>{m.label}</p>
+                      <p className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>To pay, {m.number}</p>
                     </div>
                     {method === m.id && <CheckCircle size={16} className="ml-auto" style={{ color: m.color }} />}
                   </button>
@@ -155,14 +158,14 @@ export default function MyTutorPayment() {
             </div>
 
             <div className="mb-5">
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--noto-text-secondary)' }}>Transaction ID / Reference Number</label>
+              <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Transaction ID / Reference Number</label>
               <input value={ref} onChange={e => setRef(e.target.value)} placeholder="e.g. JC-1234567890"
                 className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none font-mono"
-                style={{ backgroundColor: 'var(--noto-surface-alt)', borderColor: 'var(--noto-border)', color: 'var(--noto-text-primary)' }} />
+                style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
             </div>
             <div className="flex gap-3">
               <button onClick={() => setModalCourse(null)} className="flex-1 py-2.5 rounded-xl border text-sm font-semibold"
-                style={{ borderColor: 'var(--noto-border)', color: 'var(--noto-text-secondary)' }}>Cancel</button>
+                style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}>Cancel</button>
               <button onClick={handleSubmit} disabled={submitting}
                 className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2"
                 style={{ background: 'linear-gradient(135deg,#ef4444,#f97316)' }}>

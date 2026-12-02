@@ -48,9 +48,9 @@ export default function Mermaid({ chart }: MermaidProps) {
       ) : (
         <div
           ref={containerRef}
-          className="my-4 flex justify-center w-full overflow-x-auto min-h-[150px] items-center bg-[var(--noto-surface-alt)] rounded-lg animate-pulse"
+          className="my-4 flex justify-center w-full overflow-x-auto min-h-[150px] items-center bg-[var(--notoo-surface-alt)] rounded-lg animate-pulse"
         >
-          <div className="text-[var(--noto-text-secondary)] text-sm font-medium">Generating Diagram...</div>
+          <div className="text-[var(--notoo-text-secondary)] text-sm font-medium">Generating Diagram...</div>
         </div>
       )}
 

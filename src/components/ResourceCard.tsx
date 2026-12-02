@@ -36,18 +36,18 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
       viewport={{ once: true, margin: '-40px' }}
       whileHover={{ y: -4, boxShadow: '0 12px 32px rgba(0, 0, 0, 0.08)' }}
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-      className="group relative overflow-hidden rounded-[var(--noto-radius-xl)] border transition-all duration-300"
+      className="group relative overflow-hidden rounded-[var(--notoo-radius-xl)] border transition-all duration-300"
       style={{
-        backgroundColor: 'var(--noto-surface)',
-        borderColor: 'var(--noto-border)',
+        backgroundColor: 'var(--notoo-surface)',
+        borderColor: 'var(--notoo-border)',
       }}
-      onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-primary-light)'}
-      onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-border)'}
+      onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-primary-light)'}
+      onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-border)'}
     >
       <Link to={`/resources/${resource.id}`} className="block">
 
         {/* Thumbnail */}
-        <div className="relative aspect-video overflow-hidden" style={{ borderBottom: '1px solid var(--noto-border)' }}>
+        <div className="relative aspect-video overflow-hidden" style={{ borderBottom: '1px solid var(--notoo-border)' }}>
           <img
             src={thumbSrc || `https://picsum.photos/seed/${resource.id}/600/400`}
             alt={resource.title}
@@ -66,7 +66,7 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
             <span
               className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full"
               style={{
-                backgroundColor: 'var(--noto-primary)',
+                backgroundColor: 'var(--notoo-primary)',
                 color: '#ffffff',
               }}
             >
@@ -81,30 +81,30 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
         <div className="p-5">
           <div
             className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider mb-2"
-            style={{ color: 'var(--noto-text-secondary)' }}
+            style={{ color: 'var(--notoo-text-secondary)' }}
           >
             <span>{resource.subject_name}</span>
-            <span style={{ color: 'var(--noto-border)' }}>•</span>
+            <span style={{ color: 'var(--notoo-border)' }}>•</span>
             <span>{resource.type}</span>
           </div>
 
           <h3
             className="font-semibold text-base mb-2 line-clamp-1 transition-colors duration-150"
-            style={{ color: 'var(--noto-text-primary)', fontFamily: 'Space Grotesk, sans-serif' }}
+            style={{ color: 'var(--notoo-text-primary)', fontFamily: 'Space Grotesk, sans-serif' }}
           >
             {resource.title}
           </h3>
 
           <p
             className="text-sm line-clamp-2 mb-4 leading-relaxed h-10"
-            style={{ color: 'var(--noto-text-secondary)' }}
+            style={{ color: 'var(--notoo-text-secondary)' }}
           >
             {resource.description}
           </p>
 
           <div
             className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider transition-colors duration-150"
-            style={{ color: 'var(--noto-primary)' }}
+            style={{ color: 'var(--notoo-primary)' }}
           >
             View Resource
             <ArrowRight

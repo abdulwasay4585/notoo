@@ -22,6 +22,9 @@ function getGeminiApiKey() {
     return $apiKey;
 }
 
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
 header('Content-Type: application/json');
 // Allow CORS
 header("Access-Control-Allow-Origin: *");
@@ -52,6 +55,131 @@ function sendJson($data, $status = 200) {
 
 function sendError($msg, $status = 400) {
     sendJson(['error' => $msg], $status);
+}
+
+/** Stops with 404 unless course $cid belongs to tutor $tutorId. */
+function requireCourseOwner($pdo, $cid, $tutorId) {
+    $stmt = $pdo->prepare("SELECT 1 FROM tutor_courses WHERE id=? AND tutor_id=?");
+    $stmt->execute([$cid, $tutorId]);
+    if (!$stmt->fetchColumn()) sendError('Course not found', 404);
+}
+
+/**
+ * Who may read a course's videos/readings: admins, the tutor who owns it,
+ * and students enrolled in it whose fee is confirmed.
+ */
+function requireCourseContentAccess($pdo, $user, $cid) {
+    if ($user['role'] === 'admin') return;
+    if ($user['role'] === 'tutor') {
+        requireCourseOwner($pdo, $cid, $user['id']);
+        return;
+    }
+    $stmt = $pdo->prepare("SELECT 1 FROM tutor_enrollments WHERE course_id=? AND student_id=? AND fee_paid=true");
+    $stmt->execute([$cid, $user['id']]);
+    if (!$stmt->fetchColumn()) sendError('Enroll in this course and complete payment to view its content', 403);
+}
+
+/**
+ * Returns a canonical https://www.youtube.com/watch?v=ID URL, or null if $url
+ * is not a link to a video on a YouTube host. Mirrors src/lib/youtube.ts.
+ */
+function normalizeYoutubeUrl($url) {
+    $url = trim((string)$url);
+    if ($url === '') return null;
+    if (!preg_match('#^[a-z][a-z0-9+.-]*:#i', $url)) $url = 'https://' . $url;
+    $parts = parse_url($url);
+    if (!$parts || empty($parts['host'])) return null;
+    $scheme = strtolower($parts['scheme'] ?? '');
+    if ($scheme !== 'https' && $scheme !== 'http') return null;
+
+    $host = strtolower($parts['host']);
+    $hosts = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com',
+              'youtube-nocookie.com', 'www.youtube-nocookie.com', 'youtu.be', 'www.youtu.be'];
+    if (!in_array($host, $hosts, true)) return null;
+
+    $segments = array_values(array_filter(explode('/', $parts['path'] ?? ''), 'strlen'));
+    $id = null;
+    if ($host === 'youtu.be' || $host === 'www.youtu.be') {
+        $id = $segments[0] ?? null;
+    } elseif (($segments[0] ?? '') === 'watch') {
+        parse_str($parts['query'] ?? '', $query);
+        $id = $query['v'] ?? null;
+    } elseif (in_array($segments[0] ?? '', ['embed', 'shorts', 'live', 'v'], true)) {
+        $id = $segments[1] ?? null;
+    }
+    if (!is_string($id) || !preg_match('/^[A-Za-z0-9_-]{11}$/', $id)) return null;
+    return 'https://www.youtube.com/watch?v=' . $id;
+}
+
+/** Per-IP hourly cap on the endpoints that spend Gemini quota and are open to guests. */
+function rateLimit($bucket, $max, $window = 3600) {
+    $file = sys_get_temp_dir() . '/notoo_rl_' . md5($bucket . '|' . ($_SERVER['REMOTE_ADDR'] ?? ''));
+    $fp = fopen($file, 'c+');
+    if (!$fp) return;
+    flock($fp, LOCK_EX);
+    $now = time();
+    $hits = array_values(array_filter(json_decode(stream_get_contents($fp), true) ?: [], function ($t) use ($now, $window) {
+        return $t > $now - $window;
+    }));
+    $allowed = count($hits) < $max;
+    if ($allowed) $hits[] = $now;
+    ftruncate($fp, 0);
+    rewind($fp);
+    fwrite($fp, json_encode($hits));
+    fclose($fp);
+    if (!$allowed) sendError('Too many requests. Please try again later.', 429);
+}
+
+/** Stops with 400 when any of the named fields is missing or blank. */
+function requireFields($data, $fields) {
+    foreach ($fields as $field) {
+        if (!isset($data[$field]) || $data[$field] === '' || $data[$field] === []) sendError("$field is required");
+    }
+}
+
+/** A chat belongs to whoever holds the token returned when it was created. */
+function requireChatSession($pdo, $id, $token) {
+    $stmt = $pdo->prepare("SELECT 1 FROM chat_sessions WHERE id = ? AND user_session_id = ?");
+    $stmt->execute([(int)$id, (string)$token]);
+    if (!$stmt->fetchColumn()) sendError('Chat not found', 404);
+}
+
+/**
+ * Earlier turns of a chat in Gemini "contents" form, oldest first. Keeps the most
+ * recent messages within a size budget, starts on a user turn and alternates roles.
+ */
+function chatHistoryContents($pdo, $sessionId, $maxMessages = 20, $maxChars = 30000) {
+    // Gemini deletes uploaded files after 48 hours, so older attachments are not re-sent.
+    $stmt = $pdo->prepare("SELECT role, content, attached_file_uri, attached_file_mime,
+            (created_at > NOW() - INTERVAL '47 hours') AS file_live
+        FROM chat_messages WHERE session_id = ? ORDER BY id DESC LIMIT " . (int)$maxMessages);
+    $stmt->execute([(int)$sessionId]);
+    $rows = [];
+    $used = 0;
+    foreach ($stmt->fetchAll() as $row) {
+        $used += strlen($row['content']);
+        if ($rows && $used > $maxChars) break;
+        array_unshift($rows, $row);
+    }
+
+    $contents = [];
+    foreach ($rows as $row) {
+        $role = $row['role'] === 'assistant' ? 'model' : 'user';
+        if (!$contents && $role === 'model') continue;
+        $parts = [];
+        if ($row['content'] !== '') $parts[] = ['text' => $row['content']];
+        if ($row['file_live'] && $row['attached_file_uri'] && $row['attached_file_mime']) {
+            $parts[] = ['fileData' => ['mimeType' => $row['attached_file_mime'], 'fileUri' => $row['attached_file_uri']]];
+        }
+        if (!$parts) continue;
+        $last = count($contents) - 1;
+        if ($last >= 0 && $contents[$last]['role'] === $role) {
+            $contents[$last]['parts'] = array_merge($contents[$last]['parts'], $parts);
+        } else {
+            $contents[] = ['role' => $role, 'parts' => $parts];
+        }
+    }
+    return $contents;
 }
 
 function requireAuth($allowedRoles = []) {
@@ -148,8 +276,11 @@ try {
         $subjectId = $_GET['subjectId'] ?? null;
         $type = $_GET['type'] ?? null;
         $search = $_GET['search'] ?? null;
-        $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-        $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 10;
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $limit = min(100, max(1, (int)($_GET['limit'] ?? 10)));
+        foreach (['categoryId', 'subjectId'] as $key) {
+            if (!empty($_GET[$key]) && !ctype_digit((string)$_GET[$key])) sendError("$key must be a number");
+        }
         $offset = ($page - 1) * $limit;
 
         $query = "SELECT r.*, c.name as category_name, s.name as subject_name 
@@ -373,7 +504,7 @@ try {
             }
         }
 
-        $ch = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" . $apiKey);
+        $ch = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" . $apiKey);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
@@ -393,7 +524,7 @@ try {
             // Auto-generate flashcards after summary
             try {
                 $flashPrompt = "Based on this academic summary, generate exactly 6 flashcard question-and-answer pairs. Return ONLY a JSON array: [{\"front\":\"Q?\",\"back\":\"A\",\"topic\":\"Topic\"}]\n\n" . $summary;
-                $fch = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" . $apiKey);
+                $fch = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" . $apiKey);
                 curl_setopt($fch, CURLOPT_RETURNTRANSFER, true);
                 curl_setopt($fch, CURLOPT_POST, true);
                 curl_setopt($fch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
@@ -439,6 +570,7 @@ try {
     }
 
     if ($path === 'chat/upload' && $method === 'POST') {
+        rateLimit('upload', 20);
         if (!isset($_FILES['file']) || $_FILES['file']['error'] !== UPLOAD_ERR_OK) {
             sendError('No file uploaded or upload error');
         }
@@ -490,6 +622,7 @@ try {
     }
 
     if ($pathParts[0] === 'chat' && isset($pathParts[1]) && isset($pathParts[2]) && $pathParts[2] === 'message' && $method === 'POST') {
+        rateLimit('chat', 60);
         $chatSessionId = $pathParts[1];
         $data = getBody();
         $content = trim($data['content'] ?? '');
@@ -498,20 +631,25 @@ try {
         
         if (empty($content) && empty($fileUri)) sendError('Message content or file required');
 
-        $stmt = $pdo->prepare("INSERT INTO chat_messages (session_id, role, content, attached_file_uri, attached_file_mime) VALUES (?, 'user', ?, ?, ?)");
-        $stmt->execute([$chatSessionId, $content, $fileUri, $fileMime]);
+        requireChatSession($pdo, $chatSessionId, $data['session_token'] ?? '');
 
         $apiKey = getGeminiApiKey();
         if (!$apiKey) sendError('Gemini API key not configured', 500);
 
+        // A follow-up such as "explain that again" only makes sense next to the previous question.
+        $prev = $pdo->prepare("SELECT content FROM chat_messages WHERE session_id = ? AND role = 'user' ORDER BY id DESC LIMIT 1");
+        $prev->execute([(int)$chatSessionId]);
+        $searchText = trim((string)$prev->fetchColumn() . "\n" . $content);
+
         // RAG: embed question and find similar resources
-        $embedCh = curl_init("https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent?key=" . $apiKey);
+        $embedCh = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent?key=" . $apiKey);
         curl_setopt($embedCh, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($embedCh, CURLOPT_POST, true);
         curl_setopt($embedCh, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
         curl_setopt($embedCh, CURLOPT_POSTFIELDS, json_encode([
-            "model" => "models/text-embedding-004",
-            "content" => ["parts" => [["text" => $content]]]
+            "model" => "models/gemini-embedding-001",
+            "outputDimensionality" => 768,
+            "content" => ["parts" => [["text" => $searchText]]]
         ]));
         $embedResponse = curl_exec($embedCh);
         curl_close($embedCh);
@@ -536,34 +674,47 @@ try {
             }
         }
 
-        $fullPrompt = "You are NOTO, an AI study assistant. Answer the student's question helpfully. Use the provided academic resources if they are relevant to the question. If the student greets you or asks a general question, feel free to respond conversationally without strictly relying on the resources.\n\nResources:" . $contextText . "\n\nStudent Question: " . $content;
+        $system = "You are NOTOO, an AI study assistant. Answer the student's question helpfully. "
+            . "This is an ongoing conversation: use earlier messages to understand follow-up questions. "
+            . "Use the provided academic resources if they are relevant. If the student greets you or asks a general question, respond conversationally.\n"
+            . "Format answers in Markdown. Write all mathematics in LaTeX, using $...$ inline and $$...$$ on separate lines for display equations. "
+            . "Do not put mathematics in code blocks.";
+        if ($contextText !== '') $system .= "\n\nResources:" . $contextText;
 
-        // Build parts array
-        $parts = [["text" => $fullPrompt]];
+        $parts = [];
+        if ($content !== '') $parts[] = ["text" => $content];
         if ($fileUri && $fileMime) {
-            $parts[] = [
-                "fileData" => [
-                    "mimeType" => $fileMime,
-                    "fileUri" => $fileUri
-                ]
-            ];
+            $parts[] = ["fileData" => ["mimeType" => $fileMime, "fileUri" => $fileUri]];
+        }
+        $contents = chatHistoryContents($pdo, $chatSessionId);
+        $last = count($contents) - 1;
+        if ($last >= 0 && $contents[$last]['role'] === 'user') {
+            $contents[$last]['parts'] = array_merge($contents[$last]['parts'], $parts);
+        } else {
+            $contents[] = ["role" => "user", "parts" => $parts];
         }
 
-        $chatCh = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" . $apiKey);
+        $chatCh = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" . $apiKey);
         curl_setopt($chatCh, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($chatCh, CURLOPT_POST, true);
         curl_setopt($chatCh, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
         curl_setopt($chatCh, CURLOPT_POSTFIELDS, json_encode([
-            "contents" => [["parts" => $parts]]
+            "systemInstruction" => ["parts" => [["text" => $system]]],
+            "contents" => $contents
         ]));
         $chatResponse = curl_exec($chatCh);
         curl_close($chatCh);
         $chatJson = json_decode($chatResponse, true);
-        if (!$chatJson || !isset($chatJson['candidates'])) {
-            sendJson(['error' => 'Gemini API Error', 'raw_response' => $chatJson ?? $chatResponse]);
+        $answerParts = $chatJson['candidates'][0]['content']['parts'] ?? [];
+        $assistantText = implode('', array_column($answerParts, 'text'));
+        if ($assistantText === '') {
+            error_log('Gemini chat error: ' . substr((string)$chatResponse, 0, 500));
+            sendError('The AI service could not answer. Please try again.', 502);
         }
-        $assistantText = $chatJson['candidates'][0]['content']['parts'][0]['text'] ?? 'Sorry, I could not generate a response.';
 
+        // Saved only once there is an answer, so a failed request leaves no half turn behind.
+        $stmt = $pdo->prepare("INSERT INTO chat_messages (session_id, role, content, attached_file_uri, attached_file_mime) VALUES (?, 'user', ?, ?, ?)");
+        $stmt->execute([$chatSessionId, $content, $fileUri, $fileMime]);
 
         $pgCited = '{' . implode(',', $citedIds) . '}';
         $aStmt = $pdo->prepare("INSERT INTO chat_messages (session_id, role, content, cited_resource_ids) VALUES (?, 'assistant', ?, ?) RETURNING id, created_at");
@@ -578,7 +729,8 @@ try {
 
     if ($pathParts[0] === 'chat' && isset($pathParts[1]) && isset($pathParts[2]) && $pathParts[2] === 'history' && $method === 'GET') {
         $chatSessionId = $pathParts[1];
-        $stmt = $pdo->prepare("SELECT id, role, content, attached_file_uri, attached_file_mime, cited_resource_ids, created_at FROM chat_messages WHERE session_id = ? ORDER BY created_at ASC");
+        requireChatSession($pdo, $chatSessionId, $_GET['session_token'] ?? '');
+        $stmt = $pdo->prepare("SELECT id, role, content, attached_file_uri, attached_file_mime, cited_resource_ids, created_at FROM chat_messages WHERE session_id = ? ORDER BY id ASC");
         $stmt->execute([$chatSessionId]);
         $messages = $stmt->fetchAll();
         foreach ($messages as &$msg) {
@@ -631,7 +783,11 @@ try {
     if ($path === 'study-plans' && $method === 'POST') {
         require_once __DIR__ . '/services/RoadmapGenerator.php';
         $data = getBody();
-        $sessionId = $data['session_id'] ?? bin2hex(random_bytes(8));
+        requireFields($data, ['exam_date', 'subjects', 'hours_per_week']);
+        if (!is_array($data['subjects']) || !is_numeric($data['hours_per_week']) || strtotime((string)$data['exam_date']) <= time()) {
+            sendError('Provide subjects, hours_per_week and a future exam_date');
+        }
+        $sessionId = bin2hex(random_bytes(16));
         $user = getAuthUser();
         $userId = $user ? $user['id'] : null;
 
@@ -648,7 +804,7 @@ try {
         foreach ($tasks as $task) {
             $tStmt->execute([$task['plan_id'], $task['scheduled_date'], $task['subject_id'], $task['topic'], $task['resource_ids'], $task['estimated_minutes'], $task['status'], $task['is_weak_topic'] ? 'true' : 'false']);
         }
-        sendJson(['id' => $planId, 'success' => true]);
+        sendJson(['id' => $planId, 'success' => true, 'edit_token' => $sessionId]);
     }
 
     if ($pathParts[0] === 'study-plans' && isset($pathParts[1]) && !isset($pathParts[2]) && $method === 'GET') {
@@ -657,6 +813,7 @@ try {
         $stmt->execute([$planId]);
         $plan = $stmt->fetch();
         if (!$plan) sendError('Plan not found', 404);
+        unset($plan['user_session_id']);
         $tStmt = $pdo->prepare("SELECT spt.*, s.name as subject_name FROM study_plan_tasks spt LEFT JOIN subjects s ON s.id = spt.subject_id WHERE spt.plan_id = ? ORDER BY spt.scheduled_date ASC");
         $tStmt->execute([$planId]);
         $plan['tasks'] = $tStmt->fetchAll();
@@ -665,14 +822,18 @@ try {
 
     if ($pathParts[0] === 'study-plans' && isset($pathParts[3]) && $pathParts[2] === 'tasks' && $method === 'PATCH') {
         $data = getBody();
+        $owner = $pdo->prepare("SELECT 1 FROM study_plans WHERE id = ? AND user_session_id = ?");
+        $owner->execute([(int)$pathParts[1], (string)($data['edit_token'] ?? '')]);
+        if (!$owner->fetchColumn()) sendError('Not allowed to change this plan', 403);
         $stmt = $pdo->prepare("UPDATE study_plan_tasks SET status = ? WHERE id = ? AND plan_id = ?");
-        $stmt->execute([$data['status'] ?? 'pending', $pathParts[3], $pathParts[1]]);
+        $stmt->execute([$data['status'] ?? 'pending', (int)$pathParts[3], (int)$pathParts[1]]);
         sendJson(['success' => true]);
     }
 
     // ─── Section 5: Mock Exams + Readiness ───────────────────────────────────
 
     if ($path === 'mock-exams/generate' && $method === 'POST') {
+        rateLimit('mock-generate', 20);
         $data = getBody();
         $subjectId = $data['subjectId'] ?? null;
         $topics = $data['topics'] ?? [];
@@ -696,7 +857,7 @@ try {
                   "- 'topic': A short string representing the topic tag.\n" .
                   "DO NOT return any markdown formatting outside the JSON array, just the raw JSON.";
 
-        $ch = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" . $apiKey);
+        $ch = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" . $apiKey);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
@@ -751,6 +912,7 @@ try {
     }
 
     if ($pathParts[0] === 'mock-exams' && isset($pathParts[1]) && isset($pathParts[2]) && $pathParts[2] === 'solve' && $method === 'POST') {
+        rateLimit('mock-solve', 20);
         $examId = $pathParts[1];
         $data = getBody();
         $answers = $data['answers'] ?? [];
@@ -796,7 +958,7 @@ try {
             $env = parse_ini_file(__DIR__ . '/../.env');
             $apiKey = $env['GEMINI_API_KEY'] ?? null;
         }
-        $ch = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" . $apiKey);
+        $ch = curl_init("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" . $apiKey);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
@@ -880,6 +1042,7 @@ try {
 
     if ($path === 'resources/submit' && $method === 'POST') {
         $data = getBody();
+        requireFields($data, ['title', 'type', 'google_drive_url', 'category_id', 'subject_id']);
         $stmt = $pdo->prepare("INSERT INTO resources (title, description, type, google_drive_url, thumbnail, category_id, subject_id, submission_status, submitted_by_session) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?) RETURNING id");
         $stmt->execute([$data['title'], $data['description'] ?? null, $data['type'], $data['google_drive_url'], $data['thumbnail'] ?? null, $data['category_id'], $data['subject_id'], $data['session_id'] ?? 'anon']);
         sendJson(['id' => $stmt->fetchColumn(), 'success' => true, 'status' => 'pending']);
@@ -1083,6 +1246,7 @@ try {
         $bio = trim($body['bio'] ?? '');
         $subjects = trim($body['subjects'] ?? '');
         if (!$email || !$password || !$username) sendError('email, password, and username are required');
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8) sendError('Enter a valid email and a password of at least 8 characters');
         $check = $pdo->prepare('SELECT id FROM users WHERE email=?');
         $check->execute([$email]);
         if ($check->fetch()) sendError('Email already registered', 409);
@@ -1162,27 +1326,35 @@ try {
         }
         // GET /tutor/courses/:id/videos
         if ($method === 'GET' && isset($pathParts[3]) && $pathParts[3]==='videos') {
-            requireAuth(['tutor','admin','student']);
+            $user = requireAuth(['tutor','admin','student']);
+            requireCourseContentAccess($pdo, $user, $cid);
             $stmt = $pdo->prepare("SELECT * FROM tutor_videos WHERE course_id=? ORDER BY created_at DESC");
             $stmt->execute([$cid]); sendJson($stmt->fetchAll());
         }
         // POST /tutor/courses/:id/videos
         if ($method === 'POST' && isset($pathParts[3]) && $pathParts[3]==='videos') {
             $user = requireAuth(['tutor']);
+            requireCourseOwner($pdo, $cid, $user['id']);
             $b = getBody();
+            $title = trim($b['title'] ?? '');
+            if ($title === '') sendError('title is required');
+            $youtubeUrl = normalizeYoutubeUrl($b['youtube_url'] ?? '');
+            if ($youtubeUrl === null) sendError('youtube_url must be a youtube.com or youtu.be video link');
             $stmt = $pdo->prepare("INSERT INTO tutor_videos(course_id,title,youtube_url,description) VALUES(?,?,?,?) RETURNING *");
-            $stmt->execute([$cid,$b['title'],$b['youtube_url'],$b['description']??'']);
+            $stmt->execute([$cid,$title,$youtubeUrl,$b['description']??'']);
             sendJson($stmt->fetch(),201);
         }
         // GET /tutor/courses/:id/readings
         if ($method === 'GET' && isset($pathParts[3]) && $pathParts[3]==='readings') {
-            requireAuth(['tutor','admin','student']);
+            $user = requireAuth(['tutor','admin','student']);
+            requireCourseContentAccess($pdo, $user, $cid);
             $stmt = $pdo->prepare("SELECT * FROM tutor_readings WHERE course_id=? ORDER BY created_at DESC");
             $stmt->execute([$cid]); sendJson($stmt->fetchAll());
         }
         // POST /tutor/courses/:id/readings
         if ($method === 'POST' && isset($pathParts[3]) && $pathParts[3]==='readings') {
             $user = requireAuth(['tutor']);
+            requireCourseOwner($pdo, $cid, $user['id']);
             $b = getBody();
             $stmt = $pdo->prepare("INSERT INTO tutor_readings(course_id,title,content,file_url) VALUES(?,?,?,?) RETURNING *");
             $stmt->execute([$cid,$b['title'],$b['content']??'',$b['file_url']??'']);
@@ -1341,7 +1513,7 @@ try {
         $user = requireAuth(['student']);
         $stmt = $pdo->prepare("
             SELECT tc.*, u.username as tutor_name,
-                e.id as enrollment_id, e.fee_paid, e.payment_status, e.payment_ref, e.payment_method, e.created_at as enrolled_at,
+                e.id as enrollment_id, e.fee_paid, e.payment_status, e.payment_ref, e.payment_method, e.enrolled_at,
                 (SELECT COUNT(*) FROM tutor_videos v WHERE v.course_id=tc.id) as video_count,
                 (SELECT COUNT(*) FROM tutor_readings r WHERE r.course_id=tc.id) as reading_count
             FROM tutor_enrollments e

@@ -25,7 +25,7 @@ class StudentController {
         $user = requireAuth(['student']);
         $stmt = $this->pdo->prepare("
             SELECT tc.*, u.username as tutor_name,
-                e.id as enrollment_id, e.fee_paid, e.payment_status, e.payment_ref, e.payment_method, e.created_at as enrolled_at,
+                e.id as enrollment_id, e.fee_paid, e.payment_status, e.payment_ref, e.payment_method, e.enrolled_at,
                 (SELECT COUNT(*) FROM tutor_videos v WHERE v.course_id=tc.id) as video_count,
                 (SELECT COUNT(*) FROM tutor_readings r WHERE r.course_id=tc.id) as reading_count
             FROM tutor_enrollments e

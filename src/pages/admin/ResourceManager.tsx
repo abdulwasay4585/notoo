@@ -20,11 +20,11 @@ function Field({
 }: { label: string; children: React.ReactNode; hint?: string }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--noto-text-secondary)' }}>
+      <label className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--notoo-text-secondary)' }}>
         {label}
       </label>
       {children}
-      {hint && <p className="text-[11px]" style={{ color: 'var(--noto-text-secondary)' }}>{hint}</p>}
+      {hint && <p className="text-[11px]" style={{ color: 'var(--notoo-text-secondary)' }}>{hint}</p>}
     </div>
   );
 }
@@ -34,10 +34,10 @@ function Input({ value, onChange, ...rest }: any) {
     <input
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-full px-3 py-2.5 rounded-[var(--noto-radius-md)] border text-sm outline-none transition-colors"
-      style={{ backgroundColor: 'var(--noto-surface-alt)', borderColor: 'var(--noto-border)', color: 'var(--noto-text-primary)' }}
-      onFocus={e => (e.currentTarget.style.borderColor = 'var(--noto-primary)')}
-      onBlur={e => (e.currentTarget.style.borderColor = 'var(--noto-border)')}
+      className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none transition-colors"
+      style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+      onFocus={e => (e.currentTarget.style.borderColor = 'var(--notoo-primary)')}
+      onBlur={e => (e.currentTarget.style.borderColor = 'var(--notoo-border)')}
       {...rest}
     />
   );
@@ -48,8 +48,8 @@ function Select({ value, onChange, children, ...rest }: any) {
     <select
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-full px-3 py-2.5 rounded-[var(--noto-radius-md)] border text-sm outline-none"
-      style={{ backgroundColor: 'var(--noto-surface-alt)', borderColor: 'var(--noto-border)', color: 'var(--noto-text-primary)' }}
+      className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
+      style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
       {...rest}
     >
       {children}
@@ -193,23 +193,23 @@ export default function ResourceManager() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+          <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
             Resources
           </h1>
-          <p className="text-sm mt-0.5" style={{ color: 'var(--noto-text-secondary)' }}>
+          <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>
             {resources.length} total resources
           </p>
         </div>
         <div className="flex items-center gap-3">
           {/* Search */}
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: 'var(--noto-text-secondary)' }} />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: 'var(--notoo-text-secondary)' }} />
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search resources…"
-              className="pl-8 pr-3 py-2 rounded-[var(--noto-radius-md)] border text-sm outline-none"
-              style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)', color: 'var(--noto-text-primary)', width: '220px' }}
+              className="pl-8 pr-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
+              style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)', width: '220px' }}
             />
           </div>
           {can('resources', 'write') && (
@@ -233,7 +233,7 @@ export default function ResourceManager() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr style={{ backgroundColor: 'var(--noto-primary-dark)' }}>
+                <tr style={{ backgroundColor: 'var(--notoo-primary-dark)' }}>
                   {['Thumbnail', 'Title', 'Type', 'Subject', 'Category', 'Actions'].map(h => (
                     <th key={h} className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-widest text-white first:pl-4 last:pr-4">
                       {h}
@@ -245,11 +245,11 @@ export default function ResourceManager() {
                 {filtered.map((r, i) => (
                   <tr
                     key={r.id}
-                    style={{ backgroundColor: i % 2 === 0 ? 'var(--noto-surface)' : 'var(--noto-surface-alt)' }}
+                    style={{ backgroundColor: i % 2 === 0 ? 'var(--notoo-surface)' : 'var(--notoo-surface-alt)' }}
                     className="hover:bg-primary/5 transition-colors"
                   >
                     <td className="px-4 py-3">
-                      <div className="w-14 h-10 rounded overflow-hidden" style={{ border: '1px solid var(--noto-border)' }}>
+                      <div className="w-14 h-10 rounded overflow-hidden" style={{ border: '1px solid var(--notoo-border)' }}>
                         <img
                           src={r.thumbnail || `https://picsum.photos/seed/${r.id}/120/80`}
                           alt=""
@@ -260,29 +260,29 @@ export default function ResourceManager() {
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-semibold line-clamp-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)', maxWidth: '240px' }}>
+                      <p className="font-semibold line-clamp-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)', maxWidth: '240px' }}>
                         {r.title}
                       </p>
-                      <p className="text-xs line-clamp-1 mt-0.5" style={{ color: 'var(--noto-text-secondary)', maxWidth: '240px' }}>
+                      <p className="text-xs line-clamp-1 mt-0.5" style={{ color: 'var(--notoo-text-secondary)', maxWidth: '240px' }}>
                         {r.description}
                       </p>
                     </td>
                     <td className="px-4 py-3">
                       <span
                         className="text-xs font-semibold px-2 py-1 rounded-full uppercase tracking-wider"
-                        style={{ backgroundColor: 'color-mix(in srgb, var(--noto-primary) 12%, transparent)', color: 'var(--noto-primary)' }}
+                        style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-primary) 12%, transparent)', color: 'var(--notoo-primary)' }}
                       >
                         {r.type}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-xs" style={{ color: 'var(--noto-text-secondary)' }}>{r.subject_name}</td>
-                    <td className="px-4 py-3 text-xs" style={{ color: 'var(--noto-text-secondary)' }}>{r.category_name}</td>
+                    <td className="px-4 py-3 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>{r.subject_name}</td>
+                    <td className="px-4 py-3 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>{r.category_name}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1.5">
                         {r.google_drive_url && (
                           <a href={r.google_drive_url} target="_blank" rel="noopener noreferrer"
                             className="p-1.5 rounded transition-colors"
-                            style={{ color: 'var(--noto-text-secondary)' }}
+                            style={{ color: 'var(--notoo-text-secondary)' }}
                             title="Open in Drive"
                           >
                             <ExternalLink size={14} />
@@ -292,7 +292,7 @@ export default function ResourceManager() {
                           <button
                             onClick={() => handleTag(r.id)}
                             className="p-1.5 rounded transition-colors"
-                            style={{ color: 'var(--noto-text-secondary)' }}
+                            style={{ color: 'var(--notoo-text-secondary)' }}
                             title="Auto-tag"
                           >
                             <Tag size={14} />
@@ -302,7 +302,7 @@ export default function ResourceManager() {
                           <button
                             onClick={() => openEdit(r)}
                             className="p-1.5 rounded transition-colors"
-                            style={{ color: 'var(--noto-primary)' }}
+                            style={{ color: 'var(--notoo-primary)' }}
                             title="Edit"
                           >
                             <Pencil size={14} />
@@ -312,7 +312,7 @@ export default function ResourceManager() {
                           <button
                             onClick={() => handleDelete(r.id)}
                             className="p-1.5 rounded transition-colors"
-                            style={{ color: 'var(--noto-danger)' }}
+                            style={{ color: 'var(--notoo-danger)' }}
                             title="Delete"
                           >
                             <Trash2 size={14} />
@@ -324,7 +324,7 @@ export default function ResourceManager() {
                 ))}
                 {filtered.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="text-center py-12" style={{ color: 'var(--noto-text-secondary)' }}>
+                    <td colSpan={6} className="text-center py-12" style={{ color: 'var(--notoo-text-secondary)' }}>
                       No resources found
                     </td>
                   </tr>
@@ -351,15 +351,15 @@ export default function ResourceManager() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-              className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[var(--noto-radius-xl)] shadow-2xl"
-              style={{ backgroundColor: 'var(--noto-surface)', border: '1px solid var(--noto-border)' }}
+              className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[var(--notoo-radius-xl)] shadow-2xl"
+              style={{ backgroundColor: 'var(--notoo-surface)', border: '1px solid var(--notoo-border)' }}
             >
               {/* Modal header */}
-              <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: 'var(--noto-border)' }}>
-                <h2 className="text-lg font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+              <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: 'var(--notoo-border)' }}>
+                <h2 className="text-lg font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
                   {editingId ? 'Edit Resource' : 'Add Resource'}
                 </h2>
-                <button onClick={() => setIsModalOpen(false)} style={{ color: 'var(--noto-text-secondary)' }}>
+                <button onClick={() => setIsModalOpen(false)} style={{ color: 'var(--notoo-text-secondary)' }}>
                   <X size={20} />
                 </button>
               </div>
@@ -375,8 +375,8 @@ export default function ResourceManager() {
                     onChange={e => setFormData(f => ({ ...f, description: e.target.value }))}
                     rows={2}
                     placeholder="Brief description…"
-                    className="w-full px-3 py-2.5 rounded-[var(--noto-radius-md)] border text-sm outline-none resize-none"
-                    style={{ backgroundColor: 'var(--noto-surface-alt)', borderColor: 'var(--noto-border)', color: 'var(--noto-text-primary)' }}
+                    className="w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none resize-none"
+                    style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
                   />
                 </Field>
 
@@ -416,7 +416,7 @@ export default function ResourceManager() {
 
                 {/* Thumbnail preview */}
                 {thumbnailPreview ? (
-                  <div className="rounded-[var(--noto-radius-md)] overflow-hidden border" style={{ borderColor: 'var(--noto-border)' }}>
+                  <div className="rounded-[var(--notoo-radius-md)] overflow-hidden border" style={{ borderColor: 'var(--notoo-border)' }}>
                     <img
                       src={thumbnailPreview}
                       alt="Thumbnail preview"
@@ -424,20 +424,20 @@ export default function ResourceManager() {
                       referrerPolicy="no-referrer"
                       onError={e => {
                         (e.currentTarget.parentElement as HTMLElement).innerHTML =
-                          `<div class="flex flex-col items-center justify-center h-36 gap-2" style="color:var(--noto-text-secondary)">
+                          `<div class="flex flex-col items-center justify-center h-36 gap-2" style="color:var(--notoo-text-secondary)">
                              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                              <span style="font-size:12px">Thumbnail unavailable - check Drive sharing settings</span>
                            </div>`;
                       }}
                     />
-                    <p className="px-3 py-1.5 text-[11px]" style={{ backgroundColor: 'var(--noto-surface-alt)', color: 'var(--noto-text-secondary)' }}>
+                    <p className="px-3 py-1.5 text-[11px]" style={{ backgroundColor: 'var(--notoo-surface-alt)', color: 'var(--notoo-text-secondary)' }}>
                       ✓ Thumbnail URL auto-filled
                     </p>
                   </div>
                 ) : formData.google_drive_url ? (
                   <div
-                    className="flex items-center gap-2 px-3 py-2 rounded-[var(--noto-radius-md)] text-xs"
-                    style={{ backgroundColor: 'color-mix(in srgb, var(--noto-warning) 10%, transparent)', color: 'var(--noto-warning)' }}
+                    className="flex items-center gap-2 px-3 py-2 rounded-[var(--notoo-radius-md)] text-xs"
+                    style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-warning) 10%, transparent)', color: 'var(--notoo-warning)' }}
                   >
                     <AlertCircle size={13} />
                     Could not parse Drive URL - thumbnail will not auto-fill
@@ -454,8 +454,8 @@ export default function ResourceManager() {
                 </Field>
 
                 {error && (
-                  <div className="flex items-center gap-2 px-3 py-2 rounded-[var(--noto-radius-md)] text-sm"
-                    style={{ backgroundColor: 'color-mix(in srgb, var(--noto-danger) 10%, transparent)', color: 'var(--noto-danger)' }}>
+                  <div className="flex items-center gap-2 px-3 py-2 rounded-[var(--notoo-radius-md)] text-sm"
+                    style={{ backgroundColor: 'color-mix(in srgb, var(--notoo-danger) 10%, transparent)', color: 'var(--notoo-danger)' }}>
                     <AlertCircle size={14} /> {error}
                   </div>
                 )}

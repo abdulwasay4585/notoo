@@ -67,11 +67,11 @@ export default function PastPaperManager() {
     }
   };
 
-  const inputClass = "w-full px-3 py-2.5 rounded-[var(--noto-radius-md)] border text-sm outline-none";
+  const inputClass = "w-full px-3 py-2.5 rounded-[var(--notoo-radius-md)] border text-sm outline-none";
   const inputStyle = {
-    backgroundColor: 'var(--noto-surface-alt)',
-    borderColor: 'var(--noto-border)',
-    color: 'var(--noto-text-primary)',
+    backgroundColor: 'var(--notoo-surface-alt)',
+    borderColor: 'var(--notoo-border)',
+    color: 'var(--notoo-text-primary)',
   };
   const labelClass = "text-xs font-semibold uppercase tracking-widest mb-1.5 block";
 
@@ -80,10 +80,10 @@ export default function PastPaperManager() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+          <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
             Past Papers
           </h1>
-          <p className="text-sm mt-0.5" style={{ color: 'var(--noto-text-secondary)' }}>
+          <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>
             {papers.length} papers in the archive
           </p>
         </div>
@@ -103,12 +103,12 @@ export default function PastPaperManager() {
           onSubmit={handleAdd}
           className="card grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
-          <h3 className="sm:col-span-2 text-sm font-semibold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+          <h3 className="sm:col-span-2 text-sm font-semibold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
             New Past Paper
           </h3>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--noto-text-secondary)' }}>Subject</label>
+            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Subject</label>
             <select required value={form.subject_id} onChange={e => setForm({ ...form, subject_id: e.target.value })} className={inputClass} style={inputStyle}>
               <option value="">Select…</option>
               {subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -116,12 +116,12 @@ export default function PastPaperManager() {
           </div>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--noto-text-secondary)' }}>Year</label>
+            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Year</label>
             <input type="number" required value={form.year} onChange={e => setForm({ ...form, year: +e.target.value })} className={inputClass} style={inputStyle} />
           </div>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--noto-text-secondary)' }}>Session</label>
+            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Session</label>
             <select value={form.session} onChange={e => setForm({ ...form, session: e.target.value })} className={inputClass} style={inputStyle}>
               <option>May/June</option>
               <option>Oct/Nov</option>
@@ -130,12 +130,12 @@ export default function PastPaperManager() {
           </div>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--noto-text-secondary)' }}>Paper No.</label>
+            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Paper No.</label>
             <input type="number" value={form.paper_number} onChange={e => setForm({ ...form, paper_number: +e.target.value })} className={inputClass} style={inputStyle} min={1} max={9} />
           </div>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--noto-text-secondary)' }}>Question Paper URL (Drive)</label>
+            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Question Paper URL (Drive)</label>
             <input
               type="text" required value={form.question_paper_url}
               onChange={e => handleUrlChange('question_paper_url', e.target.value)}
@@ -145,7 +145,7 @@ export default function PastPaperManager() {
           </div>
 
           <div>
-            <label className={labelClass} style={{ color: 'var(--noto-text-secondary)' }}>Mark Scheme URL (Drive)</label>
+            <label className={labelClass} style={{ color: 'var(--notoo-text-secondary)' }}>Mark Scheme URL (Drive)</label>
             <input
               type="text" value={form.mark_scheme_url}
               onChange={e => handleUrlChange('mark_scheme_url', e.target.value)}
@@ -173,7 +173,7 @@ export default function PastPaperManager() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr style={{ backgroundColor: 'var(--noto-primary-dark)' }}>
+                <tr style={{ backgroundColor: 'var(--notoo-primary-dark)' }}>
                   {['Subject', 'Year', 'Session', 'Paper', 'Links'].map(h => (
                     <th key={h} className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-widest text-white">
                       {h}
@@ -185,18 +185,18 @@ export default function PastPaperManager() {
                 {papers.map((p, i) => (
                   <tr
                     key={p.id}
-                    style={{ backgroundColor: i % 2 === 0 ? 'var(--noto-surface)' : 'var(--noto-surface-alt)' }}
+                    style={{ backgroundColor: i % 2 === 0 ? 'var(--notoo-surface)' : 'var(--notoo-surface-alt)' }}
                   >
-                    <td className="px-4 py-3 font-medium" style={{ color: 'var(--noto-text-primary)' }}>
+                    <td className="px-4 py-3 font-medium" style={{ color: 'var(--notoo-text-primary)' }}>
                       {p.subject_name}
                     </td>
-                    <td className="px-4 py-3" style={{ color: 'var(--noto-text-secondary)', fontFamily: 'JetBrains Mono, monospace' }}>
+                    <td className="px-4 py-3" style={{ color: 'var(--notoo-text-secondary)', fontFamily: 'JetBrains Mono, monospace' }}>
                       {p.year}
                     </td>
-                    <td className="px-4 py-3 text-xs" style={{ color: 'var(--noto-text-secondary)' }}>
+                    <td className="px-4 py-3 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>
                       {p.session}
                     </td>
-                    <td className="px-4 py-3 text-xs" style={{ color: 'var(--noto-text-secondary)' }}>
+                    <td className="px-4 py-3 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>
                       P{p.paper_number}
                     </td>
                     <td className="px-4 py-3">
@@ -204,14 +204,14 @@ export default function PastPaperManager() {
                         {p.question_paper_url && (
                           <a href={p.question_paper_url} target="_blank" rel="noopener noreferrer"
                             className="flex items-center gap-1"
-                            style={{ color: 'var(--noto-primary)' }}>
+                            style={{ color: 'var(--notoo-primary)' }}>
                             <ExternalLink size={12} /> QP
                           </a>
                         )}
                         {p.mark_scheme_url && (
                           <a href={p.mark_scheme_url} target="_blank" rel="noopener noreferrer"
                             className="flex items-center gap-1"
-                            style={{ color: 'var(--noto-success)' }}>
+                            style={{ color: 'var(--notoo-success)' }}>
                             <ExternalLink size={12} /> MS
                           </a>
                         )}
@@ -221,7 +221,7 @@ export default function PastPaperManager() {
                 ))}
                 {papers.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="text-center py-12" style={{ color: 'var(--noto-text-secondary)' }}>
+                    <td colSpan={5} className="text-center py-12" style={{ color: 'var(--notoo-text-secondary)' }}>
                       No past papers yet. Add the first one above.
                     </td>
                   </tr>

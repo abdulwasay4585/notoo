@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { createStudyGroup, joinStudyGroup, fetchGroupLeaderboard } from '../api';
 
-const SESSION_KEY = 'noto-session-id';
+const SESSION_KEY = 'notoo-session-id';
 function getSessionId() {
   let id = localStorage.getItem(SESSION_KEY);
   if (!id) { id = 'user-' + crypto.randomUUID().slice(0, 8); localStorage.setItem(SESSION_KEY, id); }
@@ -122,10 +122,10 @@ export default function StudyGroups() {
       <div className="mb-10">
 
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-3"
-          style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+          style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
           Study Groups
         </h1>
-        <p className="text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+        <p className="text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
           Create or join a collaborative study session. Share an invite code, compete on the leaderboard, and learn together.
         </p>
       </div>
@@ -136,7 +136,7 @@ export default function StudyGroups() {
           <motion.div
             initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             className="flex items-start gap-3 p-4 rounded-2xl border mb-6 text-sm"
-            style={{ backgroundColor: 'var(--noto-danger)' + '12', borderColor: 'var(--noto-danger)', color: 'var(--noto-danger)' }}
+            style={{ backgroundColor: 'var(--notoo-danger)' + '12', borderColor: 'var(--notoo-danger)', color: 'var(--notoo-danger)' }}
           >
             <AlertCircle size={15} className="mt-0.5 shrink-0" />
             <span>{error}</span>
@@ -148,8 +148,8 @@ export default function StudyGroups() {
       {/* ── Loading ─────────────────────────────────────────────────── */}
       {loading && (
         <div className="flex flex-col items-center py-20 gap-4">
-          <Loader2 size={32} className="animate-spin" style={{ color: 'var(--noto-primary)' }} />
-          <p className="text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+          <Loader2 size={32} className="animate-spin" style={{ color: 'var(--notoo-primary)' }} />
+          <p className="text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
             {view === 'create' ? 'Creating your group…' : 'Joining group…'}
           </p>
         </div>
@@ -164,21 +164,21 @@ export default function StudyGroups() {
             whileTap={{ scale: 0.98 }}
             onClick={() => { setView('create'); setError(null); }}
             className="p-8 rounded-3xl border text-left flex flex-col gap-4 cursor-pointer transition-shadow duration-200 hover:shadow-lg"
-            style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}
+            style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
           >
             <div className="w-12 h-12 rounded-2xl flex items-center justify-center"
-              style={{ backgroundColor: 'var(--noto-primary)' + '18' }}>
-              <Plus size={22} style={{ color: 'var(--noto-primary)' }} />
+              style={{ backgroundColor: 'var(--notoo-primary)' + '18' }}>
+              <Plus size={22} style={{ color: 'var(--notoo-primary)' }} />
             </div>
             <div>
-              <h2 className="font-bold text-lg mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+              <h2 className="font-bold text-lg mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
                 Create a Group
               </h2>
-              <p className="text-xs" style={{ color: 'var(--noto-text-secondary)' }}>
+              <p className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>
                 Start a new collaborative study session and invite your friends.
               </p>
             </div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold mt-auto" style={{ color: 'var(--noto-primary)' }}>
+            <div className="flex items-center gap-1.5 text-xs font-semibold mt-auto" style={{ color: 'var(--notoo-primary)' }}>
               Get started <ArrowRight size={13} />
             </div>
           </motion.button>
@@ -189,21 +189,21 @@ export default function StudyGroups() {
             whileTap={{ scale: 0.98 }}
             onClick={() => { setView('join'); setError(null); }}
             className="p-8 rounded-3xl border text-left flex flex-col gap-4 cursor-pointer transition-shadow duration-200 hover:shadow-lg"
-            style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}
+            style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}
           >
             <div className="w-12 h-12 rounded-2xl flex items-center justify-center"
-              style={{ backgroundColor: 'var(--noto-success)' + '18' }}>
-              <Hash size={22} style={{ color: 'var(--noto-success)' }} />
+              style={{ backgroundColor: 'var(--notoo-success)' + '18' }}>
+              <Hash size={22} style={{ color: 'var(--notoo-success)' }} />
             </div>
             <div>
-              <h2 className="font-bold text-lg mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+              <h2 className="font-bold text-lg mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
                 Join a Group
               </h2>
-              <p className="text-xs" style={{ color: 'var(--noto-text-secondary)' }}>
+              <p className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>
                 Enter an invite code to join an existing study session.
               </p>
             </div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold mt-auto" style={{ color: 'var(--noto-success)' }}>
+            <div className="flex items-center gap-1.5 text-xs font-semibold mt-auto" style={{ color: 'var(--notoo-success)' }}>
               Enter code <ArrowRight size={13} />
             </div>
           </motion.button>
@@ -214,20 +214,20 @@ export default function StudyGroups() {
       {!loading && view === 'create' && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <button onClick={() => setView('home')} className="text-xs mb-5 flex items-center gap-1"
-            style={{ color: 'var(--noto-text-secondary)' }}>
+            style={{ color: 'var(--notoo-text-secondary)' }}>
             ← Back
           </button>
-          <div className="p-8 rounded-3xl border" style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}>
-            <h2 className="font-bold text-xl mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+          <div className="p-8 rounded-3xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
+            <h2 className="font-bold text-xl mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
               Create a New Group
             </h2>
-            <p className="text-xs mb-7" style={{ color: 'var(--noto-text-secondary)' }}>
+            <p className="text-xs mb-7" style={{ color: 'var(--notoo-text-secondary)' }}>
               A unique invite code will be generated - share it with anyone you want to study with.
             </p>
             <form onSubmit={handleCreate} className="space-y-5">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-widest mb-2"
-                  style={{ color: 'var(--noto-text-secondary)' }}>
+                  style={{ color: 'var(--notoo-text-secondary)' }}>
                   Group Name
                 </label>
                 <input
@@ -236,9 +236,9 @@ export default function StudyGroups() {
                   value={groupName}
                   onChange={e => setGroupName(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors"
-                  style={{ backgroundColor: 'var(--noto-surface-alt)', borderColor: 'var(--noto-border)', color: 'var(--noto-text-primary)' }}
-                  onFocus={e => (e.target.style.borderColor = 'var(--noto-primary)')}
-                  onBlur={e => (e.target.style.borderColor = 'var(--noto-border)')}
+                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
+                  onFocus={e => (e.target.style.borderColor = 'var(--notoo-primary)')}
+                  onBlur={e => (e.target.style.borderColor = 'var(--notoo-border)')}
                 />
               </div>
               <button type="submit"
@@ -254,20 +254,20 @@ export default function StudyGroups() {
       {!loading && view === 'join' && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <button onClick={() => setView('home')} className="text-xs mb-5 flex items-center gap-1"
-            style={{ color: 'var(--noto-text-secondary)' }}>
+            style={{ color: 'var(--notoo-text-secondary)' }}>
             ← Back
           </button>
-          <div className="p-8 rounded-3xl border" style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}>
-            <h2 className="font-bold text-xl mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+          <div className="p-8 rounded-3xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
+            <h2 className="font-bold text-xl mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
               Join with Invite Code
             </h2>
-            <p className="text-xs mb-7" style={{ color: 'var(--noto-text-secondary)' }}>
+            <p className="text-xs mb-7" style={{ color: 'var(--notoo-text-secondary)' }}>
               Ask your group creator for the invite code and enter it below.
             </p>
             <form onSubmit={handleJoin} className="space-y-5">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-widest mb-2"
-                  style={{ color: 'var(--noto-text-secondary)' }}>
+                  style={{ color: 'var(--notoo-text-secondary)' }}>
                   Invite Code
                 </label>
                 <input
@@ -277,16 +277,16 @@ export default function StudyGroups() {
                   onChange={e => setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
                   className="w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors text-center"
                   style={{
-                    backgroundColor: 'var(--noto-surface-alt)',
-                    borderColor: 'var(--noto-border)',
-                    color: 'var(--noto-primary)',
+                    backgroundColor: 'var(--notoo-surface-alt)',
+                    borderColor: 'var(--notoo-border)',
+                    color: 'var(--notoo-primary)',
                     fontFamily: 'JetBrains Mono, monospace',
                     letterSpacing: '0.25em',
                     fontSize: '1.1rem',
                     fontWeight: 700,
                   }}
-                  onFocus={e => (e.target.style.borderColor = 'var(--noto-primary)')}
-                  onBlur={e => (e.target.style.borderColor = 'var(--noto-border)')}
+                  onFocus={e => (e.target.style.borderColor = 'var(--notoo-primary)')}
+                  onBlur={e => (e.target.style.borderColor = 'var(--notoo-border)')}
                 />
               </div>
               <button type="submit"
@@ -304,11 +304,11 @@ export default function StudyGroups() {
 
           {/* Group header card */}
           <div className="p-6 rounded-3xl border"
-            style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}>
+            style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <div className="flex-1">
                 
-                <h2 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+                <h2 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
                   {groupData.group.name}
                 </h2>
               </div>
@@ -316,18 +316,18 @@ export default function StudyGroups() {
               {/* Invite code pill */}
               <div className="flex items-center gap-2 shrink-0">
                 <div className="px-4 py-2 rounded-xl border flex items-center gap-2"
-                  style={{ backgroundColor: 'var(--noto-surface-alt)', borderColor: 'var(--noto-border)' }}>
-                  <Hash size={13} style={{ color: 'var(--noto-text-secondary)' }} />
+                  style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)' }}>
+                  <Hash size={13} style={{ color: 'var(--notoo-text-secondary)' }} />
                   <span style={{
                     fontFamily: 'JetBrains Mono, monospace',
                     fontWeight: 700, letterSpacing: '0.2em',
-                    color: 'var(--noto-primary)', fontSize: '0.95rem'
+                    color: 'var(--notoo-primary)', fontSize: '0.95rem'
                   }}>
                     {groupData.group.invite_code}
                   </span>
                   <button onClick={copyCode}
                     className="ml-1 p-1 rounded transition-colors"
-                    style={{ color: copied ? 'var(--noto-success)' : 'var(--noto-text-secondary)' }}
+                    style={{ color: copied ? 'var(--notoo-success)' : 'var(--notoo-text-secondary)' }}
                     title="Copy invite code">
                     {copied ? <Check size={14} /> : <Copy size={14} />}
                   </button>
@@ -336,7 +336,7 @@ export default function StudyGroups() {
             </div>
 
             {/* Stats row */}
-            <div className="grid grid-cols-3 gap-3 mt-5 pt-5 border-t" style={{ borderColor: 'var(--noto-border)' }}>
+            <div className="grid grid-cols-3 gap-3 mt-5 pt-5 border-t" style={{ borderColor: 'var(--notoo-border)' }}>
               {[
                 { icon: <Users size={14} />, label: 'Members', value: groupData.members.length },
                 { icon: <Star size={14} />, label: 'Total Points', value: totalPoints },
@@ -344,10 +344,10 @@ export default function StudyGroups() {
               ].map(({ icon, label, value }) => (
                 <div key={label} className="text-center">
                   <div className="flex items-center justify-center gap-1 text-xs mb-1"
-                    style={{ color: 'var(--noto-text-secondary)' }}>
+                    style={{ color: 'var(--notoo-text-secondary)' }}>
                     {icon} {label}
                   </div>
-                  <div className="text-xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+                  <div className="text-xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
                     {value}
                   </div>
                 </div>
@@ -358,18 +358,18 @@ export default function StudyGroups() {
           {/* My points card (if member) */}
           {myMember && (
             <div className="p-4 rounded-2xl flex items-center gap-4"
-              style={{ backgroundColor: 'var(--noto-primary)' + '12', border: '1px solid var(--noto-primary)' + '30' }}>
+              style={{ backgroundColor: 'var(--notoo-primary)' + '12', border: '1px solid var(--notoo-primary)' + '30' }}>
               <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                style={{ backgroundColor: 'var(--noto-primary)' }}>
+                style={{ backgroundColor: 'var(--notoo-primary)' }}>
                 <Zap size={16} color="#fff" />
               </div>
               <div className="flex-1">
-                <p className="text-xs font-semibold" style={{ color: 'var(--noto-primary)' }}>You</p>
-                <p className="text-sm font-bold" style={{ color: 'var(--noto-text-primary)' }}>
+                <p className="text-xs font-semibold" style={{ color: 'var(--notoo-primary)' }}>You</p>
+                <p className="text-sm font-bold" style={{ color: 'var(--notoo-text-primary)' }}>
                   {myMember.points ?? 0} points · Rank #{myRank}
                 </p>
               </div>
-              <p className="text-xs" style={{ color: 'var(--noto-text-secondary)' }}>
+              <p className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>
                 Complete tasks to earn more points
               </p>
             </div>
@@ -377,7 +377,7 @@ export default function StudyGroups() {
 
           {/* Points guide */}
           <div className="p-4 rounded-2xl border flex flex-wrap gap-x-6 gap-y-2 text-xs"
-            style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)', color: 'var(--noto-text-secondary)' }}>
+            style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}>
             {[
               ['📋 Complete study task', '+10 pts'],
               ['🃏 Pass a flashcard', '+2 pts'],
@@ -385,16 +385,16 @@ export default function StudyGroups() {
             ].map(([label, pts]) => (
               <div key={label} className="flex items-center gap-1.5">
                 <span>{label}</span>
-                <span className="font-bold" style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--noto-primary)' }}>{pts}</span>
+                <span className="font-bold" style={{ fontFamily: 'JetBrains Mono, monospace', color: 'var(--notoo-primary)' }}>{pts}</span>
               </div>
             ))}
           </div>
 
           {/* Leaderboard */}
-          <div className="rounded-3xl border overflow-hidden" style={{ borderColor: 'var(--noto-border)' }}>
+          <div className="rounded-3xl border overflow-hidden" style={{ borderColor: 'var(--notoo-border)' }}>
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4"
-              style={{ backgroundColor: 'var(--noto-primary-dark)' }}>
+              style={{ backgroundColor: 'var(--notoo-primary-dark)' }}>
               <div className="flex items-center gap-2">
                 <Trophy size={16} color="#fff" />
                 <span className="text-sm font-bold text-white">Leaderboard</span>
@@ -413,12 +413,12 @@ export default function StudyGroups() {
 
             {groupData.members.length === 0 ? (
               <div className="flex flex-col items-center py-14 gap-3"
-                style={{ backgroundColor: 'var(--noto-surface)', color: 'var(--noto-text-secondary)' }}>
+                style={{ backgroundColor: 'var(--notoo-surface)', color: 'var(--notoo-text-secondary)' }}>
                 <BookOpen size={28} style={{ opacity: 0.3 }} />
                 <p className="text-sm">No members yet. Share the invite code!</p>
               </div>
             ) : (
-              <div className="divide-y" style={{ '--tw-divide-opacity': 1, borderColor: 'var(--noto-border)' } as any}>
+              <div className="divide-y" style={{ '--tw-divide-opacity': 1, borderColor: 'var(--notoo-border)' } as any}>
                 {groupData.members.map((m, i) => {
                   const isMe = m.user_session_id === mySession;
                   return (
@@ -429,26 +429,26 @@ export default function StudyGroups() {
                       className="flex items-center gap-4 px-6 py-4"
                       style={{
                         backgroundColor: i === 0
-                          ? 'var(--noto-primary)' + '08'
+                          ? 'var(--notoo-primary)' + '08'
                           : isMe
-                          ? 'var(--noto-success)' + '06'
-                          : 'var(--noto-surface)',
-                        borderBottom: '1px solid var(--noto-border)',
+                          ? 'var(--notoo-success)' + '06'
+                          : 'var(--notoo-surface)',
+                        borderBottom: '1px solid var(--notoo-border)',
                       }}
                     >
                       {/* Rank */}
                       <div className="w-8 shrink-0 flex items-center justify-center">
                         {i < 3 ? RANK_ICONS[i] : (
                           <span className="text-xs font-mono font-bold"
-                            style={{ color: 'var(--noto-text-secondary)' }}>#{i + 1}</span>
+                            style={{ color: 'var(--notoo-text-secondary)' }}>#{i + 1}</span>
                         )}
                       </div>
 
                       {/* Avatar */}
                       <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-sm font-bold"
                         style={{
-                          backgroundColor: isMe ? 'var(--noto-primary)' : 'var(--noto-surface-alt)',
-                          color: isMe ? '#fff' : 'var(--noto-text-secondary)',
+                          backgroundColor: isMe ? 'var(--notoo-primary)' : 'var(--notoo-surface-alt)',
+                          color: isMe ? '#fff' : 'var(--notoo-text-secondary)',
                         }}>
                         {m.user_session_id.slice(-2).toUpperCase()}
                       </div>
@@ -456,16 +456,16 @@ export default function StudyGroups() {
                       {/* Name */}
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold truncate"
-                          style={{ color: 'var(--noto-text-primary)' }}>
+                          style={{ color: 'var(--notoo-text-primary)' }}>
                           {isMe ? 'You' : `Member ${i + 1}`}
                           {i === 0 && (
                             <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded font-bold"
-                              style={{ backgroundColor: 'var(--noto-primary)' + '18', color: 'var(--noto-primary)' }}>
+                              style={{ backgroundColor: 'var(--notoo-primary)' + '18', color: 'var(--notoo-primary)' }}>
                               TOP
                             </span>
                           )}
                         </p>
-                        <p className="text-[10px]" style={{ color: 'var(--noto-text-secondary)' }}>
+                        <p className="text-[10px]" style={{ color: 'var(--notoo-text-secondary)' }}>
                           Joined {new Date(m.joined_at).toLocaleDateString()}
                         </p>
                       </div>
@@ -474,11 +474,11 @@ export default function StudyGroups() {
                       <div className="shrink-0 text-right">
                         <p className="text-base font-bold" style={{
                           fontFamily: 'JetBrains Mono, monospace',
-                          color: i === 0 ? 'var(--noto-primary)' : 'var(--noto-text-primary)'
+                          color: i === 0 ? 'var(--notoo-primary)' : 'var(--notoo-text-primary)'
                         }}>
                           {m.points ?? 0}
                         </p>
-                        <p className="text-[10px]" style={{ color: 'var(--noto-text-secondary)' }}>pts</p>
+                        <p className="text-[10px]" style={{ color: 'var(--notoo-text-secondary)' }}>pts</p>
                       </div>
                     </motion.div>
                   );
@@ -492,18 +492,18 @@ export default function StudyGroups() {
             <button
               onClick={() => { setView('home'); setGroupData(null); setGroupName(''); setJoinCode(''); }}
               className="text-sm px-5 py-2.5 rounded-xl border font-medium transition-colors"
-              style={{ borderColor: 'var(--noto-border)', color: 'var(--noto-text-secondary)' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-primary)'; (e.currentTarget as HTMLElement).style.color = 'var(--noto-primary)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-border)'; (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)'; }}
+              style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-primary)'; (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-border)'; (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)'; }}
             >
               ← Leave / Switch Group
             </button>
             <button
               onClick={handleRefresh}
               className="text-sm px-5 py-2.5 rounded-xl border font-medium flex items-center gap-2 transition-colors"
-              style={{ borderColor: 'var(--noto-border)', color: 'var(--noto-text-secondary)' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-primary)'; (e.currentTarget as HTMLElement).style.color = 'var(--noto-primary)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-border)'; (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)'; }}
+              style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-secondary)' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-primary)'; (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-border)'; (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)'; }}
             >
               <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} /> Refresh
             </button>

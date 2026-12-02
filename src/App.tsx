@@ -1,55 +1,55 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence } from 'motion/react';
 import { Toaster } from 'react-hot-toast';
 import Layout from './components/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import Home from './pages/Home';
-import Resources from './pages/Resources';
-import ResourceDetail from './pages/ResourceDetail';
-import About from './pages/About';
-import HelpCenter from './pages/HelpCenter';
-import Terms from './pages/Terms';
-import Privacy from './pages/Privacy';
-import StudyChat from './pages/StudyChat';
-import PastPapers from './pages/PastPapers';
-import Roadmap from './pages/Roadmap';
-import Flashcards from './pages/Flashcards';
-import MockExam from './pages/MockExam';
-import ReadinessDashboard from './pages/ReadinessDashboard';
-import StudyGroups from './pages/StudyGroups';
-import TutoringLanding from './pages/TutoringLanding';
-import SignIn from './pages/SignIn';
-import SignUp from './pages/SignUp';
-import Profile from './pages/Profile';
-import AdminShell from './pages/admin/AdminShell';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import ResourceManager from './pages/admin/ResourceManager';
-import PastPaperManager from './pages/admin/PastPaperManager';
-import InternManager from './pages/admin/InternManager';
-import InternDetail from './pages/admin/InternDetail';
-import ActivityFeed from './pages/admin/ActivityFeed';
-import InternShell from './pages/intern/InternShell';
-import InternDashboard from './pages/intern/InternDashboard';
 
 // Tutor
-import TutorRegister from './pages/TutorRegister';
-import TutorShell from './pages/tutor/TutorShell';
-import TutorDashboard from './pages/tutor/TutorDashboard';
-import TutorStudents from './pages/tutor/TutorStudents';
-import TutorCourses from './pages/tutor/TutorCourses';
-import TutorVideos from './pages/tutor/TutorVideos';
-import TutorClasses from './pages/tutor/TutorClasses';
-import TutorPayments from './pages/tutor/TutorPayments';
-import TutorAnnouncements from './pages/tutor/TutorAnnouncements';
 
 // Student My-Tutor
-import MyTutor from './pages/student/MyTutor';
-import MyTutorCourses from './pages/student/MyTutorCourses';
-import MyTutorClasses from './pages/student/MyTutorClasses';
-import MyTutorPayment from './pages/student/MyTutorPayment';
-import MyTutorAnnouncements from './pages/student/MyTutorAnnouncements';
-import StudentPayment from './pages/student/StudentPayment';
+
+const Resources = lazy(() => import('./pages/Resources'));
+const ResourceDetail = lazy(() => import('./pages/ResourceDetail'));
+const About = lazy(() => import('./pages/About'));
+const HelpCenter = lazy(() => import('./pages/HelpCenter'));
+const Terms = lazy(() => import('./pages/Terms'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const StudyChat = lazy(() => import('./pages/StudyChat'));
+const PastPapers = lazy(() => import('./pages/PastPapers'));
+const Roadmap = lazy(() => import('./pages/Roadmap'));
+const Flashcards = lazy(() => import('./pages/Flashcards'));
+const MockExam = lazy(() => import('./pages/MockExam'));
+const ReadinessDashboard = lazy(() => import('./pages/ReadinessDashboard'));
+const StudyGroups = lazy(() => import('./pages/StudyGroups'));
+const TutoringLanding = lazy(() => import('./pages/TutoringLanding'));
+const SignIn = lazy(() => import('./pages/SignIn'));
+const SignUp = lazy(() => import('./pages/SignUp'));
+const Profile = lazy(() => import('./pages/Profile'));
+const AdminShell = lazy(() => import('./pages/admin/AdminShell'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const ResourceManager = lazy(() => import('./pages/admin/ResourceManager'));
+const PastPaperManager = lazy(() => import('./pages/admin/PastPaperManager'));
+const InternManager = lazy(() => import('./pages/admin/InternManager'));
+const InternDetail = lazy(() => import('./pages/admin/InternDetail'));
+const ActivityFeed = lazy(() => import('./pages/admin/ActivityFeed'));
+const InternShell = lazy(() => import('./pages/intern/InternShell'));
+const InternDashboard = lazy(() => import('./pages/intern/InternDashboard'));
+const TutorRegister = lazy(() => import('./pages/TutorRegister'));
+const TutorShell = lazy(() => import('./pages/tutor/TutorShell'));
+const TutorDashboard = lazy(() => import('./pages/tutor/TutorDashboard'));
+const TutorStudents = lazy(() => import('./pages/tutor/TutorStudents'));
+const TutorCourses = lazy(() => import('./pages/tutor/TutorCourses'));
+const TutorVideos = lazy(() => import('./pages/tutor/TutorVideos'));
+const TutorClasses = lazy(() => import('./pages/tutor/TutorClasses'));
+const TutorPayments = lazy(() => import('./pages/tutor/TutorPayments'));
+const TutorAnnouncements = lazy(() => import('./pages/tutor/TutorAnnouncements'));
+const MyTutor = lazy(() => import('./pages/student/MyTutor'));
+const MyTutorCourses = lazy(() => import('./pages/student/MyTutorCourses'));
+const MyTutorClasses = lazy(() => import('./pages/student/MyTutorClasses'));
+const MyTutorPayment = lazy(() => import('./pages/student/MyTutorPayment'));
+const MyTutorAnnouncements = lazy(() => import('./pages/student/MyTutorAnnouncements'));
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -85,7 +85,7 @@ function AnimatedRoutes() {
         <Route path="/profile" element={<ProtectedRoute><Layout><Profile /></Layout></ProtectedRoute>} />
         
         {/* ── Student Payment ────────────────────────────────────────────── */}
-        <Route path="/student/payment/:courseId" element={<ProtectedRoute><Layout><StudentPayment /></Layout></ProtectedRoute>} />
+        <Route path="/student/payment/:courseId" element={<Navigate to="/my-tutor/payment" replace />} />
 
         {/* ── Intern Portal ── */}
         <Route
@@ -155,7 +155,9 @@ export default function App() {
   return (
     <Router>
       <Toaster position="top-right" />
-      <AnimatedRoutes />
+      <Suspense fallback={<div className="min-h-screen" style={{ backgroundColor: 'var(--notoo-background)' }} />}>
+        <AnimatedRoutes />
+      </Suspense>
     </Router>
   );
 }

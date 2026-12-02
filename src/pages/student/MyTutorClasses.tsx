@@ -34,13 +34,13 @@ export default function MyTutorClasses() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>Live Classes</h1>
-        <p className="text-sm mt-0.5" style={{ color: 'var(--noto-text-secondary)' }}>Upcoming live classes from your tutors. Click "Join" to enter.</p>
+        <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>Live Classes</h1>
+        <p className="text-sm mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>Upcoming live classes from your tutors. Click "Join" to enter.</p>
       </div>
 
       {loading ? <div className="flex justify-center py-20"><Loader2 className="animate-spin" style={{ color: '#6366f1' }} /></div>
         : classes.length === 0 ? (
-          <div className="text-center py-20" style={{ color: 'var(--noto-text-secondary)' }}>
+          <div className="text-center py-20" style={{ color: 'var(--notoo-text-secondary)' }}>
             <Radio size={40} className="mx-auto mb-3 opacity-30" />
             <p className="text-sm">No upcoming classes scheduled.</p>
           </div>
@@ -54,7 +54,7 @@ export default function MyTutorClasses() {
               return (
                 <motion.div key={cls.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                   className="p-5 rounded-2xl border overflow-hidden relative"
-                  style={{ backgroundColor: 'var(--noto-surface)', borderColor: isNow ? color : 'var(--noto-border)' }}>
+                  style={{ backgroundColor: 'var(--notoo-surface)', borderColor: isNow ? color : 'var(--notoo-border)' }}>
                   {isNow && (
                     <div className="absolute top-0 left-0 right-0 h-0.5" style={{ backgroundColor: color }} />
                   )}
@@ -64,23 +64,23 @@ export default function MyTutorClasses() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
-                        <h3 className="font-bold text-sm" style={{ color: 'var(--noto-text-primary)' }}>{cls.title}</h3>
+                        <h3 className="font-bold text-sm" style={{ color: 'var(--notoo-text-primary)' }}>{cls.title}</h3>
                         {isNow && (
                           <span className="flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full animate-pulse" style={{ backgroundColor: color + '20', color }}>
                             🔴 Live Soon
                           </span>
                         )}
                       </div>
-                      <p className="text-xs mb-2" style={{ color: 'var(--noto-text-secondary)' }}>
-                        by <strong style={{ color: 'var(--noto-text-primary)' }}>{cls.tutor_name}</strong>
+                      <p className="text-xs mb-2" style={{ color: 'var(--notoo-text-secondary)' }}>
+                        by <strong style={{ color: 'var(--notoo-text-primary)' }}>{cls.tutor_name}</strong>
                         {cls.course_title && <> · {cls.course_title}</>}
                       </p>
-                      {cls.description && <p className="text-xs mb-3" style={{ color: 'var(--noto-text-secondary)' }}>{cls.description}</p>}
+                      {cls.description && <p className="text-xs mb-3" style={{ color: 'var(--notoo-text-secondary)' }}>{cls.description}</p>}
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--noto-text-secondary)' }}>
+                        <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>
                           <Calendar size={11} /> {formatDT(cls.scheduled_at)}
                         </span>
-                        <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--noto-text-secondary)' }}>
+                        <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>
                           <Clock size={11} /> {cls.duration_minutes} min
                         </span>
                         <span className="text-xs font-semibold" style={{ color }}>⏰ {getCountdown(cls.scheduled_at)}</span>

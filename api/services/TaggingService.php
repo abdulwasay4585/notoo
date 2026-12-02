@@ -41,7 +41,7 @@ class TaggingService {
             ]
         ];
 
-        $tagResponse = $this->callGemini("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", $tagPayload);
+        $tagResponse = $this->callGemini("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", $tagPayload);
         $tagText = $tagResponse['candidates'][0]['content']['parts'][0]['text'] ?? '{}';
         
         // Strip markdown backticks if Gemini includes them
@@ -59,15 +59,16 @@ class TaggingService {
         }, $topics)) . '}';
 
         // Step 2: Generate Vector Embedding
-        // We use text-embedding-004 model for embeddings
+        // 768 dimensions matches the VECTOR(768) column
         $embedPayload = [
-            "model" => "models/text-embedding-004",
+            "model" => "models/gemini-embedding-001",
+            "outputDimensionality" => 768,
             "content" => [
                 "parts" => [["text" => $textContext]]
             ]
         ];
 
-        $embedResponse = $this->callGemini("https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent", $embedPayload);
+        $embedResponse = $this->callGemini("https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent", $embedPayload);
         $embeddingVector = $embedResponse['embedding']['values'] ?? [];
 
         if (empty($embeddingVector)) {

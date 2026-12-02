@@ -24,21 +24,21 @@ class ErrorBoundary extends Component<{ children: React.ReactNode }, { hasError:
         <div style={{
           minHeight: '100vh', display: 'flex', flexDirection: 'column',
           alignItems: 'center', justifyContent: 'center', padding: '2rem',
-          backgroundColor: 'var(--noto-background)', color: 'var(--noto-text-primary)',
+          backgroundColor: 'var(--notoo-background)', color: 'var(--notoo-text-primary)',
           fontFamily: 'Inter, sans-serif', gap: '1rem', textAlign: 'center'
         }}>
           <div style={{ fontSize: '2.5rem' }}>⚠️</div>
           <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '1.4rem', fontWeight: 700 }}>
             Something went wrong
           </h2>
-          <p style={{ color: 'var(--noto-text-secondary)', maxWidth: 500, fontSize: '0.875rem' }}>
+          <p style={{ color: 'var(--notoo-text-secondary)', maxWidth: 500, fontSize: '0.875rem' }}>
             {this.state.error?.message ?? 'An unexpected error occurred.'}
           </p>
           <button
             onClick={() => { this.setState({ hasError: false, error: null }); window.location.reload(); }}
             style={{
               marginTop: '1rem', padding: '0.6rem 1.4rem', borderRadius: '9999px',
-              backgroundColor: 'var(--noto-primary)', color: '#fff', border: 'none',
+              backgroundColor: 'var(--notoo-primary)', color: '#fff', border: 'none',
               fontWeight: 600, fontSize: '0.875rem', cursor: 'pointer'
             }}
           >

@@ -25,6 +25,7 @@ const pageVariants = {
 export default function StudyChat() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [sessionToken, setSessionToken] = useState('');
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +40,8 @@ export default function StudyChat() {
     (async () => {
       try {
         const session = await createChatSession();
-        setSessionId(session.id || session.session_id);
+        setSessionId(session.id);
+      setSessionToken(session.session_id);
         setBackendAvailable(true);
       } catch {
         setBackendAvailable(false);
@@ -49,7 +51,7 @@ export default function StudyChat() {
 
   // Auto scroll
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [messages]);
 
   const startNewChat = async () => {
@@ -57,7 +59,8 @@ export default function StudyChat() {
       setMessages([]);
       setAttachedFile(null);
       const session = await createChatSession();
-      setSessionId(session.id || session.session_id);
+      setSessionId(session.id);
+      setSessionToken(session.session_id);
     } catch {
       setError('Failed to start new chat');
     }
@@ -101,7 +104,7 @@ export default function StudyChat() {
     setMessages(prev => [...prev, tempUser]);
 
     try {
-      const reply = await sendChatMessage(sessionId, userMsg, fileToSend?.uri, fileToSend?.mime);
+      const reply = await sendChatMessage(sessionId, sessionToken, userMsg, fileToSend?.uri, fileToSend?.mime);
       const assistantMsg: Message = {
         id: Date.now() + 1,
         role: 'assistant',
@@ -131,11 +134,11 @@ export default function StudyChat() {
         <div>
           <h1
             className="text-3xl md:text-4xl font-bold"
-            style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+            style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
           >
             Ask Your Library
           </h1>
-          <p className="mt-1.5 text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+          <p className="mt-1.5 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
             Ask anything and get grounded answers sourced directly from your study archive.
           </p>
         </div>
@@ -143,12 +146,12 @@ export default function StudyChat() {
           onClick={startNewChat}
           className="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-150"
           style={{
-            backgroundColor: 'var(--noto-surface-alt)',
-            color: 'var(--noto-text-primary)',
-            border: '1px solid var(--noto-border)'
+            backgroundColor: 'var(--notoo-surface-alt)',
+            color: 'var(--notoo-text-primary)',
+            border: '1px solid var(--notoo-border)'
           }}
-          onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--noto-primary)')}
-          onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--noto-border)')}
+          onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--notoo-primary)')}
+          onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--notoo-border)')}
         >
           <Plus size={16} /> New Chat
         </button>
@@ -158,21 +161,21 @@ export default function StudyChat() {
 
       {/* Messages area */}
       <div
-        className="flex-1 rounded-[var(--noto-radius-xl)] border overflow-hidden flex flex-col mb-4"
-        style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)', minHeight: 420 }}
+        className="flex-1 rounded-[var(--notoo-radius-xl)] border overflow-hidden flex flex-col mb-4"
+        style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)', minHeight: 420 }}
       >
         {messages.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center text-center px-6 py-16">
             <div
               className="w-14 h-14 rounded-full flex items-center justify-center mb-4"
-              style={{ backgroundColor: 'var(--noto-surface-alt)', color: 'var(--noto-primary)' }}
+              style={{ backgroundColor: 'var(--notoo-surface-alt)', color: 'var(--notoo-primary)' }}
             >
               <MessageCircle size={24} />
             </div>
-            <p className="font-semibold mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+            <p className="font-semibold mb-1" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
               Start a conversation
             </p>
-            <p className="text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+            <p className="text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
               Ask about any topic in your study materials. Answers are cited from your library.
             </p>
 
@@ -188,17 +191,17 @@ export default function StudyChat() {
                   onClick={() => setInput(q)}
                   className="text-xs px-3 py-1.5 rounded-full border transition-colors duration-150"
                   style={{
-                    borderColor: 'var(--noto-border)',
-                    color: 'var(--noto-text-secondary)',
-                    backgroundColor: 'var(--noto-surface-alt)',
+                    borderColor: 'var(--notoo-border)',
+                    color: 'var(--notoo-text-secondary)',
+                    backgroundColor: 'var(--notoo-surface-alt)',
                   }}
                   onMouseEnter={e => {
-                    (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-primary)';
-                    (e.currentTarget as HTMLElement).style.color = 'var(--noto-primary)';
+                    (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-primary)';
+                    (e.currentTarget as HTMLElement).style.color = 'var(--notoo-primary)';
                   }}
                   onMouseLeave={e => {
-                    (e.currentTarget as HTMLElement).style.borderColor = 'var(--noto-border)';
-                    (e.currentTarget as HTMLElement).style.color = 'var(--noto-text-secondary)';
+                    (e.currentTarget as HTMLElement).style.borderColor = 'var(--notoo-border)';
+                    (e.currentTarget as HTMLElement).style.color = 'var(--notoo-text-secondary)';
                   }}
                 >
                   {q}
@@ -217,11 +220,11 @@ export default function StudyChat() {
                   className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className="max-w-[80%] px-4 py-3 rounded-[var(--noto-radius-lg)] text-sm leading-relaxed"
+                    className="max-w-[90%] sm:max-w-[80%] min-w-0 px-4 py-3 rounded-[var(--notoo-radius-lg)] text-sm leading-relaxed"
                     style={
                       msg.role === 'user'
-                        ? { backgroundColor: 'var(--noto-primary)', color: '#ffffff' }
-                        : { backgroundColor: 'var(--noto-surface-alt)', color: 'var(--noto-text-primary)', border: '1px solid var(--noto-border)' }
+                        ? { backgroundColor: 'var(--notoo-primary)', color: '#ffffff' }
+                        : { backgroundColor: 'var(--notoo-surface-alt)', color: 'var(--notoo-text-primary)', border: '1px solid var(--notoo-border)' }
                     }
                   >
                     {msg.attached_file_uri && (
@@ -229,7 +232,10 @@ export default function StudyChat() {
                         <Paperclip size={12} /> File Attached
                       </div>
                     )}
-                    <MarkdownRenderer content={msg.content} />
+                    <MarkdownRenderer
+                      content={msg.content}
+                      className={msg.role === 'user' ? 'chat-markdown' : 'chat-markdown prose prose-sm max-w-none'}
+                    />
 
                     {/* Citation chips */}
                     {msg.cited_resource_ids && msg.cited_resource_ids.length > 0 && (
@@ -257,10 +263,10 @@ export default function StudyChat() {
             {sending && (
               <div className="flex justify-start">
                 <div
-                  className="px-4 py-3 rounded-[var(--noto-radius-lg)] flex items-center gap-2 text-sm"
-                  style={{ backgroundColor: 'var(--noto-surface-alt)', color: 'var(--noto-text-secondary)' }}
+                  className="px-4 py-3 rounded-[var(--notoo-radius-lg)] flex items-center gap-2 text-sm"
+                  style={{ backgroundColor: 'var(--notoo-surface-alt)', color: 'var(--notoo-text-secondary)' }}
                 >
-                  <Loader2 size={14} className="animate-spin" style={{ color: 'var(--noto-primary)' }} />
+                  <Loader2 size={14} className="animate-spin" style={{ color: 'var(--notoo-primary)' }} />
                   Thinking…
                 </div>
               </div>
@@ -272,7 +278,7 @@ export default function StudyChat() {
 
         {/* Error */}
         {error && (
-          <div className="px-5 py-3 border-t text-xs" style={{ borderColor: 'var(--noto-border)', color: 'var(--noto-danger)' }}>
+          <div className="px-5 py-3 border-t text-xs" style={{ borderColor: 'var(--notoo-border)', color: 'var(--notoo-danger)' }}>
             {error}
           </div>
         )}
@@ -281,9 +287,9 @@ export default function StudyChat() {
         {attachedFile && (
           <div className="px-4 pt-3 flex items-center">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-150" 
-              style={{ backgroundColor: 'var(--noto-surface-alt)', border: '1px solid var(--noto-primary)', color: 'var(--noto-primary)' }}>
+              style={{ backgroundColor: 'var(--notoo-surface-alt)', border: '1px solid var(--notoo-primary)', color: 'var(--notoo-primary)' }}>
               <Paperclip size={12} /> {attachedFile.name}
-              <button onClick={() => setAttachedFile(null)} className="ml-1 hover:text-[var(--noto-danger)] transition-colors">
+              <button onClick={() => setAttachedFile(null)} className="ml-1 hover:text-[var(--notoo-danger)] transition-colors">
                 &times;
               </button>
             </div>
@@ -291,17 +297,18 @@ export default function StudyChat() {
         )}
 
         {/* Input bar */}
-        <div className="border-t p-4" style={{ borderColor: 'var(--noto-border)' }}>
+        <div className="border-t p-4" style={{ borderColor: 'var(--notoo-border)' }}>
           <div className="flex gap-3 items-center">
             <input type="file" ref={fileInputRef} onChange={handleFileUpload} style={{ display: 'none' }} accept="image/*,.pdf,.txt" />
             <button
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading}
-              className="p-3 rounded-full border transition-all duration-200"
+              aria-label="Attach a file"
+              className="p-3 shrink-0 rounded-full border transition-all duration-200"
               style={{
-                backgroundColor: 'var(--noto-surface-alt)',
-                borderColor: 'var(--noto-border)',
-                color: 'var(--noto-text-secondary)',
+                backgroundColor: 'var(--notoo-surface-alt)',
+                borderColor: 'var(--notoo-border)',
+                color: 'var(--notoo-text-secondary)',
                 opacity: uploading ? 0.5 : 1
               }}
             >
@@ -316,22 +323,24 @@ export default function StudyChat() {
               }}
               placeholder={uploading ? "Uploading file..." : "Ask a question..."}
               disabled={uploading}
-              className="flex-1 px-4 py-3 rounded-[var(--noto-radius-lg)] text-sm border focus:outline-none transition-colors"
+              aria-label="Ask a question"
+              className="flex-1 min-w-0 px-4 py-3 rounded-[var(--notoo-radius-lg)] text-sm border focus:outline-none transition-colors"
               style={{
-                backgroundColor: 'var(--noto-surface-alt)',
-                borderColor: 'var(--noto-border)',
-                color: 'var(--noto-text-primary)'
+                backgroundColor: 'var(--notoo-surface-alt)',
+                borderColor: 'var(--notoo-border)',
+                color: 'var(--notoo-text-primary)'
               }}
             />
             <button
               onClick={handleSend}
               disabled={sending || (!input.trim() && !attachedFile) || uploading}
-              className="p-3 rounded-[var(--noto-radius-lg)] transition-colors duration-200"
+              aria-label="Send message"
+              className="p-3 shrink-0 rounded-[var(--notoo-radius-lg)] transition-colors duration-200"
               style={{
-                backgroundColor: (input.trim() || attachedFile) && !sending && !uploading ? 'var(--noto-primary)' : 'var(--noto-surface-alt)',
-                color: (input.trim() || attachedFile) && !sending && !uploading ? '#ffffff' : 'var(--noto-text-secondary)',
+                backgroundColor: (input.trim() || attachedFile) && !sending && !uploading ? 'var(--notoo-primary)' : 'var(--notoo-surface-alt)',
+                color: (input.trim() || attachedFile) && !sending && !uploading ? '#ffffff' : 'var(--notoo-text-secondary)',
                 border: '1px solid',
-                borderColor: (input.trim() || attachedFile) && !sending && !uploading ? 'var(--noto-primary)' : 'var(--noto-border)',
+                borderColor: (input.trim() || attachedFile) && !sending && !uploading ? 'var(--notoo-primary)' : 'var(--notoo-border)',
               }}
             >
               {sending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}

@@ -19,9 +19,9 @@ export default function TutorRegister() {
     setLoading(true); setError('');
     try {
       const data = await registerTutor(form);
-      localStorage.setItem('noto_token', data.token);
-      localStorage.setItem('noto_user', JSON.stringify(data.user));
-      window.dispatchEvent(new Event('noto_auth_change'));
+      localStorage.setItem('notoo_token', data.token);
+      localStorage.setItem('notoo_user', JSON.stringify(data.user));
+      window.dispatchEvent(new Event('notoo_auth_change'));
       navigate('/tutor', { replace: true });
     } catch (err: any) {
       setError(err.message || 'Registration failed');
@@ -29,12 +29,12 @@ export default function TutorRegister() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 relative" style={{ backgroundColor: 'var(--noto-background)' }}>
+    <div className="min-h-screen flex items-center justify-center p-4 relative" style={{ backgroundColor: 'var(--notoo-background)' }}>
       {/* Back Button */}
       <Link to="/" className="absolute top-6 left-6 p-2 rounded-full transition-colors" 
-        style={{ backgroundColor: 'var(--noto-surface-alt)', color: 'var(--noto-text-secondary)' }}
-        onMouseEnter={e => (e.currentTarget.style.color = 'var(--noto-text-primary)')}
-        onMouseLeave={e => (e.currentTarget.style.color = 'var(--noto-text-secondary)')}>
+        style={{ backgroundColor: 'var(--notoo-surface-alt)', color: 'var(--notoo-text-secondary)' }}
+        onMouseEnter={e => (e.currentTarget.style.color = 'var(--notoo-text-primary)')}
+        onMouseLeave={e => (e.currentTarget.style.color = 'var(--notoo-text-secondary)')}>
         <X size={20} />
       </Link>
 
@@ -44,13 +44,13 @@ export default function TutorRegister() {
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4" style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
             <GraduationCap size={28} color="white" />
           </div>
-          <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}>
+          <h1 className="text-2xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
             Become a Tutor
           </h1>
-          <p className="text-sm mt-1" style={{ color: 'var(--noto-text-secondary)' }}>Create your tutor account on NOTOO</p>
+          <p className="text-sm mt-1" style={{ color: 'var(--notoo-text-secondary)' }}>Create your tutor account on NOTOO</p>
         </div>
 
-        <div className="p-8 rounded-2xl border" style={{ backgroundColor: 'var(--noto-surface)', borderColor: 'var(--noto-border)' }}>
+        <div className="p-8 rounded-2xl border" style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)' }}>
           {error && (
             <div className="flex items-center gap-2 p-3 rounded-xl mb-5 text-sm" style={{ backgroundColor: '#ef444415', color: '#ef4444' }}>
               <AlertCircle size={14} /> {error}
@@ -65,23 +65,23 @@ export default function TutorRegister() {
               { key: 'subjects', label: 'Subjects You Teach', icon: BookOpen, type: 'text', placeholder: 'e.g. Physics, Math, Chemistry' },
             ].map(f => (
               <div key={f.key}>
-                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--noto-text-secondary)' }}>{f.label}</label>
+                <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>{f.label}</label>
                 <div className="relative">
-                  <f.icon size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--noto-text-secondary)' }} />
-                  <input 
+                  <f.icon size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--notoo-text-secondary)' }} />
+                  <input aria-label={f.label} 
                     type={f.key === 'password' && showPassword ? 'text' : f.type} 
                     value={(form as any)[f.key]} 
                     onChange={e => setForm(d => ({ ...d, [f.key]: e.target.value }))}
                     placeholder={f.placeholder}
                     className={`w-full pl-10 ${f.key === 'password' ? 'pr-10' : 'pr-4'} py-2.5 rounded-xl border text-sm outline-none`}
-                    style={{ backgroundColor: 'var(--noto-surface-alt)', borderColor: 'var(--noto-border)', color: 'var(--noto-text-primary)' }} 
+                    style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} 
                   />
                   {f.key === 'password' && (
                     <button 
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute right-3.5 top-1/2 -translate-y-1/2 focus:outline-none"
-                      style={{ color: 'var(--noto-text-secondary)' }}
+                      style={{ color: 'var(--notoo-text-secondary)' }}
                     >
                       {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                     </button>
@@ -90,11 +90,11 @@ export default function TutorRegister() {
               </div>
             ))}
             <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--noto-text-secondary)' }}>Short Bio (optional)</label>
-              <textarea rows={2} value={form.bio} onChange={e => setForm(d => ({ ...d, bio: e.target.value }))}
+              <label className="block text-xs font-semibold mb-1.5" style={{ color: 'var(--notoo-text-secondary)' }}>Short Bio (optional)</label>
+              <textarea aria-label="Short Bio (optional)" rows={2} value={form.bio} onChange={e => setForm(d => ({ ...d, bio: e.target.value }))}
                 placeholder="Tell students about yourself..."
                 className="w-full px-3 py-2.5 rounded-xl border text-sm outline-none resize-none"
-                style={{ backgroundColor: 'var(--noto-surface-alt)', borderColor: 'var(--noto-border)', color: 'var(--noto-text-primary)' }} />
+                style={{ backgroundColor: 'var(--notoo-surface-alt)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }} />
             </div>
 
             <button type="submit" disabled={loading}
@@ -106,7 +106,7 @@ export default function TutorRegister() {
           </form>
 
           <div className="mt-4 text-center">
-            <span className="text-xs" style={{ color: 'var(--noto-text-secondary)' }}>Already have an account? </span>
+            <span className="text-xs" style={{ color: 'var(--notoo-text-secondary)' }}>Already have an account? </span>
             <Link to="/signin" className="text-xs font-semibold" style={{ color: '#6366f1' }}>Sign in</Link>
           </div>
         </div>

@@ -31,8 +31,11 @@ class ResourceController {
         $subjectId = $_GET['subjectId'] ?? null;
         $type = $_GET['type'] ?? null;
         $search = $_GET['search'] ?? null;
-        $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-        $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 10;
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $limit = min(100, max(1, (int)($_GET['limit'] ?? 10)));
+        foreach (['categoryId', 'subjectId'] as $key) {
+            if (!empty($_GET[$key]) && !ctype_digit((string)$_GET[$key])) sendError("$key must be a number");
+        }
         $offset = ($page - 1) * $limit;
 
         $query = "SELECT r.*, c.name as category_name, s.name as subject_name 

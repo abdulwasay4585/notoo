@@ -9,10 +9,10 @@ export default function InternDashboard() {
   const { user } = useAuth();
 
   const getAccessLevel = (perms: any) => {
-    if (!perms) return { label: 'No Access', color: 'var(--noto-text-secondary)', icon: ShieldAlert };
-    if (perms.can_edit || perms.can_write) return { label: 'Edit Access', color: 'var(--noto-primary)', icon: ShieldCheck };
-    if (perms.can_read) return { label: 'Read Only', color: 'var(--noto-success)', icon: ShieldCheck };
-    return { label: 'No Access', color: 'var(--noto-text-secondary)', icon: ShieldAlert };
+    if (!perms) return { label: 'No Access', color: 'var(--notoo-text-secondary)', icon: ShieldAlert };
+    if (perms.can_edit || perms.can_write) return { label: 'Edit Access', color: 'var(--notoo-primary)', icon: ShieldCheck };
+    if (perms.can_read) return { label: 'Read Only', color: 'var(--notoo-success)', icon: ShieldCheck };
+    return { label: 'No Access', color: 'var(--notoo-text-secondary)', icon: ShieldAlert };
   };
 
   const modules = [
@@ -29,11 +29,11 @@ export default function InternDashboard() {
       >
         <h1
           className="text-2xl font-bold mb-1"
-          style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+          style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
         >
           Welcome, {user?.username}
         </h1>
-        <p className="text-sm" style={{ color: 'var(--noto-text-secondary)' }}>
+        <p className="text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
           Intern Portal Dashboard. Here is an overview of your assigned access permissions.
         </p>
       </motion.div>
@@ -54,7 +54,7 @@ export default function InternDashboard() {
             >
               <div className="flex items-start gap-4 mb-4">
                 <div
-                  className="p-3 rounded-[var(--noto-radius-lg)] shrink-0"
+                  className="p-3 rounded-[var(--notoo-radius-lg)] shrink-0"
                   style={{ backgroundColor: `color-mix(in srgb, ${access.color} 15%, transparent)` }}
                 >
                   <mod.icon size={24} style={{ color: access.color }} />
@@ -62,11 +62,11 @@ export default function InternDashboard() {
                 <div className="flex-1 min-w-0">
                   <h3
                     className="font-semibold text-lg truncate"
-                    style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--noto-text-primary)' }}
+                    style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
                   >
                     {mod.label}
                   </h3>
-                  <p className="text-xs mt-0.5" style={{ color: 'var(--noto-text-secondary)' }}>
+                  <p className="text-xs mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>
                     {mod.desc}
                   </p>
                 </div>

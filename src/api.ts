@@ -1,7 +1,7 @@
 // src/api.ts — Centralized fetch client for all NOTOO API endpoints
 
 const getAuthHeaders = (extra: Record<string, string> = {}) => {
-  const token = localStorage.getItem('noto_token');
+  const token = localStorage.getItem('notoo_token');
   const headers: Record<string, string> = { ...extra };
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
@@ -15,9 +15,9 @@ const handleResponse = async (res: Response) => {
     console.error(`API Error (${res.status}): ${text}`);
     // Only clear token on 401 (Unauthorized/Expired). 403 (Forbidden) means the user is logged in but lacks permission.
     if (res.status === 401) {
-      localStorage.removeItem('noto_token');
-      localStorage.removeItem('noto_user');
-      window.dispatchEvent(new Event('noto_auth_change')); // ensure UI updates
+      localStorage.removeItem('notoo_token');
+      localStorage.removeItem('notoo_user');
+      window.dispatchEvent(new Event('notoo_auth_change')); // ensure UI updates
     }
     throw new Error(`API Error: ${res.status}`);
   }
@@ -132,17 +132,17 @@ export const uploadChatFile = async (file: File) => {
   return handleResponse(res);
 };
 
-export const sendChatMessage = async (sessionId: string, content: string, attached_file_uri?: string, attached_file_mime?: string) => {
+export const sendChatMessage = async (sessionId: string, sessionToken: string, content: string, attached_file_uri?: string, attached_file_mime?: string) => {
   const res = await fetch(`/api/chat/${sessionId}/message`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ content, attached_file_uri, attached_file_mime }),
+    body: JSON.stringify({ session_token: sessionToken, content, attached_file_uri, attached_file_mime }),
   });
   return handleResponse(res);
 };
 
-export const fetchChatHistory = async (sessionId: string) => {
-  const res = await fetch(`/api/chat/${sessionId}/history`);
+export const fetchChatHistory = async (sessionId: string, sessionToken: string) => {
+  const res = await fetch(`/api/chat/${sessionId}/history?session_token=${encodeURIComponent(sessionToken)}`);
   return handleResponse(res);
 };
 
@@ -211,11 +211,11 @@ export const fetchStudyPlan = async (id: number) => {
   return handleResponse(res);
 };
 
-export const updateStudyTask = async (planId: number, taskId: number, status: 'done' | 'skipped') => {
+export const updateStudyTask = async (planId: number, taskId: number, status: 'done' | 'skipped', editToken: string) => {
   const res = await fetch(`/api/study-plans/${planId}/tasks/${taskId}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ status }),
+    body: JSON.stringify({ status, edit_token: editToken }),
   });
   return handleResponse(res);
 };
@@ -275,7 +275,7 @@ export const reviewFlashcard = async (id: number, quality: number) => {
 // ─── Study Groups (Section 9) ──────────────────────────────────────────────
 
 export const createStudyGroup = async (name: string) => {
-  const sessionId = localStorage.getItem('noto-session-id');
+  const sessionId = localStorage.getItem('notoo-session-id');
   const res = await fetch('/api/groups', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -285,7 +285,7 @@ export const createStudyGroup = async (name: string) => {
 };
 
 export const joinStudyGroup = async (code: string) => {
-  const sessionId = localStorage.getItem('noto-session-id');
+  const sessionId = localStorage.getItem('notoo-session-id');
   const res = await fetch(`/api/groups/join/${code}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

@@ -1,6 +1,6 @@
 <div align="center">
   <img src="public/logo.png" width="100" height="100" alt="NOTOO Logo" />
-  <h1>NOTOO Educational Platform</h1>
+  <h1>NOTOO</h1>
   <p>Notes Organized Through Open Opportunities</p>
 </div>
 
@@ -43,8 +43,8 @@ To run this project locally, ensure you have Node.js, Docker, and Docker Compose
 
 1. Clone the Repository
 ```bash
-git clone https://github.com/abdulwasay4585/noto.git
-cd noto
+git clone https://github.com/abdulwasay4585/notoo.git
+cd notoo
 ```
 
 2. Set Up the Database

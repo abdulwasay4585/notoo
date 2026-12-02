@@ -1,11 +1,18 @@
 <?php
 $host = getenv('DB_HOST') ?: 'db';
-$db   = getenv('DB_NAME') ?: 'noto_db';
+$db   = getenv('DB_NAME') ?: 'notoo_db';
 $user = getenv('DB_USER') ?: 'postgres';
 $pass = getenv('DB_PASS') ?: 'password';
 $port = getenv('DB_PORT') ?: '5432';
 
-define('JWT_SECRET', getenv('JWT_SECRET') ?: 'noto-super-secret-jwt-key-2026-production');
+// No fallback on purpose: a secret written in the source lets anyone forge a login.
+$jwtSecret = getenv('JWT_SECRET');
+if (!$jwtSecret || strlen($jwtSecret) < 32) {
+    error_log('JWT_SECRET is missing or shorter than 32 characters');
+    http_response_code(500);
+    exit(json_encode(['error' => 'Server is not configured']));
+}
+define('JWT_SECRET', $jwtSecret);
 
 $dsn = "pgsql:host=$host;port=$port;dbname=$db";
 $options = [
