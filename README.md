@@ -1,72 +1,73 @@
 <div align="center">
   <img src="public/logo.png" width="100" height="100" alt="NOTOO Logo" />
   <h1>NOTOO</h1>
-  <p>Notes Organized Through Open Opportunities</p>
+  <p><strong>Notes Organized Through Open Opportunities</strong></p>
+  <p><a href="https://notoo.tech">notoo.tech</a></p>
 </div>
 
-## Overview
+## About NOTOO
 
-The NOTOO Platform is a modern full stack web application designed to facilitate seamless learning, tutoring, and educational resource management. The platform features distinct dashboards tailored for different user roles, providing interactive study tools, secure payments, and performance tracking. The primary goal of NOTOO is to empower students and educators by organizing educational content and providing open opportunities for growth.
+NOTOO is a study platform for O Level, A Level and SAT students. It brings curated notes, past papers and AI study tools into one place, and connects students with tutors who run paid online courses.
 
-## Key Features
+Students can read and search the library, ask an AI assistant questions about their subjects, plan their revision, practise with mock exams and flashcards, and study together in groups. Tutors build courses with videos, readings and live classes. A small team of admins and interns keeps the library organised.
 
-### Role Based Portals
-* Student Dashboard: Access to purchased courses, interactive flashcards, spaced repetition tracking, study chat, and performance readiness analytics.
-* Tutor Dashboard: Create and manage courses, upload video content, track student enrollment, handle class schedules, and review earnings.
-* Intern Dashboard: Review and manage educational materials, moderate content, and assist with platform administration.
-* Admin Dashboard: Full oversight of platform activity, user management, global announcements, and system configurations.
+## Features
 
-### Advanced Learning Tools
-* Flashcards and Spaced Repetition: Dynamic algorithms to optimize study schedules and retention.
-* Resource Manager: Secure upload and organization of PDFs, Past Papers, Mark Schemes, and videos.
-* Study Chat and Groups: Real time collaborative environments for peer to peer learning and RAG based AI chat functionality.
+### Library
 
-## Tech Stack
+* Notes, past papers and other resources organised by level (O Level, A Level, SAT) and subject.
+* Search and filter by level, subject and resource type.
+* AI summaries of a resource, generated with Google Gemini.
+* Automatic topic and difficulty tagging, plus vector embeddings so the AI chat can find related material.
 
-### Frontend
-* React 19 and Vite: Ultra fast hot reloading and modern React features.
-* Tailwind CSS v4: Utility first styling for a completely custom and beautiful UI using standardized design tokens.
-* Framer Motion: Smooth and dynamic layout transitions and micro interactions.
-* Lucide React: Clean and consistent iconography.
+### Past Papers
 
-### Backend
-* PHP 8.2: A lightweight and robust REST API powered by vanilla PHP with PDO.
-* PostgreSQL: Relational database schema with robust foreign key constraints and pgvector support for advanced AI integrations.
-* JWT Authentication: Secure and stateless user sessions and role validation.
+* Browse past papers by subject and year range, with links to question papers and mark schemes.
+* Topic frequency and topic prediction data for subjects with tagged questions.
 
-### Deployment and DevOps
-* Docker and Docker Compose: Unified local development environments and streamlined monolithic production builds.
+### AI Study Chat
 
-## Local Development Setup
+* Ask questions in plain language and get answers grounded in the NOTOO library, with links to the resources used.
+* Remembers the conversation, so follow-up questions such as "explain that again" work.
+* Attach an image, PDF or text file and ask about it.
+* Answers render Markdown, tables, LaTeX maths (KaTeX) and Mermaid diagrams.
 
-To run this project locally, ensure you have Node.js, Docker, and Docker Compose installed.
+### Smart Roadmap
 
-1. Clone the Repository
-```bash
-git clone https://github.com/abdulwasay4585/notoo.git
-cd notoo
-```
+* Enter an exam date, subjects and weekly study hours to get a day-by-day study plan, including spaced review sessions.
+* Mark each task as done or skipped.
 
-2. Set Up the Database
-Start the PostgreSQL container in the background:
-```bash
-docker compose up db -d
-```
-(Note: The database will automatically be seeded with schema.sql upon the first launch.)
+### Mock Exams and Readiness
 
-3. Install Dependencies and Start the Dev Server
-```bash
-npm install
-npm run dev
-```
+* Generate a timed practice exam for a board (IGCSE, CAIE, SAT), subject and topic.
+* Get AI worked solutions after submitting.
+* The Readiness dashboard shows average scores per topic, so weak topics stand out.
 
-4. Access the Application
-* Frontend: `http://localhost:5173`
-* API Backend: `http://localhost:8000/api`
+### Flashcards
 
-## Production Deployment
+* Flashcards are created automatically from AI resource summaries.
+* Reviews are scheduled with the SM-2 spaced repetition algorithm.
 
-The project includes a Dockerfile.prod configured to bundle both the React frontend and the PHP backend into a single highly efficient Apache container. 
+### Study Groups
 
-For a step by step guide on how to deploy this entire platform for free, please read the deployment.md file.
+* Create a group and share its invite code.
+* Members appear on a group leaderboard.
+
+### Tutoring
+
+* **Tutors** sign up, create priced courses, add YouTube video lessons and readings, schedule live classes (Zoom, Google Meet, Teams), post announcements, and track their students.
+* **Students** browse available courses, enroll, pay by JazzCash, EasyPaisa or bank transfer, and submit the transaction ID.
+* The tutor confirms the payment, and the course's videos and readings unlock for that student.
+
+### Admin Panel
+
+* Dashboard with library and intern activity at a glance.
+* Manage resources and past papers.
+* Create intern accounts and choose, per area, whether each intern can view, add or edit.
+* Activity feed recording every change, with filters by intern, action, type and date.
+
+### Intern Portal
+
+* Interns manage resources and past papers within the permissions an admin gives them.
+* Interns can never delete records. This is enforced on the server and every attempt is logged.
 
