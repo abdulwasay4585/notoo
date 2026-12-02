@@ -19,7 +19,9 @@ export function parseDate(value: string | number | Date | null | undefined): Dat
     if (m) {
       const [, date, rawTime, frac = '', tz] = m;
       const time = rawTime.length === 5 ? `${rawTime}:00` : rawTime;
-      let offset = '';
+      // A value with no offset comes from a "timestamp without time zone" column,
+      // which the server writes in UTC, so read it as UTC rather than local time.
+      let offset = 'Z';
       if (tz) {
         if (tz.toUpperCase() === 'Z') {
           offset = 'Z';

@@ -92,7 +92,7 @@ class AuthController {
         // Look up by email first. If that misses and the identifier is not an
         // email address, fall back to username (tutors register with one).
         // username is not UNIQUE in the schema, so only accept an unambiguous match.
-        $columns = "id, email, password_hash, role, first_name, last_name, phone_number";
+        $columns = "id, email, username, password_hash, role, first_name, last_name, phone_number";
         $stmt = $this->pdo->prepare("SELECT $columns FROM users WHERE email = ?");
         $stmt->execute([$identifier]);
         $user = $stmt->fetch();
@@ -165,6 +165,7 @@ class AuthController {
             'user'  => [
                 'id'                  => $user['id'],
                 'email'               => $user['email'],
+                'username'            => $user['username'] ?? '',
                 'role'                => $user['role'],
                 'first_name'          => $user['first_name'] ?? '',
                 'last_name'           => $user['last_name'] ?? '',
@@ -218,7 +219,7 @@ class AuthController {
 
         // Get full user record (only columns that exist)
         $uStmt = $this->pdo->prepare(
-            "SELECT id, email, role, first_name, last_name, phone_number, created_at
+            "SELECT id, email, username, role, first_name, last_name, phone_number, created_at
              FROM users WHERE id = ?"
         );
         $uStmt->execute([$userId]);
@@ -228,6 +229,7 @@ class AuthController {
             'user' => [
                 'id'                  => $fullUser['id'],
                 'email'               => $fullUser['email'],
+                'username'            => $fullUser['username'] ?? '',
                 'role'                => $fullUser['role'],
                 'first_name'          => $fullUser['first_name'] ?? '',
                 'last_name'           => $fullUser['last_name'] ?? '',

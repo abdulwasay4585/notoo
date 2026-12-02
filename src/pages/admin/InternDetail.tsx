@@ -6,7 +6,7 @@ import {
   ArrowLeft, Plus, Edit2, AlertTriangle, CheckCircle, Clock,
   FileText, User, Calendar, Filter,
 } from 'lucide-react';
-import { timeAgo as sharedTimeAgo } from '../../lib/time';
+import { timeAgo as sharedTimeAgo, parseDate } from '../../lib/time';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -193,7 +193,7 @@ export default function InternDetail() {
                 <Clock size={12} /> Last seen {timeAgo(user.last_seen)}
               </span>
               <span className="flex items-center gap-1">
-                <Calendar size={12} /> Joined {new Date(user.created_at).toLocaleDateString()}
+                <Calendar size={12} /> Joined {parseDate(user.created_at)?.toLocaleDateString() ?? ''}
               </span>
             </div>
           </div>

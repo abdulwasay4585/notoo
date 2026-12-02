@@ -31,7 +31,7 @@ export default function InternDashboard() {
           className="text-2xl font-bold mb-1"
           style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}
         >
-          Welcome, {user?.username}
+          Welcome, {user?.first_name || user?.username || user?.email?.split('@')[0]}
         </h1>
         <p className="text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>
           Intern Portal Dashboard. Here is an overview of your assigned access permissions.

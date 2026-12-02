@@ -200,22 +200,22 @@ export default function ResourceManager() {
             {resources.length} total resources
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 w-full sm:w-auto">
           {/* Search */}
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-none min-w-0">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: 'var(--notoo-text-secondary)' }} />
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search resources…"
-              className="pl-8 pr-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
-              style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)', width: '220px' }}
+              className="w-full sm:w-[220px] pl-8 pr-3 py-2 rounded-[var(--notoo-radius-md)] border text-sm outline-none"
+              style={{ backgroundColor: 'var(--notoo-surface)', borderColor: 'var(--notoo-border)', color: 'var(--notoo-text-primary)' }}
             />
           </div>
           {can('resources', 'write') && (
             <button
               onClick={openAdd}
-              className="btn-primary flex items-center gap-2 text-sm"
+              className="btn-primary shrink-0 flex items-center gap-2 text-sm whitespace-nowrap"
             >
               <Plus size={15} /> Add Resource
             </button>

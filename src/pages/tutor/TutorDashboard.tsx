@@ -32,7 +32,7 @@ export default function TutorDashboard() {
           <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#6366f1' }}>Tutor Panel</span>
         </div>
         <h1 className="text-3xl font-bold" style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--notoo-text-primary)' }}>
-          Welcome back, {user?.username} 👋
+          Welcome back, {user?.first_name || user?.username || user?.email?.split('@')[0]} 👋
         </h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--notoo-text-secondary)' }}>Here's what's happening with your students today.</p>
       </div>

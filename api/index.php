@@ -771,11 +771,26 @@ try {
     }
 
     if ($path === 'past-papers' && $method === 'POST') {
-        requireAuth(['admin']);
+        // Admins, and interns an admin has given past-paper write access
+        $user = AuthMiddleware::require();
+        PermissionMiddleware::check($user, 'past_papers', 'write');
         $data = getBody();
+        requireFields($data, ['subject_id', 'year']);
         $stmt = $pdo->prepare("INSERT INTO past_papers (subject_id, year, session, paper_number, question_paper_url, mark_scheme_url) VALUES (?, ?, ?, ?, ?, ?) RETURNING id");
         $stmt->execute([$data['subject_id'], $data['year'], $data['session'] ?? null, $data['paper_number'] ?? 1, $data['question_paper_url'] ?? null, $data['mark_scheme_url'] ?? null]);
-        sendJson(['id' => $stmt->fetchColumn(), 'success' => true]);
+        $paperId = $stmt->fetchColumn();
+        ActivityLogger::log((int)$user['user_id'], 'created', 'past_paper', (int)$paperId, $data['year'] . ' paper ' . ($data['paper_number'] ?? 1), []);
+        sendJson(['id' => $paperId, 'success' => true]);
+    }
+
+    if ($pathParts[0] === 'past-papers' && isset($pathParts[1]) && ctype_digit($pathParts[1]) && !isset($pathParts[2]) && $method === 'DELETE') {
+        $user = AuthMiddleware::require();
+        PermissionMiddleware::check($user, 'past_papers', 'delete');
+        $stmt = $pdo->prepare('DELETE FROM past_papers WHERE id = ?');
+        $stmt->execute([(int)$pathParts[1]]);
+        if (!$stmt->rowCount()) sendError('Past paper not found', 404);
+        ActivityLogger::log((int)$user['user_id'], 'deleted', 'past_paper', (int)$pathParts[1], null, []);
+        sendJson(['success' => true]);
     }
 
     // ─── Section 3: Topic Frequency ──────────────────────────────────────────
@@ -1492,6 +1507,15 @@ try {
         $stmt->execute([$user['id'],$b['course_id']??null,$b['title'],$b['body']??'']);
         sendJson($stmt->fetch(), 201);
     }
+    // DELETE /tutor/videos/:id - only the tutor who owns the course
+    if ($pathParts[0]==='tutor' && ($pathParts[1] ?? '')==='videos' && isset($pathParts[2]) && ctype_digit($pathParts[2]) && $method === 'DELETE') {
+        $user = requireAuth(['tutor']);
+        $stmt = $pdo->prepare("DELETE FROM tutor_videos v USING tutor_courses c WHERE v.id = ? AND v.course_id = c.id AND c.tutor_id = ?");
+        $stmt->execute([(int)$pathParts[2], $user['id']]);
+        if (!$stmt->rowCount()) sendError('Video not found', 404);
+        sendJson(['ok' => true]);
+    }
+
     if ($pathParts[0]==='tutor' && $pathParts[1]==='announcements' && isset($pathParts[2]) && is_numeric($pathParts[2])) {
         if ($method === 'DELETE') {
             $user = requireAuth(['tutor']);

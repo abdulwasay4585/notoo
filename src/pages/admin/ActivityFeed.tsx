@@ -5,7 +5,7 @@ import {
   ChevronDown, ChevronUp, Plus, Edit2, AlertTriangle, CheckCircle,
   Clock, Search,
 } from 'lucide-react';
-import { timeAgo as sharedTimeAgo } from '../../lib/time';
+import { timeAgo as sharedTimeAgo, parseDate } from '../../lib/time';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -273,7 +273,7 @@ export default function ActivityFeed() {
                         {/* Timestamp */}
                         <td className="px-4 py-3">
                           <p className="text-xs font-mono" style={{ color: 'var(--notoo-text-primary)' }}>
-                            {new Date(entry.created_at).toLocaleString()}
+                            {parseDate(entry.created_at)?.toLocaleString() ?? ''}
                           </p>
                           <p className="text-[10px] mt-0.5" style={{ color: 'var(--notoo-text-secondary)' }}>
                             {timeAgo(entry.created_at)}
